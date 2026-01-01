@@ -16,3 +16,6 @@ __pycache__/
 htmlcov/
 .env
 .env.*
+!.env.example
+data/
+app.db
