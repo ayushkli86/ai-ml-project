@@ -1,3 +1,6 @@
 .venv/
 venv/
 .git/
+.github/
+.vscode/
+.idea/
