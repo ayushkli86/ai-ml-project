@@ -11,3 +11,6 @@ trim_trailing_whitespace = true
 [*.{yml,yaml,json,js,css,html,md}]
 indent_size = 2
 
+[*.py]
+indent_size = 4
+
