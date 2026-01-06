@@ -8,3 +8,6 @@ body:
       value: |
         Do not include passwords, API keys, private documents, or personal data.
   - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
