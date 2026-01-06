@@ -1,1 +1,4 @@
 name: Bug report
+description: Report a problem with DocuMind
+title: "[Bug]: "
+labels: ["bug"]
