@@ -25,3 +25,6 @@ body:
     id: version
     attributes:
       label: Version or commit
+  - type: dropdown
+    id: environment
+    attributes:
