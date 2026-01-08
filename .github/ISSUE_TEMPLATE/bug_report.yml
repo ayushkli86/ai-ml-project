@@ -15,3 +15,6 @@ body:
     validations:
       required: true
   - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
