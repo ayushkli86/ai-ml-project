@@ -18,3 +18,6 @@ body:
     id: reproduce
     attributes:
       label: Steps to reproduce
+      description: Include the smallest set of steps that reproduces the issue.
+    validations:
+      required: true
