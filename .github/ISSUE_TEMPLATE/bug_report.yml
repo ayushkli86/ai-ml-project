@@ -21,3 +21,7 @@ body:
       description: Include the smallest set of steps that reproduces the issue.
     validations:
       required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
