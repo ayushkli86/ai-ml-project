@@ -34,3 +34,6 @@ body:
         - Docker Compose
         - Other
   - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
