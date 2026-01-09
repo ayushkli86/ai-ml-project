@@ -4,3 +4,6 @@ title: "[Feature]: "
 labels: ["enhancement"]
 body:
   - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
