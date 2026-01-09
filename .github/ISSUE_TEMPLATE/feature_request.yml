@@ -13,3 +13,6 @@ body:
   - type: textarea
     id: proposal
     attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like.
+    validations:
