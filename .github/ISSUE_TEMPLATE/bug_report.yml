@@ -37,3 +37,5 @@ body:
     id: logs
     attributes:
       label: Relevant logs
+      description: Remove secrets and private information before posting.
+      render: text
