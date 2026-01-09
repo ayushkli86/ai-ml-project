@@ -10,3 +10,6 @@ body:
       description: What limitation or use case does this address?
     validations:
       required: true
+  - type: textarea
+    id: proposal
+    attributes:
