@@ -31,3 +31,6 @@ body:
       label: Environment
       options:
         - Local Python
+        - Docker Compose
+        - Other
+  - type: textarea
