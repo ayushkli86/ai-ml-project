@@ -8,3 +8,6 @@ Describe what changed and why.
 
 ## Verification
 
+- [ ] Tests added or updated where needed
+- [ ] Tests pass
+- [ ] Python compile check passes
