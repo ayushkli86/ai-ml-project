@@ -15,3 +15,6 @@ __pycache__/
 .coverage
 .coverage.*
 htmlcov/
+
+# Local application data (never commit user documents, indexes or databases)
+data/
