@@ -17,3 +17,4 @@ Describe what changed and why.
 
 ## Notes
 
+List configuration changes, migrations, limitations, or follow-up work.
