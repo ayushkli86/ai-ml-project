@@ -27,3 +27,6 @@ uploads/
 # Build and runtime output
 *.log
 *.pid
+tmp/
+temp/
+dist/
