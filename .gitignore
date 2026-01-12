@@ -24,3 +24,6 @@ app.db
 *.sqlite3
 uploads/
 
+# Build and runtime output
+*.log
+*.pid
