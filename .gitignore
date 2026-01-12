@@ -18,3 +18,6 @@ htmlcov/
 
 # Local application data (never commit user documents, indexes or databases)
 data/
+app.db
+*.db
+*.sqlite
