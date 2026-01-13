@@ -30,3 +30,6 @@ uploads/
 tmp/
 temp/
 dist/
+build/
+
+# Editor / OS files
