@@ -33,3 +33,6 @@ dist/
 build/
 
 # Editor / OS files
+.idea/
+.DS_Store
+Thumbs.db
