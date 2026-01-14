@@ -7,3 +7,4 @@ may be documented under **Unreleased**.
 
 ## Unreleased
 
+- Initial project version.
