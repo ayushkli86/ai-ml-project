@@ -13,3 +13,6 @@ deliberately disruptive behavior are not acceptable.
 - Explain disagreements calmly and assume good intent where reasonable.
 - Accept feedback and focus on what is best for the project.
 - Respect privacy. Do not publish another person's personal information.
+
+## Reporting
+
