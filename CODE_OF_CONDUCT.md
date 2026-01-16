@@ -19,3 +19,6 @@ deliberately disruptive behavior are not acceptable.
 Report conduct that violates this policy to the project maintainers through
 the private contact method listed in the repository profile. Include links or
 details needed to understand the incident. Do not post sensitive details in a
+public issue.
+
+Maintainers will review reports as promptly and fairly as possible and may
