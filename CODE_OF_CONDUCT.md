@@ -22,3 +22,4 @@ details needed to understand the incident. Do not post sensitive details in a
 public issue.
 
 Maintainers will review reports as promptly and fairly as possible and may
+remove comments, restrict participation, or take other appropriate action.
