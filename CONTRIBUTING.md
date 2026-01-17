@@ -7,3 +7,6 @@
 - Keep changes focused. Avoid unrelated refactoring or new dependencies.
 
 ## Development setup
+
+Follow [README.md](README.md) and install development dependencies:
+
