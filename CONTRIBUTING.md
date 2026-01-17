@@ -13,3 +13,6 @@ Follow [README.md](README.md) and install development dependencies:
 ```bash
 pip install -r requirements-dev.txt
 ```
+
+## Making a change
+
