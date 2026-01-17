@@ -25,3 +25,6 @@ pip install -r requirements-dev.txt
 ## Checks
 
 Run the relevant checks before opening a pull request:
+
+```bash
+.venv/bin/python -m pytest -q
