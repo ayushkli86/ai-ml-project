@@ -22,3 +22,6 @@ pip install -r requirements-dev.txt
 4. Update documentation when configuration, API behavior, or setup steps change.
 5. Do not commit secrets, local databases, uploaded documents, model files, or generated data.
 
+## Checks
+
+Run the relevant checks before opening a pull request:
