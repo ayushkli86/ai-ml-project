@@ -19,3 +19,6 @@ pip install -r requirements-dev.txt
 1. Create a branch for your change.
 2. Follow the existing code style and project structure.
 3. Add or update tests for behavior changes and bug fixes.
+4. Update documentation when configuration, API behavior, or setup steps change.
+5. Do not commit secrets, local databases, uploaded documents, model files, or generated data.
+
