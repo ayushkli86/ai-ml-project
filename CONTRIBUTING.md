@@ -16,3 +16,6 @@ pip install -r requirements-dev.txt
 
 ## Making a change
 
+1. Create a branch for your change.
+2. Follow the existing code style and project structure.
+3. Add or update tests for behavior changes and bug fixes.
