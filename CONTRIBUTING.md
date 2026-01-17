@@ -3,3 +3,7 @@
 ## Before making changes
 
 - Check existing issues and pull requests for related work.
+- For larger changes, open an issue first to agree on the scope.
+- Keep changes focused. Avoid unrelated refactoring or new dependencies.
+
+## Development setup
