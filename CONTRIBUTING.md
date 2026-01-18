@@ -28,3 +28,6 @@ Run the relevant checks before opening a pull request:
 
 ```bash
 .venv/bin/python -m pytest -q
+.venv/bin/python -m compileall -q documind migrations scripts tests
+node --check frontend/app.js
+git diff --check
