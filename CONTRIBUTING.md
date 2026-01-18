@@ -31,3 +31,6 @@ Run the relevant checks before opening a pull request:
 .venv/bin/python -m compileall -q documind migrations scripts tests
 node --check frontend/app.js
 git diff --check
+```
+
+If a change depends on Ollama, Redis, PostgreSQL, OCR, or reranking, include
