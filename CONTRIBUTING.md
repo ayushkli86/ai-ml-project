@@ -34,3 +34,7 @@ git diff --check
 ```
 
 If a change depends on Ollama, Redis, PostgreSQL, OCR, or reranking, include
+the runtime and configuration used to test it. Do not claim those integrations
+were tested if they were not.
+
+## Pull requests
