@@ -38,3 +38,6 @@ the runtime and configuration used to test it. Do not claim those integrations
 were tested if they were not.
 
 ## Pull requests
+
+Include what changed and why, configuration or migration changes, tests run
+and their results, and known limitations. Include screenshots for visible
