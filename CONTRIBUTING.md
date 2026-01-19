@@ -41,3 +41,6 @@ were tested if they were not.
 
 Include what changed and why, configuration or migration changes, tests run
 and their results, and known limitations. Include screenshots for visible
+frontend changes where useful.
+
+Keep pull requests focused. Never include real user documents, credentials,
