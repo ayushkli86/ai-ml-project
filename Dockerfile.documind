@@ -18,3 +18,7 @@ COPY documind ./documind
 COPY frontend ./frontend
 COPY alembic.ini ./alembic.ini
 COPY migrations ./migrations
+
+RUN useradd --create-home --uid 1000 documind && mkdir /data && chown documind:documind /data
+USER documind
+ENV DOCUMIND_DATA_DIR=/data
