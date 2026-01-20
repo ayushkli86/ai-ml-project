@@ -12,3 +12,6 @@ RUN apt-get update \
 
 WORKDIR /srv
 COPY requirements-documind.txt .
+RUN pip install --retries 5 -r requirements-documind.txt
+
+COPY documind ./documind
