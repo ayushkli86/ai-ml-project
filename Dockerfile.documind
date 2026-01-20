@@ -6,3 +6,6 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_DEFAULT_TIMEOUT=180
 
 # tesseract for OCR of scanned PDFs; add more languages with e.g. tesseract-ocr-nep (and set OCR_LANG=eng+nep)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng curl \
+    && rm -rf /var/lib/apt/lists/*
