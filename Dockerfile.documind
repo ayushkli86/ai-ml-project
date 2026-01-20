@@ -22,3 +22,6 @@ COPY migrations ./migrations
 RUN useradd --create-home --uid 1000 documind && mkdir /data && chown documind:documind /data
 USER documind
 ENV DOCUMIND_DATA_DIR=/data
+VOLUME /data
+EXPOSE 8000
+
