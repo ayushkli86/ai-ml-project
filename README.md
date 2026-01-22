@@ -6,3 +6,6 @@ DocuMind is a document storage and question-answering service. It accepts PDF fi
 
 ## How it works
 
+```text
+PDF
+ └─► Text extraction / OCR
