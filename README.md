@@ -9,3 +9,6 @@ DocuMind is a document storage and question-answering service. It accepts PDF fi
 ```text
 PDF
  └─► Text extraction / OCR
+      └─► Page-aware chunks
+           └─► Embeddings ──► ChromaDB
+
