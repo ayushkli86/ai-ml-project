@@ -27,3 +27,6 @@ Question
 - Reciprocal Rank Fusion (RRF), with optional cross-encoder reranking.
 - Answers linked to source filenames and page numbers.
 - Streaming answers through Server-Sent Events.
+- User accounts, JWT access and refresh tokens, role and scope checks.
+- Document ownership checks on listing, retrieval and search.
+- Background processing, retry support and optional signed webhooks.
