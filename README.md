@@ -18,3 +18,6 @@ Question
            └─► Optional cross-encoder
                 └─► Answer with source pages
 ```
+
+## Features
+
