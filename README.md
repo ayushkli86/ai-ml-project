@@ -30,3 +30,7 @@ Question
 - User accounts, JWT access and refresh tokens, role and scope checks.
 - Document ownership checks on listing, retrieval and search.
 - Background processing, retry support and optional signed webhooks.
+- PostgreSQL or SQLite for application data.
+- Ollama and Anthropic options for answer generation; Ollama or hash embeddings.
+
+## Requirements
