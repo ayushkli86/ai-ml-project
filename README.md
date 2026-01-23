@@ -12,3 +12,6 @@ PDF
       └─► Page-aware chunks
            └─► Embeddings ──► ChromaDB
 
+Question
+ └─► Vector search + BM25
+      └─► Reciprocal Rank Fusion
