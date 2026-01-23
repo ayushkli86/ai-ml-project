@@ -15,3 +15,6 @@ PDF
 Question
  └─► Vector search + BM25
       └─► Reciprocal Rank Fusion
+           └─► Optional cross-encoder
+                └─► Answer with source pages
+```
