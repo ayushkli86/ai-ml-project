@@ -24,3 +24,6 @@ Question
 - PDF upload, text extraction and OCR for scanned pages.
 - Page-aware chunking and persistent vector storage.
 - Dense vector search combined with BM25 keyword search.
+- Reciprocal Rank Fusion (RRF), with optional cross-encoder reranking.
+- Answers linked to source filenames and page numbers.
+- Streaming answers through Server-Sent Events.
