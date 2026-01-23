@@ -21,3 +21,6 @@ Question
 
 ## Features
 
+- PDF upload, text extraction and OCR for scanned pages.
+- Page-aware chunking and persistent vector storage.
+- Dense vector search combined with BM25 keyword search.
