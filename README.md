@@ -61,3 +61,6 @@ The Compose setup is the recommended way to run the application locally. It star
 
 1. Create the local environment file:
 
+   ```bash
+   cp .env.example .env
+   ```
