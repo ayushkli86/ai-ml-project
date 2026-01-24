@@ -49,3 +49,6 @@ The default models are:
 Pull them before starting the service:
 
 ```bash
+ollama pull nomic-embed-text
+ollama pull qwen3:4b
+```
