@@ -43,3 +43,6 @@ For the Docker setup:
 
 The default models are:
 
+- Embeddings: `nomic-embed-text`
+- Answer model: `qwen3:4b`
+
