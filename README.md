@@ -52,3 +52,6 @@ Pull them before starting the service:
 ollama pull nomic-embed-text
 ollama pull qwen3:4b
 ```
+
+For OCR, the Docker image installs Tesseract and English language data. Other OCR languages need their matching Tesseract language package and an appropriate `OCR_LANG` value.
+
