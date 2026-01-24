@@ -46,3 +46,6 @@ The default models are:
 - Embeddings: `nomic-embed-text`
 - Answer model: `qwen3:4b`
 
+Pull them before starting the service:
+
+```bash
