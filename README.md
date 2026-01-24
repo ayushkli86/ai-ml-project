@@ -34,3 +34,6 @@ Question
 - Ollama and Anthropic options for answer generation; Ollama or hash embeddings.
 
 ## Requirements
+
+For the Docker setup:
+
