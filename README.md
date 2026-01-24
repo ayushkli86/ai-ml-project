@@ -58,3 +58,6 @@ For OCR, the Docker image installs Tesseract and English language data. Other OC
 ## Run with Docker Compose
 
 The Compose setup is the recommended way to run the application locally. It starts the API and PostgreSQL and connects to the Ollama service already running on the Linux host.
+
+1. Create the local environment file:
+
