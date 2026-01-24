@@ -64,3 +64,6 @@ The Compose setup is the recommended way to run the application locally. It star
    ```bash
    cp .env.example .env
    ```
+
+2. Generate secrets:
+
