@@ -37,3 +37,6 @@ Question
 
 For the Docker setup:
 
+- Linux host with Docker Engine and the Docker Compose plugin.
+- Ollama installed and running on the host.
+- The models configured in `.env` downloaded in Ollama.
