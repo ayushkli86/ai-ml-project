@@ -67,3 +67,6 @@ The Compose setup is the recommended way to run the application locally. It star
 
 2. Generate secrets:
 
+   ```bash
+   python3 -c "import secrets; print(secrets.token_urlsafe(48))"
+   ```
