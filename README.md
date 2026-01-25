@@ -73,3 +73,6 @@ The Compose setup is the recommended way to run the application locally. It star
 
    Put the generated value in `JWT_SECRET` in `.env`. Set a separate strong value for `POSTGRES_PASSWORD`. Do not commit `.env`.
 
+3. Start the services:
+
+   ```bash
