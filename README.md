@@ -82,3 +82,6 @@ The Compose setup is the recommended way to run the application locally. It star
 4. Check the service:
 
    ```bash
+   curl http://127.0.0.1:8768/health
+   curl http://127.0.0.1:8768/ready
+   ```
