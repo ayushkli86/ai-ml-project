@@ -70,3 +70,6 @@ The Compose setup is the recommended way to run the application locally. It star
    ```bash
    python3 -c "import secrets; print(secrets.token_urlsafe(48))"
    ```
+
+   Put the generated value in `JWT_SECRET` in `.env`. Set a separate strong value for `POSTGRES_PASSWORD`. Do not commit `.env`.
+
