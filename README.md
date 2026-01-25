@@ -79,3 +79,6 @@ The Compose setup is the recommended way to run the application locally. It star
    docker compose -f docker-compose.documind.yml --env-file .env up --build -d
    ```
 
+4. Check the service:
+
+   ```bash
