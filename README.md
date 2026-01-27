@@ -94,3 +94,6 @@ Open the application at [http://localhost:8768](http://localhost:8768). The API 
 - The API binds to `127.0.0.1` on `DOCUMIND_PORT` (default `8768`).
 - PostgreSQL is published on `127.0.0.1:5433`.
 - Uploaded files and the ChromaDB index are stored in the `documind-data` volume. PostgreSQL data is stored in `pg-data`.
+- The API runs as a non-root user and starts with one Uvicorn worker.
+- Alembic migrations run before the API starts.
+
