@@ -100,3 +100,6 @@ Open the application at [http://localhost:8768](http://localhost:8768). The API 
 To use a different local API port, set `DOCUMIND_PORT` in `.env` and restart the Compose stack.
 
 Useful commands:
+
+```bash
+# View service status
