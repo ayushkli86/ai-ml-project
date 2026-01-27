@@ -85,3 +85,6 @@ The Compose setup is the recommended way to run the application locally. It star
    curl http://127.0.0.1:8768/health
    curl http://127.0.0.1:8768/ready
    ```
+
+Open the application at [http://localhost:8768](http://localhost:8768). The API documentation is at [http://localhost:8768/docs](http://localhost:8768/docs).
+
