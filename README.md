@@ -88,3 +88,6 @@ The Compose setup is the recommended way to run the application locally. It star
 
 Open the application at [http://localhost:8768](http://localhost:8768). The API documentation is at [http://localhost:8768/docs](http://localhost:8768/docs).
 
+### Docker network and storage
+
+- The API uses Linux host networking to reach Ollama at `127.0.0.1:11434`.
