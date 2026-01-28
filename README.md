@@ -106,3 +106,6 @@ Useful commands:
 docker compose -f docker-compose.documind.yml ps
 
 # Follow API logs
+docker compose -f docker-compose.documind.yml logs -f documind
+
+# Stop the services (volumes are kept)
