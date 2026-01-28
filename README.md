@@ -109,3 +109,6 @@ docker compose -f docker-compose.documind.yml ps
 docker compose -f docker-compose.documind.yml logs -f documind
 
 # Stop the services (volumes are kept)
+docker compose -f docker-compose.documind.yml down
+
+# Stop the services and delete their stored data
