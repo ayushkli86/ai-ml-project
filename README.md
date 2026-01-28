@@ -103,3 +103,6 @@ Useful commands:
 
 ```bash
 # View service status
+docker compose -f docker-compose.documind.yml ps
+
+# Follow API logs
