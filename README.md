@@ -122,3 +122,6 @@ The application can run locally with SQLite and an embedded ChromaDB store. Post
 
 Create and activate a virtual environment, then install the application dependencies:
 
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
