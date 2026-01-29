@@ -131,3 +131,6 @@ pip install -r requirements-documind.txt
 Install Tesseract on the host if OCR is needed. On Debian or Ubuntu:
 
 ```bash
+sudo apt-get update
+sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+```
