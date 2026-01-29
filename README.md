@@ -112,3 +112,6 @@ docker compose -f docker-compose.documind.yml logs -f documind
 docker compose -f docker-compose.documind.yml down
 
 # Stop the services and delete their stored data
+# Warning: this permanently removes the Compose database and document volumes.
+docker compose -f docker-compose.documind.yml down -v
+```
