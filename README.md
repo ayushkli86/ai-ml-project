@@ -119,3 +119,6 @@ docker compose -f docker-compose.documind.yml down -v
 ## Run without Docker
 
 The application can run locally with SQLite and an embedded ChromaDB store. PostgreSQL is not required for this mode.
+
+Create and activate a virtual environment, then install the application dependencies:
+
