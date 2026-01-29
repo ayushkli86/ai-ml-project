@@ -128,3 +128,6 @@ source .venv/bin/activate
 pip install -r requirements-documind.txt
 ```
 
+Install Tesseract on the host if OCR is needed. On Debian or Ubuntu:
+
+```bash
