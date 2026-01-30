@@ -146,3 +146,6 @@ Edit `.env` and set `JWT_SECRET`. Keep Ollama running and make sure the configur
 ```bash
 set -a
 source .env
+set +a
+uvicorn documind.main:app --reload
+```
