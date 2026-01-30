@@ -143,3 +143,6 @@ cp .env.example .env
 
 Edit `.env` and set `JWT_SECRET`. Keep Ollama running and make sure the configured models are available. Load the variables and start the API:
 
+```bash
+set -a
+source .env
