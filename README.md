@@ -134,3 +134,6 @@ Install Tesseract on the host if OCR is needed. On Debian or Ubuntu:
 sudo apt-get update
 sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
 ```
+
+Create the environment file, set a persistent JWT secret, and configure Ollama:
+
