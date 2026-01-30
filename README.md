@@ -149,3 +149,6 @@ source .env
 set +a
 uvicorn documind.main:app --reload
 ```
+
+The local API listens on [http://localhost:8000](http://localhost:8000). The frontend is served by FastAPI; there is no separate frontend development server.
+
