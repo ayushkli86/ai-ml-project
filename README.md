@@ -137,3 +137,6 @@ sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
 
 Create the environment file, set a persistent JWT secret, and configure Ollama:
 
+```bash
+cp .env.example .env
+```
