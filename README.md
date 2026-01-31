@@ -155,3 +155,6 @@ The local API listens on [http://localhost:8000](http://localhost:8000). The fro
 For a local pipeline that does not call Ollama, set:
 
 ```env
+EMBEDDING_PROVIDER=hash
+LLM_PROVIDER=extractive
+```
