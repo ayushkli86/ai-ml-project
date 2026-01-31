@@ -158,3 +158,6 @@ For a local pipeline that does not call Ollama, set:
 EMBEDDING_PROVIDER=hash
 LLM_PROVIDER=extractive
 ```
+
+This mode is useful for development and tests. It uses hash embeddings and extractive answers rather than an LLM-generated response.
+
