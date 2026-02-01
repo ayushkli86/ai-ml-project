@@ -167,3 +167,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 
 | Variable | Purpose |
 |---|---|
+| `JWT_SECRET` | Secret used to sign authentication tokens. Set a persistent random value. |
+| `DOCUMIND_DATABASE_URL` | SQLAlchemy database URL. Defaults to SQLite under `DOCUMIND_DATA_DIR`. |
+| `DOCUMIND_DATA_DIR` | Directory for uploaded files and local vector data. |
