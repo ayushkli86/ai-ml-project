@@ -170,3 +170,7 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 | `JWT_SECRET` | Secret used to sign authentication tokens. Set a persistent random value. |
 | `DOCUMIND_DATABASE_URL` | SQLAlchemy database URL. Defaults to SQLite under `DOCUMIND_DATA_DIR`. |
 | `DOCUMIND_DATA_DIR` | Directory for uploaded files and local vector data. |
+| `DOCUMIND_PORT` | API port in the Docker Compose setup. Default: `8768`. |
+| `EMBEDDING_PROVIDER` | `ollama` or `hash`. |
+| `EMBEDDING_MODEL` | Ollama embedding model. Default: `nomic-embed-text`. |
+| `OLLAMA_URL` | Ollama API URL. Default: `http://localhost:11434`. |
