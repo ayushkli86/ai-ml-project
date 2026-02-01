@@ -177,3 +177,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 | `LLM_PROVIDER` | `ollama`, `anthropic` or `extractive`. |
 | `LLM_MODEL` | Model name used by the selected LLM provider. |
 | `ANTHROPIC_API_KEY` | API key when using the Anthropic provider. |
+| `CHUNK_SIZE`, `CHUNK_OVERLAP` | Text chunk size and overlap. |
+| `TOP_K`, `MIN_SCORE` | Retrieval count and minimum relevance score. |
+| `HYBRID_SEARCH` | Enables combined vector and BM25 retrieval. |
