@@ -164,3 +164,6 @@ This mode is useful for development and tests. It uses hash embeddings and extra
 ## Configuration
 
 Configuration is read from environment variables. Copy `.env.example` to `.env` and change the values needed for your setup.
+
+| Variable | Purpose |
+|---|---|
