@@ -174,3 +174,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 | `EMBEDDING_PROVIDER` | `ollama` or `hash`. |
 | `EMBEDDING_MODEL` | Ollama embedding model. Default: `nomic-embed-text`. |
 | `OLLAMA_URL` | Ollama API URL. Default: `http://localhost:11434`. |
+| `LLM_PROVIDER` | `ollama`, `anthropic` or `extractive`. |
+| `LLM_MODEL` | Model name used by the selected LLM provider. |
+| `ANTHROPIC_API_KEY` | API key when using the Anthropic provider. |
