@@ -180,3 +180,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 | `CHUNK_SIZE`, `CHUNK_OVERLAP` | Text chunk size and overlap. |
 | `TOP_K`, `MIN_SCORE` | Retrieval count and minimum relevance score. |
 | `HYBRID_SEARCH` | Enables combined vector and BM25 retrieval. |
+| `RERANKER` | Set to `cross-encoder` to enable reranking. Default: `none`. |
+| `RERANK_MODEL` | Cross-encoder model name. |
+| `MAX_UPLOAD_MB` | Maximum PDF upload size. |
