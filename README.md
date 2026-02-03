@@ -189,3 +189,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 | `RATE_LIMIT_PER_MIN` | General request rate limit. |
 | `AUTH_RATE_LIMIT_PER_MIN` | Authentication request limit. |
 | `REDIS_URL` | Optional Redis connection for shared state and job queue features. |
+| `METRICS_TOKEN` | Enables the protected `/metrics` endpoint when set. |
+| `WEBHOOK_SECRET` | Secret used to sign webhook requests. Defaults to the JWT secret if unset. |
+| `WEBHOOK_ALLOW_PRIVATE` | Allows callbacks to private network addresses. Keep disabled unless required. |
