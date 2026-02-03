@@ -183,3 +183,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 | `RERANKER` | Set to `cross-encoder` to enable reranking. Default: `none`. |
 | `RERANK_MODEL` | Cross-encoder model name. |
 | `MAX_UPLOAD_MB` | Maximum PDF upload size. |
+| `MAX_PDF_PAGES` | Maximum pages accepted in a PDF. |
+| `MAX_DOCUMENT_CHARS` | Maximum extracted characters per document. |
+| `OCR_ENABLED`, `OCR_LANG`, `OCR_MAX_PAGES` | OCR toggle, Tesseract language and page limit. |
