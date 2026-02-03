@@ -186,3 +186,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 | `MAX_PDF_PAGES` | Maximum pages accepted in a PDF. |
 | `MAX_DOCUMENT_CHARS` | Maximum extracted characters per document. |
 | `OCR_ENABLED`, `OCR_LANG`, `OCR_MAX_PAGES` | OCR toggle, Tesseract language and page limit. |
+| `RATE_LIMIT_PER_MIN` | General request rate limit. |
+| `AUTH_RATE_LIMIT_PER_MIN` | Authentication request limit. |
+| `REDIS_URL` | Optional Redis connection for shared state and job queue features. |
