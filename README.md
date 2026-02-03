@@ -195,3 +195,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 
 Other settings, including token expiry, Chroma server connection, cache lifetime and request timeouts, are defined in `documind/config.py`.
 
+## API
+
+All protected endpoints require an access token in the header:
