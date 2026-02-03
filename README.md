@@ -192,3 +192,6 @@ Configuration is read from environment variables. Copy `.env.example` to `.env` 
 | `METRICS_TOKEN` | Enables the protected `/metrics` endpoint when set. |
 | `WEBHOOK_SECRET` | Secret used to sign webhook requests. Defaults to the JWT secret if unset. |
 | `WEBHOOK_ALLOW_PRIVATE` | Allows callbacks to private network addresses. Keep disabled unless required. |
+
+Other settings, including token expiry, Chroma server connection, cache lifetime and request timeouts, are defined in `documind/config.py`.
+
