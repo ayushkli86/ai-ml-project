@@ -204,3 +204,6 @@ Authorization: Bearer <access-token>
 ```
 
 | Method | Path | Description |
+|---|---|---|
+| POST | `/auth/register` | Create an account. |
+| POST | `/auth/login` | Sign in and receive access and refresh tokens. |
