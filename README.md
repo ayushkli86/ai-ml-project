@@ -198,3 +198,6 @@ Other settings, including token expiry, Chroma server connection, cache lifetime
 ## API
 
 All protected endpoints require an access token in the header:
+
+```http
+Authorization: Bearer <access-token>
