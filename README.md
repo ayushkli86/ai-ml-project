@@ -210,3 +210,6 @@ Authorization: Bearer <access-token>
 | POST | `/auth/refresh` | Rotate a refresh token. |
 | POST | `/auth/logout` | Revoke the refresh-token family. |
 | POST | `/oauth/token` | Obtain a token using client credentials. |
+| POST | `/clients` | Create an API client (requires permission). |
+| GET | `/clients` | List API clients (requires permission). |
+| DELETE | `/clients/{client_id}` | Revoke an API client. |
