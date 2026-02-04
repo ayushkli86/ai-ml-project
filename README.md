@@ -216,3 +216,6 @@ Authorization: Bearer <access-token>
 | POST | `/documents` | Upload a PDF for processing. |
 | GET | `/documents` | List the signed-in user's documents. |
 | GET | `/documents/{doc_id}` | Get document status and details. |
+| POST | `/documents/{doc_id}/retry` | Retry a failed document. |
+| DELETE | `/documents/{doc_id}` | Delete a document and its stored content. |
+| POST | `/query` | Ask a question about the user's documents. |
