@@ -213,3 +213,6 @@ Authorization: Bearer <access-token>
 | POST | `/clients` | Create an API client (requires permission). |
 | GET | `/clients` | List API clients (requires permission). |
 | DELETE | `/clients/{client_id}` | Revoke an API client. |
+| POST | `/documents` | Upload a PDF for processing. |
+| GET | `/documents` | List the signed-in user's documents. |
+| GET | `/documents/{doc_id}` | Get document status and details. |
