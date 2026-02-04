@@ -219,3 +219,6 @@ Authorization: Bearer <access-token>
 | POST | `/documents/{doc_id}/retry` | Retry a failed document. |
 | DELETE | `/documents/{doc_id}` | Delete a document and its stored content. |
 | POST | `/query` | Ask a question about the user's documents. |
+| POST | `/query/stream` | Stream an answer using Server-Sent Events. |
+| WS | `/ws/documents/{doc_id}` | Receive document processing updates. |
+| GET | `/admin/stats` | View administrative statistics (admin scope). |
