@@ -201,3 +201,6 @@ All protected endpoints require an access token in the header:
 
 ```http
 Authorization: Bearer <access-token>
+```
+
+| Method | Path | Description |
