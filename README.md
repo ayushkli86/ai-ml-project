@@ -207,3 +207,6 @@ Authorization: Bearer <access-token>
 |---|---|---|
 | POST | `/auth/register` | Create an account. |
 | POST | `/auth/login` | Sign in and receive access and refresh tokens. |
+| POST | `/auth/refresh` | Rotate a refresh token. |
+| POST | `/auth/logout` | Revoke the refresh-token family. |
+| POST | `/oauth/token` | Obtain a token using client credentials. |
