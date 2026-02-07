@@ -225,3 +225,6 @@ Authorization: Bearer <access-token>
 | GET | `/health` | Liveness check. |
 | GET | `/ready` | Dependency readiness check. |
 | GET | `/metrics` | Prometheus metrics; disabled unless `METRICS_TOKEN` is set. |
+
+See the interactive API documentation at `/docs` for request schemas and response formats.
+
