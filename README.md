@@ -222,3 +222,6 @@ Authorization: Bearer <access-token>
 | POST | `/query/stream` | Stream an answer using Server-Sent Events. |
 | WS | `/ws/documents/{doc_id}` | Receive document processing updates. |
 | GET | `/admin/stats` | View administrative statistics (admin scope). |
+| GET | `/health` | Liveness check. |
+| GET | `/ready` | Dependency readiness check. |
+| GET | `/metrics` | Prometheus metrics; disabled unless `METRICS_TOKEN` is set. |
