@@ -231,3 +231,6 @@ See the interactive API documentation at `/docs` for request schemas and respons
 ## Database migrations
 
 Alembic manages schema changes. Docker runs `alembic upgrade head` before starting the API.
+
+For local development, load the same environment variables used by the application, then run:
+
