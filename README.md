@@ -234,3 +234,6 @@ Alembic manages schema changes. Docker runs `alembic upgrade head` before starti
 
 For local development, load the same environment variables used by the application, then run:
 
+```bash
+set -a
+source .env
