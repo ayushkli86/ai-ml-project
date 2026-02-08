@@ -228,3 +228,6 @@ Authorization: Bearer <access-token>
 
 See the interactive API documentation at `/docs` for request schemas and response formats.
 
+## Database migrations
+
+Alembic manages schema changes. Docker runs `alembic upgrade head` before starting the API.
