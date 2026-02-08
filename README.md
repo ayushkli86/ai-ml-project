@@ -237,3 +237,6 @@ For local development, load the same environment variables used by the applicati
 ```bash
 set -a
 source .env
+set +a
+
+alembic upgrade head
