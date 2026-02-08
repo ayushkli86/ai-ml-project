@@ -240,3 +240,6 @@ source .env
 set +a
 
 alembic upgrade head
+alembic check
+```
+
