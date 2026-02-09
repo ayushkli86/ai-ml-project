@@ -246,3 +246,6 @@ alembic check
 To create a migration after changing SQLAlchemy models:
 
 ```bash
+alembic revision --autogenerate -m "describe the change"
+```
+
