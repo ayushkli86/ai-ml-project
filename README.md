@@ -252,3 +252,6 @@ alembic revision --autogenerate -m "describe the change"
 If a database was created earlier using SQLAlchemy `create_all`, back it up and compare its schema with the initial migration before using `alembic stamp head`. Stamping records a migration baseline; it does not create or modify tables.
 
 ## Optional Redis and background workers
+
+Without `REDIS_URL`, the application uses its in-process fallbacks. To use Redis-backed shared state and queued document processing, configure `REDIS_URL` and run a worker:
+
