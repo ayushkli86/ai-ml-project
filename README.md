@@ -243,3 +243,6 @@ alembic upgrade head
 alembic check
 ```
 
+To create a migration after changing SQLAlchemy models:
+
+```bash
