@@ -255,3 +255,6 @@ If a database was created earlier using SQLAlchemy `create_all`, back it up and 
 
 Without `REDIS_URL`, the application uses its in-process fallbacks. To use Redis-backed shared state and queued document processing, configure `REDIS_URL` and run a worker:
 
+```bash
+python -m documind.worker
+```
