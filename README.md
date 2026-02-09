@@ -258,3 +258,6 @@ Without `REDIS_URL`, the application uses its in-process fallbacks. To use Redis
 ```bash
 python -m documind.worker
 ```
+
+The default Compose file does not start Redis or a worker. Provide a Redis service separately before enabling this mode.
+
