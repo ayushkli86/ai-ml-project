@@ -261,3 +261,6 @@ python -m documind.worker
 
 The default Compose file does not start Redis or a worker. Provide a Redis service separately before enabling this mode.
 
+A worker smoke test is available for a disposable Redis database:
+
+```bash
