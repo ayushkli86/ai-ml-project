@@ -270,3 +270,6 @@ REDIS_URL=redis://127.0.0.1:6379/15 .venv/bin/python scripts/redis_worker_smoke.
 Use a test Redis database, not one containing production jobs. The script uses temporary application storage and exercises job retry behavior.
 
 ## Optional cross-encoder reranking
+
+Reranking is off by default. It requires PyTorch and downloads the configured model the first time it runs.
+
