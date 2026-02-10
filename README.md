@@ -264,3 +264,6 @@ The default Compose file does not start Redis or a worker. Provide a Redis servi
 A worker smoke test is available for a disposable Redis database:
 
 ```bash
+REDIS_URL=redis://127.0.0.1:6379/15 .venv/bin/python scripts/redis_worker_smoke.py
+```
+
