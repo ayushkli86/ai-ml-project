@@ -276,3 +276,6 @@ Reranking is off by default. It requires PyTorch and downloads the configured mo
 For a CPU-only installation:
 
 ```bash
+pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
+pip install -r requirements-rerank.txt
+```
