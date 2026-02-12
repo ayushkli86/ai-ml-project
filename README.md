@@ -273,3 +273,6 @@ Use a test Redis database, not one containing production jobs. The script uses t
 
 Reranking is off by default. It requires PyTorch and downloads the configured model the first time it runs.
 
+For a CPU-only installation:
+
+```bash
