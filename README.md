@@ -279,3 +279,6 @@ For a CPU-only installation:
 pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.2"
 pip install -r requirements-rerank.txt
 ```
+
+For NVIDIA GPUs, install a PyTorch build that matches the installed CUDA driver instead. Then set:
+
