@@ -282,3 +282,6 @@ pip install -r requirements-rerank.txt
 
 For NVIDIA GPUs, install a PyTorch build that matches the installed CUDA driver instead. Then set:
 
+```env
+RERANKER=cross-encoder
+RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2
