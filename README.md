@@ -285,3 +285,6 @@ For NVIDIA GPUs, install a PyTorch build that matches the installed CUDA driver 
 ```env
 RERANKER=cross-encoder
 RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2
+```
+
+Run the included benchmark with:
