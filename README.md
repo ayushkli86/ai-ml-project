@@ -297,3 +297,6 @@ The benchmark is a small smoke test, not a quality evaluation for a production d
 
 ## Tests
 
+Install the development dependencies:
+
+```bash
