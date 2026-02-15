@@ -294,3 +294,6 @@ RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2 .venv/bin/python scripts/bench
 ```
 
 The benchmark is a small smoke test, not a quality evaluation for a production dataset.
+
+## Tests
+
