@@ -300,3 +300,6 @@ The benchmark is a small smoke test, not a quality evaluation for a production d
 Install the development dependencies:
 
 ```bash
+pip install -r requirements-dev.txt
+```
+
