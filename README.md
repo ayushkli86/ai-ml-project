@@ -316,3 +316,6 @@ Run syntax and formatting checks:
 node --check frontend/app.js
 git diff --check
 ```
+
+The default tests use offline embeddings and extractive answers. Ollama, Redis workers and cross-encoder behavior should also be tested in the corresponding runtime when those services are enabled.
+
