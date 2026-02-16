@@ -306,3 +306,6 @@ pip install -r requirements-dev.txt
 Run the test suite:
 
 ```bash
+.venv/bin/python -m pytest -q
+```
+
