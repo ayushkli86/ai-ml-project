@@ -309,3 +309,7 @@ Run the test suite:
 .venv/bin/python -m pytest -q
 ```
 
+Run syntax and formatting checks:
+
+```bash
+.venv/bin/python -m compileall -q documind migrations scripts tests
