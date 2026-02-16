@@ -313,3 +313,6 @@ Run syntax and formatting checks:
 
 ```bash
 .venv/bin/python -m compileall -q documind migrations scripts tests
+node --check frontend/app.js
+git diff --check
+```
