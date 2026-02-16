@@ -303,3 +303,6 @@ Install the development dependencies:
 pip install -r requirements-dev.txt
 ```
 
+Run the test suite:
+
+```bash
