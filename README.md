@@ -319,3 +319,6 @@ git diff --check
 
 The default tests use offline embeddings and extractive answers. Ollama, Redis workers and cross-encoder behavior should also be tested in the corresponding runtime when those services are enabled.
 
+A basic end-to-end smoke test against a running API is available:
+
+```bash
