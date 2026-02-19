@@ -328,3 +328,6 @@ A basic end-to-end smoke test against a running API is available:
 Use a test instance and disposable account when running it.
 
 ## Deployment notes
+
+The API and database ports in the Compose setup are bound to loopback. Do not expose PostgreSQL or the API port directly to the internet.
+
