@@ -325,3 +325,6 @@ A basic end-to-end smoke test against a running API is available:
 .venv/bin/python scripts/e2e_smoke.py http://127.0.0.1:8768
 ```
 
+Use a test instance and disposable account when running it.
+
+## Deployment notes
