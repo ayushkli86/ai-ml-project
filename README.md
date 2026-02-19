@@ -322,3 +322,6 @@ The default tests use offline embeddings and extractive answers. Ollama, Redis w
 A basic end-to-end smoke test against a running API is available:
 
 ```bash
+.venv/bin/python scripts/e2e_smoke.py http://127.0.0.1:8768
+```
+
