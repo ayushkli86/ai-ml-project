@@ -331,3 +331,6 @@ Use a test instance and disposable account when running it.
 
 The API and database ports in the Compose setup are bound to loopback. Do not expose PostgreSQL or the API port directly to the internet.
 
+An example Nginx reverse-proxy configuration with HTTPS and streaming support is in `deploy/nginx/documind.conf.example`. It is a template; configure DNS, certificates, firewall rules, backups and monitoring for the host before using it. Validate an Nginx configuration with `nginx -t` before reloading the service.
+
+The application trusts forwarded proxy headers only from loopback. If you put it behind a reverse proxy, keep the API private and ensure the proxy replaces forwarded client-address headers rather than trusting values supplied by clients.
