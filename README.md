@@ -337,3 +337,6 @@ The application trusts forwarded proxy headers only from loopback. If you put it
 
 Webhook callbacks are signed with an HMAC header. Callback destinations are checked to prevent requests to local and private addresses by default, and the outbound connection is pinned to the validated address. Keep outbound network restrictions enabled as an additional safeguard.
 
+Back up both PostgreSQL and the document/vector storage volumes. Test restoring the backups periodically.
+
+
