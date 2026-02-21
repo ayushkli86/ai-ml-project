@@ -340,3 +340,6 @@ Webhook callbacks are signed with an HMAC header. Callback destinations are chec
 Back up both PostgreSQL and the document/vector storage volumes. Test restoring the backups periodically.
 
 
+## License and project policies
+
+DocuMind is released under the [MIT License](LICENSE). Contributions are subject to the [contribution guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue, follow [SECURITY.md](SECURITY.md). Project changes are tracked in the [changelog](CHANGELOG.md).
