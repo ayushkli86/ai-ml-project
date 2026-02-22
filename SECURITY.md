@@ -13,3 +13,6 @@ Use GitHub's **Report a vulnerability** option in the repository's Security
 tab to send a private report. Include a description of the issue, its potential
 impact, steps to reproduce it or a proof of concept, and affected versions or
 configuration.
+
+Remove secrets and personal data from reports. Do not include passwords, API
+keys, access tokens, or private documents.
