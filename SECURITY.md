@@ -10,3 +10,6 @@ branch. No older release series are maintained at this time.
 Do not report security vulnerabilities in public issues or pull requests.
 
 Use GitHub's **Report a vulnerability** option in the repository's Security
+tab to send a private report. Include a description of the issue, its potential
+impact, steps to reproduce it or a proof of concept, and affected versions or
+configuration.
