@@ -19,3 +19,4 @@ keys, access tokens, or private documents.
 
 The maintainers will acknowledge reports when practical, investigate the
 issue, and coordinate a fix and disclosure. There is no guaranteed response
+time or bug-bounty program.
