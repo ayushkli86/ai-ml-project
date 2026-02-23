@@ -16,3 +16,6 @@ configuration.
 
 Remove secrets and personal data from reports. Do not include passwords, API
 keys, access tokens, or private documents.
+
+The maintainers will acknowledge reports when practical, investigate the
+issue, and coordinate a fix and disclosure. There is no guaranteed response
