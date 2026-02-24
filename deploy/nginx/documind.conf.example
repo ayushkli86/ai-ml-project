@@ -1,0 +1,2 @@
+# DocuMind Nginx reverse proxy template.
+# Copy to /etc/nginx/sites-available/documind after replacing documind.example.com
