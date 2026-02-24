@@ -6,3 +6,7 @@
 # Uvicorn trusts forwarded headers ONLY from 127.0.0.1; this proxy overwrites
 # (never appends) the forwarded client IP header.
 #
+# Keep client_max_body_size at least MAX_UPLOAD_MB + 2 MB for multipart overhead.
+
+upstream documind_api {
+    server 127.0.0.1:8768;
