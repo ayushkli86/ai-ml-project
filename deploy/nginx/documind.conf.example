@@ -1,2 +1,5 @@
 # DocuMind Nginx reverse proxy template.
 # Copy to /etc/nginx/sites-available/documind after replacing documind.example.com
+# and installing a valid certificate. Do not enable this template unchanged.
+#
+# The API listens only on 127.0.0.1:8768. Nginx must run on the same host.
