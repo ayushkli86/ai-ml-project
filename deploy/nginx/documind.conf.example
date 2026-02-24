@@ -3,3 +3,6 @@
 # and installing a valid certificate. Do not enable this template unchanged.
 #
 # The API listens only on 127.0.0.1:8768. Nginx must run on the same host.
+# Uvicorn trusts forwarded headers ONLY from 127.0.0.1; this proxy overwrites
+# (never appends) the forwarded client IP header.
+#
