@@ -13,3 +13,6 @@ upstream documind_api {
     keepalive 16;
 }
 
+server {
+    listen 80;
+    listen [::]:80;
