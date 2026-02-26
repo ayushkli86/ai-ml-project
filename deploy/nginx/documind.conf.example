@@ -16,3 +16,6 @@ upstream documind_api {
 server {
     listen 80;
     listen [::]:80;
+    server_name documind.example.com;
+    return 301 https://$host$request_uri;
+}
