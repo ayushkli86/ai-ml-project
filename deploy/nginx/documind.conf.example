@@ -32,3 +32,6 @@ server {
     ssl_session_cache shared:DocuMindTLS:10m;
     ssl_session_tickets off;
 
+    # MAX_UPLOAD_MB defaults to 20; 22m leaves room for multipart headers.
+    client_max_body_size 22m;
+    client_body_timeout 60s;
