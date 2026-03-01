@@ -29,3 +29,6 @@ server {
     ssl_certificate_key /etc/letsencrypt/live/documind.example.com/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_session_timeout 1d;
+    ssl_session_cache shared:DocuMindTLS:10m;
+    ssl_session_tickets off;
+
