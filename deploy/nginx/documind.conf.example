@@ -35,3 +35,6 @@ server {
     # MAX_UPLOAD_MB defaults to 20; 22m leaves room for multipart headers.
     client_max_body_size 22m;
     client_body_timeout 60s;
+    send_timeout 360s;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
