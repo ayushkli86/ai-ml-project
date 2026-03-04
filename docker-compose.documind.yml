@@ -1,1 +1,4 @@
 # DocuMind stack: API + Postgres; reuses the host Ollama service and its existing models.
+#
+#   cp .env.example .env     # set a strong JWT_SECRET and POSTGRES_PASSWORD first
+#   docker compose -f docker-compose.documind.yml --env-file .env up --build
