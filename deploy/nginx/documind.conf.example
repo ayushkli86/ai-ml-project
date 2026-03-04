@@ -56,3 +56,6 @@ server {
         proxy_read_timeout 360s;
     }
 
+    # SSE must stream immediately rather than being buffered by Nginx.
+    location = /query/stream {
+        proxy_pass http://documind_api;
