@@ -59,3 +59,6 @@ server {
     # SSE must stream immediately rather than being buffered by Nginx.
     location = /query/stream {
         proxy_pass http://documind_api;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
