@@ -71,3 +71,6 @@ server {
         proxy_read_timeout 360s;
         proxy_send_timeout 360s;
         add_header X-Accel-Buffering no;
+        # Nginx add_header inheritance is replaced inside this location,
+        # so repeat the security headers here as well.
+        add_header Strict-Transport-Security "max-age=31536000" always;
