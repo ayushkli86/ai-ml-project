@@ -1,0 +1,1 @@
+# DocuMind stack: API + Postgres; reuses the host Ollama service and its existing models.
