@@ -5,3 +5,6 @@
 #
 # API: http://localhost:${DOCUMIND_PORT:-8768}/docs; Ollama must be running on the host.
 name: documind
+
+services:
+  documind:
