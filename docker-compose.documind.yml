@@ -29,3 +29,6 @@ services:
       DOCUMIND_DATABASE_URL: postgresql+psycopg://documind:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@127.0.0.1:5433/documind
       OLLAMA_URL: http://127.0.0.1:11434
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-qwen3:4b}
