@@ -23,3 +23,6 @@ services:
       retries: 3
     environment:
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in .env}
+      AUTO_CREATE_TABLES: "false"
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      AUTH_RATE_LIMIT_PER_MIN: ${AUTH_RATE_LIMIT_PER_MIN:-10}
