@@ -8,3 +8,6 @@ name: documind
 
 services:
   documind:
+    build:
+      context: .
+      dockerfile: Dockerfile.documind
