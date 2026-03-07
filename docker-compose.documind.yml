@@ -11,3 +11,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.documind
+    network_mode: host
+    # Trust forwarded headers only from loopback. The API is loopback-bound, and
+    # the same-host Nginx template overwrites X-Forwarded-* before proxying.
