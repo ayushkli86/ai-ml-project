@@ -26,3 +26,6 @@ services:
       AUTO_CREATE_TABLES: "false"
       METRICS_TOKEN: ${METRICS_TOKEN:-}
       AUTH_RATE_LIMIT_PER_MIN: ${AUTH_RATE_LIMIT_PER_MIN:-10}
+      DOCUMIND_DATABASE_URL: postgresql+psycopg://documind:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@127.0.0.1:5433/documind
+      OLLAMA_URL: http://127.0.0.1:11434
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
