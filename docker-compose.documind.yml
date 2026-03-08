@@ -38,3 +38,6 @@ services:
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
       MAX_PDF_PAGES: ${MAX_PDF_PAGES:-500}
       MAX_DOCUMENT_CHARS: ${MAX_DOCUMENT_CHARS:-5000000}
+    volumes:
+      - documind-data:/data          # uploaded PDFs + Chroma vector index
+    depends_on:
