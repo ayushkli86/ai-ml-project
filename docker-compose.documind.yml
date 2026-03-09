@@ -44,3 +44,6 @@ services:
       db:
         condition: service_healthy
     restart: unless-stopped
+
+  db:
+    image: postgres:16
