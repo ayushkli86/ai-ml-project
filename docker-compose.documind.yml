@@ -53,3 +53,6 @@ services:
       POSTGRES_USER: documind
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
       POSTGRES_DB: documind
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
