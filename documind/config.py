@@ -11,3 +11,6 @@ def _int(name: str, default: int) -> int:
 
 
 def _float(name: str, default: float) -> float:
+    return float(os.getenv(name, default))
+
+
