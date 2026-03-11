@@ -5,3 +5,6 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+
+def _int(name: str, default: int) -> int:
+    return int(os.getenv(name, default))
