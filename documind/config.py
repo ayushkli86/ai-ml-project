@@ -20,3 +20,7 @@ def _bool(name: str, default: bool) -> bool:
 
 def _list(name: str) -> tuple[str, ...]:
     return tuple(x.strip().lower() for x in os.getenv(name, "").split(",") if x.strip())
+
+
+@dataclass(frozen=True)
+class Settings:
