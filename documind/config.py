@@ -30,3 +30,6 @@ class Settings:
     auto_create_tables: bool = field(default_factory=lambda: _bool("AUTO_CREATE_TABLES", True))
     redis_url: str = field(default_factory=lambda: os.getenv("REDIS_URL", ""))        # "" => in-process fallbacks
     chroma_host: str = field(default_factory=lambda: os.getenv("CHROMA_HOST", ""))    # "" => embedded persistent client
+    chroma_port: int = field(default_factory=lambda: _int("CHROMA_PORT", 8000))
+
+    # ---- auth
