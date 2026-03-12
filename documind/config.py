@@ -17,3 +17,6 @@ def _float(name: str, default: float) -> float:
 def _bool(name: str, default: bool) -> bool:
     return os.getenv(name, str(default)).lower() in ("1", "true", "yes", "on")
 
+
+def _list(name: str) -> tuple[str, ...]:
+    return tuple(x.strip().lower() for x in os.getenv(name, "").split(",") if x.strip())
