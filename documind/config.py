@@ -24,3 +24,6 @@ def _list(name: str) -> tuple[str, ...]:
 
 @dataclass(frozen=True)
 class Settings:
+    # ---- storage
+    data_dir: Path = field(default_factory=lambda: Path(os.getenv("DOCUMIND_DATA_DIR", "./data")))
+    database_url: str = field(default_factory=lambda: os.getenv("DOCUMIND_DATABASE_URL", ""))
