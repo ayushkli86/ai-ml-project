@@ -27,3 +27,6 @@ class Settings:
     # ---- storage
     data_dir: Path = field(default_factory=lambda: Path(os.getenv("DOCUMIND_DATA_DIR", "./data")))
     database_url: str = field(default_factory=lambda: os.getenv("DOCUMIND_DATABASE_URL", ""))
+    auto_create_tables: bool = field(default_factory=lambda: _bool("AUTO_CREATE_TABLES", True))
+    redis_url: str = field(default_factory=lambda: os.getenv("REDIS_URL", ""))        # "" => in-process fallbacks
+    chroma_host: str = field(default_factory=lambda: os.getenv("CHROMA_HOST", ""))    # "" => embedded persistent client
