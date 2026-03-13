@@ -39,3 +39,6 @@ class Settings:
     admin_emails: tuple[str, ...] = field(default_factory=lambda: _list("ADMIN_EMAILS"))
 
     # ---- ingestion
+    chunk_size: int = field(default_factory=lambda: _int("CHUNK_SIZE", 800))
+    chunk_overlap: int = field(default_factory=lambda: _int("CHUNK_OVERLAP", 150))
+    max_upload_mb: int = field(default_factory=lambda: _int("MAX_UPLOAD_MB", 20))
