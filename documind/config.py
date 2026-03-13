@@ -36,3 +36,6 @@ class Settings:
     jwt_secret: str = field(default_factory=lambda: os.getenv("JWT_SECRET", ""))
     access_expire_minutes: int = field(default_factory=lambda: _int("ACCESS_EXPIRE_MINUTES", 15))
     refresh_expire_days: int = field(default_factory=lambda: _int("REFRESH_EXPIRE_DAYS", 7))
+    admin_emails: tuple[str, ...] = field(default_factory=lambda: _list("ADMIN_EMAILS"))
+
+    # ---- ingestion
