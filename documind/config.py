@@ -42,3 +42,6 @@ class Settings:
     chunk_size: int = field(default_factory=lambda: _int("CHUNK_SIZE", 800))
     chunk_overlap: int = field(default_factory=lambda: _int("CHUNK_OVERLAP", 150))
     max_upload_mb: int = field(default_factory=lambda: _int("MAX_UPLOAD_MB", 20))
+    max_pdf_pages: int = field(default_factory=lambda: _int("MAX_PDF_PAGES", 500))
+    max_document_chars: int = field(default_factory=lambda: _int("MAX_DOCUMENT_CHARS", 5_000_000))
+    ocr_enabled: bool = field(default_factory=lambda: _bool("OCR_ENABLED", True))
