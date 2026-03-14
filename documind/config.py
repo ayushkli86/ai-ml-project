@@ -45,3 +45,6 @@ class Settings:
     max_pdf_pages: int = field(default_factory=lambda: _int("MAX_PDF_PAGES", 500))
     max_document_chars: int = field(default_factory=lambda: _int("MAX_DOCUMENT_CHARS", 5_000_000))
     ocr_enabled: bool = field(default_factory=lambda: _bool("OCR_ENABLED", True))
+    ocr_lang: str = field(default_factory=lambda: os.getenv("OCR_LANG", "eng"))
+    ocr_max_pages: int = field(default_factory=lambda: _int("OCR_MAX_PAGES", 50))
+    queue_sync: bool = field(default_factory=lambda: _bool("QUEUE_SYNC", False))      # run RQ jobs inline (tests)
