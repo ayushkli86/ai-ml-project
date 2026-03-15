@@ -51,3 +51,6 @@ class Settings:
 
     # ---- retrieval
     top_k: int = field(default_factory=lambda: _int("TOP_K", 5))
+    # Min cosine similarity for a vector hit to count as relevant. Model-specific: measured on nomic-embed-text,
+    # relevant top hits score 0.70-0.75 and unrelated text 0.29-0.46, so 0.55 separates them. The offline hash
+    # embedder scores far lower. Tune with MIN_SCORE when you change the embedding model.
