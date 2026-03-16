@@ -57,3 +57,6 @@ class Settings:
     min_score: float = field(default_factory=lambda: _float(
         "MIN_SCORE", 0.55 if os.getenv("EMBEDDING_PROVIDER", "ollama") == "ollama" else 0.15))
     hybrid: bool = field(default_factory=lambda: _bool("HYBRID_SEARCH", True))        # BM25 + vector, fused with RRF
+    reranker: str = field(default_factory=lambda: os.getenv("RERANKER", "none"))      # none | cross-encoder
+    rerank_model: str = field(default_factory=lambda: os.getenv("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2"))
+    cache_ttl: int = field(default_factory=lambda: _int("ANSWER_CACHE_TTL", 600))     # seconds; 0 disables
