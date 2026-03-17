@@ -66,3 +66,6 @@ class Settings:
     embedding_model: str = field(default_factory=lambda: os.getenv("EMBEDDING_MODEL", "nomic-embed-text"))
     ollama_url: str = field(default_factory=lambda: os.getenv("OLLAMA_URL", "http://localhost:11434"))
     llm_provider: str = field(default_factory=lambda: os.getenv("LLM_PROVIDER", "ollama"))
+    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "llama3.2"))
+    anthropic_api_key: str = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY", ""))
+    embed_timeout: float = field(default_factory=lambda: _float("EMBED_TIMEOUT", 60.0))
