@@ -72,3 +72,6 @@ class Settings:
     llm_timeout: float = field(default_factory=lambda: _float("LLM_TIMEOUT", 120.0))
 
     # ---- limits
+    rate_limit_per_min: int = field(default_factory=lambda: _int("RATE_LIMIT_PER_MIN", 30))
+    auth_rate_limit_per_min: int = field(default_factory=lambda: _int("AUTH_RATE_LIMIT_PER_MIN", 10))
+
