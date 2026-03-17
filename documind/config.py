@@ -69,3 +69,6 @@ class Settings:
     llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "llama3.2"))
     anthropic_api_key: str = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY", ""))
     embed_timeout: float = field(default_factory=lambda: _float("EMBED_TIMEOUT", 60.0))
+    llm_timeout: float = field(default_factory=lambda: _float("LLM_TIMEOUT", 120.0))
+
+    # ---- limits
