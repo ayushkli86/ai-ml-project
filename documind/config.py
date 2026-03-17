@@ -60,3 +60,6 @@ class Settings:
     reranker: str = field(default_factory=lambda: os.getenv("RERANKER", "none"))      # none | cross-encoder
     rerank_model: str = field(default_factory=lambda: os.getenv("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2"))
     cache_ttl: int = field(default_factory=lambda: _int("ANSWER_CACHE_TTL", 600))     # seconds; 0 disables
+
+    # ---- providers
+    embedding_provider: str = field(default_factory=lambda: os.getenv("EMBEDDING_PROVIDER", "ollama"))
