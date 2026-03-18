@@ -81,3 +81,6 @@ class Settings:
     webhook_timeout: float = field(default_factory=lambda: _float("WEBHOOK_TIMEOUT", 5.0))
 
     # ---- observability
+    log_level: str = field(default_factory=lambda: os.getenv("LOG_LEVEL", "INFO"))
+    metrics_token: str = field(default_factory=lambda: os.getenv("METRICS_TOKEN", ""))  # empty => /metrics disabled
+
