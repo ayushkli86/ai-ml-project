@@ -78,3 +78,6 @@ class Settings:
     # ---- webhooks
     webhook_secret: str = field(default_factory=lambda: os.getenv("WEBHOOK_SECRET", ""))
     webhook_allow_private: bool = field(default_factory=lambda: _bool("WEBHOOK_ALLOW_PRIVATE", False))
+    webhook_timeout: float = field(default_factory=lambda: _float("WEBHOOK_TIMEOUT", 5.0))
+
+    # ---- observability
