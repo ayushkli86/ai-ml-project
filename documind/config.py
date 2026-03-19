@@ -93,3 +93,6 @@ def get_settings() -> Settings:
     # frozen dataclass: set derived values explicitly
     object.__setattr__(
         s, "database_url",
+        s.database_url or f"sqlite:///{(s.data_dir / 'documind.db').resolve()}",
+    )
+    # Unset JWT_SECRET => ephemeral secret (tokens die on restart, and differ per replica). Set it in production.
