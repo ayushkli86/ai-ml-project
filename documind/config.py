@@ -90,3 +90,6 @@ def get_settings() -> Settings:
     s = Settings()
     s.data_dir.mkdir(parents=True, exist_ok=True)
     (s.data_dir / "uploads").mkdir(exist_ok=True)
+    # frozen dataclass: set derived values explicitly
+    object.__setattr__(
+        s, "database_url",
