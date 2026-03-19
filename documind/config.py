@@ -84,3 +84,6 @@ class Settings:
     log_level: str = field(default_factory=lambda: os.getenv("LOG_LEVEL", "INFO"))
     metrics_token: str = field(default_factory=lambda: os.getenv("METRICS_TOKEN", ""))  # empty => /metrics disabled
 
+
+@lru_cache
+def get_settings() -> Settings:
