@@ -96,3 +96,6 @@ def get_settings() -> Settings:
         s.database_url or f"sqlite:///{(s.data_dir / 'documind.db').resolve()}",
     )
     # Unset JWT_SECRET => ephemeral secret (tokens die on restart, and differ per replica). Set it in production.
+    object.__setattr__(s, "jwt_secret", s.jwt_secret or secrets.token_urlsafe(32))
+    object.__setattr__(s, "webhook_secret", s.webhook_secret or s.jwt_secret)
+    return s
