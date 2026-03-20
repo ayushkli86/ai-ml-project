@@ -10,3 +10,6 @@ from documind.config import get_settings
 
 
 def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
