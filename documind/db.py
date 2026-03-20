@@ -7,3 +7,6 @@ from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, cr
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 from documind.config import get_settings
+
+
+def _now() -> datetime:
