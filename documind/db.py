@@ -4,3 +4,6 @@ from datetime import datetime, timezone
 from functools import lru_cache
 
 from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, create_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+
+from documind.config import get_settings
