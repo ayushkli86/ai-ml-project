@@ -13,3 +13,6 @@ def _now() -> datetime:
     return datetime.now(timezone.utc)
 
 
+class Base(DeclarativeBase):
+    pass
+
