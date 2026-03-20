@@ -1,3 +1,6 @@
 """Relational metadata: users, documents, refresh-token families, API clients. Vectors live in the vector store."""
 import uuid
 from datetime import datetime, timezone
+from functools import lru_cache
+
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, create_engine
