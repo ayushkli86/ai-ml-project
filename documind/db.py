@@ -25,3 +25,6 @@ class User(Base):
     role: Mapped[str] = mapped_column(String(16), default="user")  # user | admin
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
+
+class Document(Base):
+    __tablename__ = "documents"
