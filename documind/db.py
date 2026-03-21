@@ -28,3 +28,6 @@ class User(Base):
 
 class Document(Base):
     __tablename__ = "documents"
+    __table_args__ = (
+        Index("ix_documents_owner_sha", "owner_id", "sha256"),        # duplicate-upload lookup
+        Index("ix_documents_owner_created", "owner_id", "created_at"),  # listing newest first
