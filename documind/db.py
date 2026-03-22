@@ -37,3 +37,6 @@ class Document(Base):
     filename: Mapped[str] = mapped_column(String(512))
     sha256: Mapped[str] = mapped_column(String(64))
     pages: Mapped[int] = mapped_column(Integer, default=0)
+    chunks: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(16), default="processing")  # processing | ready | failed
+    error: Mapped[str | None] = mapped_column(String(1024), nullable=True)
