@@ -31,3 +31,6 @@ class Document(Base):
     __table_args__ = (
         Index("ix_documents_owner_sha", "owner_id", "sha256"),        # duplicate-upload lookup
         Index("ix_documents_owner_created", "owner_id", "created_at"),  # listing newest first
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
