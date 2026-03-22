@@ -43,3 +43,6 @@ class Document(Base):
     callback_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
+
+class RefreshToken(Base):
+    """One row per issued refresh token. `family` links a rotation chain so reuse can revoke all of it."""
