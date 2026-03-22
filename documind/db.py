@@ -46,3 +46,6 @@ class Document(Base):
 
 class RefreshToken(Base):
     """One row per issued refresh token. `family` links a rotation chain so reuse can revoke all of it."""
+    __tablename__ = "refresh_tokens"
+    jti: Mapped[str] = mapped_column(String(36), primary_key=True)
+    family: Mapped[str] = mapped_column(String(36), index=True)
