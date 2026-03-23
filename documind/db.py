@@ -55,3 +55,6 @@ class RefreshToken(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
+class ApiClient(Base):
+    """OAuth2 client-credentials client: a machine identity acting for `owner_id` with limited scopes."""
+    __tablename__ = "api_clients"
