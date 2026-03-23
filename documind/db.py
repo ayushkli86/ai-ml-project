@@ -80,3 +80,6 @@ def get_sessionmaker() -> sessionmaker:
 def get_db():
     session = get_sessionmaker()()
     try:
+        yield session
+    finally:
+        session.close()
