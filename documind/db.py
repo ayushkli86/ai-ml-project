@@ -49,3 +49,6 @@ class RefreshToken(Base):
     __tablename__ = "refresh_tokens"
     jti: Mapped[str] = mapped_column(String(36), primary_key=True)
     family: Mapped[str] = mapped_column(String(36), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
+    revoked: Mapped[bool] = mapped_column(Boolean, default=False)
