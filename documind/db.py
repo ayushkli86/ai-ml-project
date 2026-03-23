@@ -67,3 +67,7 @@ class ApiClient(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+@lru_cache
+def get_sessionmaker() -> sessionmaker:
+    url = get_settings().database_url
+    kwargs = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {}
