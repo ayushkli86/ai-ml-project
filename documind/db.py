@@ -58,3 +58,6 @@ class RefreshToken(Base):
 class ApiClient(Base):
     """OAuth2 client-credentials client: a machine identity acting for `owner_id` with limited scopes."""
     __tablename__ = "api_clients"
+    client_id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    secret_hash: Mapped[str] = mapped_column(String(255))
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
