@@ -71,3 +71,6 @@ class ApiClient(Base):
 def get_sessionmaker() -> sessionmaker:
     url = get_settings().database_url
     kwargs = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {}
+    engine = create_engine(url, pool_pre_ping=True, **kwargs)
+    if get_settings().auto_create_tables:
+        Base.metadata.create_all(engine)
