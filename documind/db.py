@@ -77,3 +77,6 @@ def get_sessionmaker() -> sessionmaker:
     return sessionmaker(bind=engine, expire_on_commit=False)
 
 
+def get_db():
+    session = get_sessionmaker()()
+    try:
