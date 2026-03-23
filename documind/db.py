@@ -74,3 +74,6 @@ def get_sessionmaker() -> sessionmaker:
     engine = create_engine(url, pool_pre_ping=True, **kwargs)
     if get_settings().auto_create_tables:
         Base.metadata.create_all(engine)
+    return sessionmaker(bind=engine, expire_on_commit=False)
+
+
