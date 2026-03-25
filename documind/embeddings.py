@@ -23,3 +23,6 @@ def _transient(exc: BaseException) -> bool:
 
 
 class OllamaEmbedder:
+    def __init__(self, base_url: str, model: str, batch_size: int = 32, timeout: float = 60.0) -> None:
+        self.url = base_url.rstrip("/") + "/api/embed"
+        self.model = model
