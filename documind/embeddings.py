@@ -32,3 +32,6 @@ class OllamaEmbedder:
     @retry(retry=retry_if_exception(_transient), stop=stop_after_attempt(3),
            wait=wait_exponential(min=0.5, max=4), reraise=True)
     def _post(self, batch: list[str]) -> list[list[float]]:
+        r = self.client.post(self.url, json={"model": self.model, "input": batch})
+        r.raise_for_status()
+        return r.json()["embeddings"]
