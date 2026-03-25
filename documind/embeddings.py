@@ -29,3 +29,6 @@ class OllamaEmbedder:
         self.batch_size = batch_size
         self.client = httpx.Client(timeout=httpx.Timeout(timeout, connect=5.0))
 
+    @retry(retry=retry_if_exception(_transient), stop=stop_after_attempt(3),
+           wait=wait_exponential(min=0.5, max=4), reraise=True)
+    def _post(self, batch: list[str]) -> list[list[float]]:
