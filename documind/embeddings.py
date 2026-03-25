@@ -14,3 +14,6 @@ from documind.config import get_settings
 class Embedder(Protocol):
     def embed(self, texts: list[str]) -> list[list[float]]: ...
 
+
+def _transient(exc: BaseException) -> bool:
+    """Retry network failures and 5xx/429; a 4xx (bad model name, bad input) will not fix itself."""
