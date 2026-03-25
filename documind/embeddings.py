@@ -8,3 +8,6 @@ from typing import Protocol
 import httpx
 from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
 
+from documind.config import get_settings
+
+
