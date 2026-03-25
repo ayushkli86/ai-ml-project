@@ -35,3 +35,6 @@ class OllamaEmbedder:
         r = self.client.post(self.url, json={"model": self.model, "input": batch})
         r.raise_for_status()
         return r.json()["embeddings"]
+
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        out: list[list[float]] = []
