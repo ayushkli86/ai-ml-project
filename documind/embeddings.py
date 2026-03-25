@@ -38,3 +38,6 @@ class OllamaEmbedder:
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         out: list[list[float]] = []
+        for i in range(0, len(texts), self.batch_size):
+            out.extend(self._post(texts[i:i + self.batch_size]))
+        return out
