@@ -26,3 +26,6 @@ class OllamaEmbedder:
     def __init__(self, base_url: str, model: str, batch_size: int = 32, timeout: float = 60.0) -> None:
         self.url = base_url.rstrip("/") + "/api/embed"
         self.model = model
+        self.batch_size = batch_size
+        self.client = httpx.Client(timeout=httpx.Timeout(timeout, connect=5.0))
+
