@@ -17,3 +17,6 @@ class Embedder(Protocol):
 
 def _transient(exc: BaseException) -> bool:
     """Retry network failures and 5xx/429; a 4xx (bad model name, bad input) will not fix itself."""
+    if isinstance(exc, httpx.HTTPStatusError):
+        return exc.response.status_code >= 500 or exc.response.status_code == 429
+    return isinstance(exc, httpx.TransportError)
