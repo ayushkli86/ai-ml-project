@@ -11,3 +11,6 @@ from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponen
 from documind.config import get_settings
 
 
+class Embedder(Protocol):
+    def embed(self, texts: list[str]) -> list[list[float]]: ...
+
