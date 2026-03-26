@@ -44,3 +44,6 @@ class OllamaEmbedder:
 
 
 _TOKEN = re.compile(r"[a-z0-9]+")
+
+
+class HashEmbedder:
