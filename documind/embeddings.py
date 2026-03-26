@@ -41,3 +41,6 @@ class OllamaEmbedder:
         for i in range(0, len(texts), self.batch_size):
             out.extend(self._post(texts[i:i + self.batch_size]))
         return out
+
+
+_TOKEN = re.compile(r"[a-z0-9]+")
