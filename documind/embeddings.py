@@ -56,3 +56,6 @@ class HashEmbedder:
         tokens = _TOKEN.findall(text.lower())
         feats = tokens + [f"{a}_{b}" for a, b in zip(tokens, tokens[1:])]
         v = [0.0] * self.dim
+        for f in feats:
+            h = int.from_bytes(hashlib.blake2b(f.encode(), digest_size=8).digest(), "big")
+            v[h % self.dim] += 1.0 if (h >> 63) & 1 else -1.0
