@@ -53,3 +53,6 @@ class HashEmbedder:
         self.dim = dim
 
     def _vec(self, text: str) -> list[float]:
+        tokens = _TOKEN.findall(text.lower())
+        feats = tokens + [f"{a}_{b}" for a, b in zip(tokens, tokens[1:])]
+        v = [0.0] * self.dim
