@@ -50,3 +50,6 @@ class HashEmbedder:
     """Feature-hashed bag of words (+ bigrams), L2-normalised. Lexical only, but deterministic and dependency-free."""
 
     def __init__(self, dim: int = 384) -> None:
+        self.dim = dim
+
+    def _vec(self, text: str) -> list[float]:
