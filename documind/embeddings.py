@@ -68,3 +68,6 @@ class HashEmbedder:
 
 @lru_cache
 def get_embedder() -> Embedder:
+    s = get_settings()
+    if s.embedding_provider == "hash":
+        return HashEmbedder()
