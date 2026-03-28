@@ -1,0 +1,3 @@
+"""PDF text extraction (with OCR fallback for scanned pages) and page-aware chunking.
+
+Every chunk keeps its page number so answers can be cited as file + page.
