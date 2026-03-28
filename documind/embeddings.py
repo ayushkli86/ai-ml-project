@@ -71,3 +71,6 @@ def get_embedder() -> Embedder:
     s = get_settings()
     if s.embedding_provider == "hash":
         return HashEmbedder()
+    if s.embedding_provider == "ollama":
+        return OllamaEmbedder(s.ollama_url, s.embedding_model, timeout=s.embed_timeout)
+    raise ValueError(f"unknown EMBEDDING_PROVIDER: {s.embedding_provider}")
