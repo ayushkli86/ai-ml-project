@@ -65,3 +65,6 @@ class HashEmbedder:
     def embed(self, texts: list[str]) -> list[list[float]]:
         return [self._vec(t) for t in texts]
 
+
+@lru_cache
+def get_embedder() -> Embedder:
