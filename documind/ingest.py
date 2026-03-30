@@ -4,3 +4,6 @@ Every chunk keeps its page number so answers can be cited as file + page.
 """
 import importlib.util
 import logging
+import re
+import shutil
+from dataclasses import dataclass
