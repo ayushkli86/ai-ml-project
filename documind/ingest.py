@@ -19,3 +19,6 @@ MIN_TEXT_CHARS = 20  # a page with fewer extractable characters is treated as sc
 @dataclass
 class Chunk:
     page: int      # 1-based page number
+    index: int     # position within the document
+    text: str
+
