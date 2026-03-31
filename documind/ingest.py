@@ -13,3 +13,6 @@ from pypdf import PdfReader
 
 log = logging.getLogger("documind.ingest")
 
+MIN_TEXT_CHARS = 20  # a page with fewer extractable characters is treated as scanned
+
+
