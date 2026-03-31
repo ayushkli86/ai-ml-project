@@ -22,3 +22,6 @@ class Chunk:
     index: int     # position within the document
     text: str
 
+
+def ocr_available() -> bool:
+    """OCR needs the tesseract binary plus the pytesseract and pypdfium2 packages."""
