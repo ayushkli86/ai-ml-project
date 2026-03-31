@@ -10,3 +10,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pypdf import PdfReader
+
+log = logging.getLogger("documind.ingest")
+
