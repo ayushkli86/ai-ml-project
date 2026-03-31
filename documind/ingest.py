@@ -16,3 +16,6 @@ log = logging.getLogger("documind.ingest")
 MIN_TEXT_CHARS = 20  # a page with fewer extractable characters is treated as scanned
 
 
+@dataclass
+class Chunk:
+    page: int      # 1-based page number
