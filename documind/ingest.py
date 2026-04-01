@@ -31,3 +31,6 @@ def ocr_available() -> bool:
         importlib.util.find_spec("pypdfium2") is not None
         and importlib.util.find_spec("pytesseract") is not None
     )
+
+
+def _ocr_pages(path: Path, page_numbers: list[int], lang: str, dpi: int) -> dict[int, str]:
