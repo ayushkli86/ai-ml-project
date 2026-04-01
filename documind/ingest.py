@@ -34,3 +34,6 @@ def ocr_available() -> bool:
 
 
 def _ocr_pages(path: Path, page_numbers: list[int], lang: str, dpi: int) -> dict[int, str]:
+    """Rasterise the given 1-based pages and run Tesseract on them."""
+    import pypdfium2 as pdfium
+    import pytesseract
