@@ -25,3 +25,6 @@ class Chunk:
 
 def ocr_available() -> bool:
     """OCR needs the tesseract binary plus the pytesseract and pypdfium2 packages."""
+    if not shutil.which("tesseract"):
+        return False
+    return (
