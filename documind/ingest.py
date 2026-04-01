@@ -28,3 +28,6 @@ def ocr_available() -> bool:
     if not shutil.which("tesseract"):
         return False
     return (
+        importlib.util.find_spec("pypdfium2") is not None
+        and importlib.util.find_spec("pytesseract") is not None
+    )
