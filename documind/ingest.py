@@ -40,3 +40,6 @@ def _ocr_pages(path: Path, page_numbers: list[int], lang: str, dpi: int) -> dict
 
     results: dict[int, str] = {}
     pdf = pdfium.PdfDocument(str(path))
+    try:
+        for n in page_numbers:
+            # pypdfium2 documents scale as float; its current Pylance inference treats
