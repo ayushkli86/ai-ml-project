@@ -49,3 +49,6 @@ def _ocr_pages(path: Path, page_numbers: list[int], lang: str, dpi: int) -> dict
     finally:
         pdf.close()
     return results
+
+
+def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
