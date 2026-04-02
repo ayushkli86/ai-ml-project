@@ -61,3 +61,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
     Raises ValueError on unreadable or encrypted PDFs.
     """
     try:
+        reader = PdfReader(str(path))
+        if reader.is_encrypted:
+            raise ValueError("encrypted PDFs are not supported")
