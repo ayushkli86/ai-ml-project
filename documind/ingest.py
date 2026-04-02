@@ -43,3 +43,6 @@ def _ocr_pages(path: Path, page_numbers: list[int], lang: str, dpi: int) -> dict
     try:
         for n in page_numbers:
             # pypdfium2 documents scale as float; its current Pylance inference treats
+            # the default value (1) as int, so suppress that incorrect stub inference.
+            image = pdf[n - 1].render(scale=dpi / 72).to_pil()  # pyright: ignore[reportArgumentType]
+            results[n] = pytesseract.image_to_string(image, lang=lang)
