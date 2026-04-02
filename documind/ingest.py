@@ -55,3 +55,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
                   ocr_max_pages: int = 50, ocr_dpi: int = 200,
                   max_pages: int = 500, max_chars: int = 5_000_000) -> list[tuple[int, str]]:
     """Return [(page_number, text)] for pages that contain text.
+
+    Pages with no text layer are OCR'd when `ocr` is true and Tesseract is installed
+    (at most `ocr_max_pages` pages per document, to bound CPU time).
