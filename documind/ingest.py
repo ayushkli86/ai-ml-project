@@ -58,3 +58,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
 
     Pages with no text layer are OCR'd when `ocr` is true and Tesseract is installed
     (at most `ocr_max_pages` pages per document, to bound CPU time).
+    Raises ValueError on unreadable or encrypted PDFs.
+    """
+    try:
