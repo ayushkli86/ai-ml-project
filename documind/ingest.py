@@ -70,3 +70,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
         texts: dict[int, str] = {}
         total_chars = 0
         for i, page in enumerate(reader.pages):
+            page_text = page.extract_text() or ""
+            total_chars += len(page_text)
+            if total_chars > max_chars:
