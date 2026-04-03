@@ -73,3 +73,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
             page_text = page.extract_text() or ""
             total_chars += len(page_text)
             if total_chars > max_chars:
+                raise ValueError(f"PDF text exceeds the {max_chars:,}-character extraction limit")
+            texts[i + 1] = page_text
+    except ValueError:
