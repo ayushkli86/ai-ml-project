@@ -64,3 +64,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
         reader = PdfReader(str(path))
         if reader.is_encrypted:
             raise ValueError("encrypted PDFs are not supported")
+        page_count = len(reader.pages)
+        if max_pages < 1 or page_count > max_pages:
+            raise ValueError(f"PDF has {page_count} pages; the limit is {max_pages}")
