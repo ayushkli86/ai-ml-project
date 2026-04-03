@@ -76,3 +76,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
                 raise ValueError(f"PDF text exceeds the {max_chars:,}-character extraction limit")
             texts[i + 1] = page_text
     except ValueError:
+        raise
+    except Exception as exc:  # pypdf raises many types on corrupt files
+        raise ValueError(f"could not read PDF: {exc}") from exc
