@@ -67,3 +67,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
         page_count = len(reader.pages)
         if max_pages < 1 or page_count > max_pages:
             raise ValueError(f"PDF has {page_count} pages; the limit is {max_pages}")
+        texts: dict[int, str] = {}
+        total_chars = 0
+        for i, page in enumerate(reader.pages):
