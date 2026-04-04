@@ -79,3 +79,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
         raise
     except Exception as exc:  # pypdf raises many types on corrupt files
         raise ValueError(f"could not read PDF: {exc}") from exc
+
+    if ocr:
+        scanned = [n for n, t in texts.items() if len(t.strip()) < MIN_TEXT_CHARS]
