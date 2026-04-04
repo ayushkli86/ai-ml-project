@@ -94,3 +94,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
 
     return [(n, t) for n, t in sorted(texts.items()) if t.strip()]
 
+
+_WS = re.compile(r"[ \t]+")
+_BLANKS = re.compile(r"\n{3,}")
