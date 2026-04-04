@@ -82,3 +82,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
 
     if ocr:
         scanned = [n for n, t in texts.items() if len(t.strip()) < MIN_TEXT_CHARS]
+        if scanned and not ocr_available():
+            log.warning("%d page(s) have no text layer but OCR is unavailable (install tesseract-ocr)", len(scanned))
+        elif scanned:
