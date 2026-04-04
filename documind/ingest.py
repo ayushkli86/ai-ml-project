@@ -100,3 +100,6 @@ _BLANKS = re.compile(r"\n{3,}")
 
 
 def clean(text: str) -> str:
+    text = text.replace("\x00", "")
+    text = _WS.sub(" ", text)
+    return _BLANKS.sub("\n\n", text).strip()
