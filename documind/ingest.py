@@ -97,3 +97,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
 
 _WS = re.compile(r"[ \t]+")
 _BLANKS = re.compile(r"\n{3,}")
+
+
+def clean(text: str) -> str:
