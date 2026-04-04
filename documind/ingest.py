@@ -91,3 +91,6 @@ def extract_pages(path: Path, ocr: bool = False, ocr_lang: str = "eng",
                 texts.update(_ocr_pages(path, scanned[:ocr_max_pages], ocr_lang, ocr_dpi))
             except Exception as exc:  # a bad page must not sink the whole document
                 log.exception("OCR failed: %s", exc)
+
+    return [(n, t) for n, t in sorted(texts.items()) if t.strip()]
+
