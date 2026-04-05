@@ -112,3 +112,6 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
     text = clean(text)
     chunks: list[str] = []
     start, n = 0, len(text)
+    while start < n:
+        end = min(start + size, n)
+        if end < n:
