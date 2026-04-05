@@ -109,3 +109,6 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
     """Split text into ~size-char chunks with overlap, preferring paragraph/sentence boundaries."""
     if size <= 0 or overlap < 0 or overlap >= size:
         raise ValueError("require size > 0 and 0 <= overlap < size")
+    text = clean(text)
+    chunks: list[str] = []
+    start, n = 0, len(text)
