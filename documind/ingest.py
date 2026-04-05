@@ -118,3 +118,6 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
             window = text[start + size // 2:end]
             cut = max(window.rfind("\n\n"), window.rfind(". "), window.rfind("? "), window.rfind("! "), window.rfind("\n"))
             if cut != -1:
+                end = start + size // 2 + cut + 1
+        piece = text[start:end].strip()
+        if piece:
