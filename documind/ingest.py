@@ -103,3 +103,6 @@ def clean(text: str) -> str:
     text = text.replace("\x00", "")
     text = _WS.sub(" ", text)
     return _BLANKS.sub("\n\n", text).strip()
+
+
+def chunk_text(text: str, size: int, overlap: int) -> list[str]:
