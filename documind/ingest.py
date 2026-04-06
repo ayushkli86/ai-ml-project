@@ -127,3 +127,6 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
         start = max(end - overlap, start + 1)  # always make progress
     return chunks
 
+
+def chunk_pages(pages: list[tuple[int, str]], size: int, overlap: int) -> list[Chunk]:
+    chunks: list[Chunk] = []
