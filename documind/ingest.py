@@ -121,3 +121,6 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
                 end = start + size // 2 + cut + 1
         piece = text[start:end].strip()
         if piece:
+            chunks.append(piece)
+        if end >= n:
+            break
