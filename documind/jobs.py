@@ -18,3 +18,6 @@ from documind.vectorstore import get_vectorstore
 log = logging.getLogger("documind.jobs")
 QUEUE_NAME = "documind"
 
+
+def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> None:
+    """extract -> chunk -> embed -> store, then notify. Always leaves the document `ready` or `failed`.
