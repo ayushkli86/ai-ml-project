@@ -6,3 +6,6 @@ the API stays responsive. Without Redis it falls back to FastAPI background task
 import logging
 import time
 from pathlib import Path
+
+from documind import obs, webhooks
+from documind.config import get_settings
