@@ -24,3 +24,7 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
 
     Atomicity: vectors are written before the status row is committed; if anything fails afterwards the
     vectors are removed again, so a `failed` document never leaves searchable chunks behind.
+    """
+    s, started = get_settings(), time.perf_counter()
+    db = get_sessionmaker()()
+    try:
