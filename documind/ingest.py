@@ -133,3 +133,4 @@ def chunk_pages(pages: list[tuple[int, str]], size: int, overlap: int) -> list[C
     for page_no, text in pages:
         for piece in chunk_text(text, size, overlap):
             chunks.append(Chunk(page=page_no, index=len(chunks), text=piece))
+    return chunks
