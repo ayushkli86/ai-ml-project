@@ -21,3 +21,6 @@ QUEUE_NAME = "documind"
 
 def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> None:
     """extract -> chunk -> embed -> store, then notify. Always leaves the document `ready` or `failed`.
+
+    Atomicity: vectors are written before the status row is committed; if anything fails afterwards the
+    vectors are removed again, so a `failed` document never leaves searchable chunks behind.
