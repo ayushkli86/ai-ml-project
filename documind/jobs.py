@@ -12,3 +12,6 @@ from documind.config import get_settings
 from documind.db import Document, get_sessionmaker
 from documind.embeddings import get_embedder
 from documind.ingest import chunk_pages, extract_pages
+from documind.kv import make_redis
+from documind.vectorstore import get_vectorstore
+
