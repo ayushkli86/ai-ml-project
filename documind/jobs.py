@@ -15,3 +15,6 @@ from documind.ingest import chunk_pages, extract_pages
 from documind.kv import make_redis
 from documind.vectorstore import get_vectorstore
 
+log = logging.getLogger("documind.jobs")
+QUEUE_NAME = "documind"
+
