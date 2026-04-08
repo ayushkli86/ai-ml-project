@@ -40,3 +40,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
             chunks = chunk_pages(pages, s.chunk_size, s.chunk_overlap)
             vectors = get_embedder().embed([c.text for c in chunks])
             store = get_vectorstore()
+            store.add(owner_id, doc_id, filename, chunks, vectors)
+            try:
+                doc.pages, doc.chunks, doc.status, doc.error = len(pages), len(chunks), "ready", None
