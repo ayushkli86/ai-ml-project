@@ -34,3 +34,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
         try:
             pages = extract_pages(Path(path), ocr=s.ocr_enabled, ocr_lang=s.ocr_lang,
                                   ocr_max_pages=s.ocr_max_pages, max_pages=s.max_pdf_pages,
+                                  max_chars=s.max_document_chars)
+            if not pages:
+                raise ValueError("no extractable text (scanned PDF and OCR is disabled or unavailable)")
