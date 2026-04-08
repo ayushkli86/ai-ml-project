@@ -55,3 +55,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
             if doc is not None:
                 doc.status, doc.error = "failed", str(exc)[:1000]
                 db.commit()
+        status = doc.status if doc is not None else "failed"
+        obs.INGEST_TOTAL.labels(status).inc()
+        obs.INGEST_SECONDS.observe(time.perf_counter() - started)
