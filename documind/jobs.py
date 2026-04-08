@@ -61,3 +61,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
         if doc is not None and doc.callback_url:
             webhooks.deliver(doc.callback_url, "document.processed", {
                 "id": doc.id, "filename": doc.filename, "status": doc.status,
+                "pages": doc.pages, "chunks": doc.chunks, "error": doc.error})
+    finally:
+        db.close()
