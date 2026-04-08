@@ -58,3 +58,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
         status = doc.status if doc is not None else "failed"
         obs.INGEST_TOTAL.labels(status).inc()
         obs.INGEST_SECONDS.observe(time.perf_counter() - started)
+        if doc is not None and doc.callback_url:
+            webhooks.deliver(doc.callback_url, "document.processed", {
+                "id": doc.id, "filename": doc.filename, "status": doc.status,
