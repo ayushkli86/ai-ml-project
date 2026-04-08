@@ -28,3 +28,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
     s, started = get_settings(), time.perf_counter()
     db = get_sessionmaker()()
     try:
+        doc = db.get(Document, doc_id)
+        if doc is None:  # deleted before the job ran
+            return
