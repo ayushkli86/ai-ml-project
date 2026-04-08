@@ -43,3 +43,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
             store.add(owner_id, doc_id, filename, chunks, vectors)
             try:
                 doc.pages, doc.chunks, doc.status, doc.error = len(pages), len(chunks), "ready", None
+                db.commit()
+            except Exception:
+                db.rollback()
