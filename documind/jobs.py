@@ -49,3 +49,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
                 store.delete_document(owner_id, doc_id)  # compensate: no orphaned vectors
                 raise
         except Exception as exc:
+            log.exception("ingestion failed", extra={"fields": {"doc_id": doc_id}})
+            db.rollback()
+            doc = db.get(Document, doc_id)
