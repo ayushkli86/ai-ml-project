@@ -37,3 +37,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
                                   max_chars=s.max_document_chars)
             if not pages:
                 raise ValueError("no extractable text (scanned PDF and OCR is disabled or unavailable)")
+            chunks = chunk_pages(pages, s.chunk_size, s.chunk_overlap)
+            vectors = get_embedder().embed([c.text for c in chunks])
+            store = get_vectorstore()
