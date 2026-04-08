@@ -31,3 +31,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
         doc = db.get(Document, doc_id)
         if doc is None:  # deleted before the job ran
             return
+        try:
+            pages = extract_pages(Path(path), ocr=s.ocr_enabled, ocr_lang=s.ocr_lang,
+                                  ocr_max_pages=s.ocr_max_pages, max_pages=s.max_pdf_pages,
