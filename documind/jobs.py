@@ -52,3 +52,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
             log.exception("ingestion failed", extra={"fields": {"doc_id": doc_id}})
             db.rollback()
             doc = db.get(Document, doc_id)
+            if doc is not None:
+                doc.status, doc.error = "failed", str(exc)[:1000]
+                db.commit()
