@@ -64,3 +64,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
                 "pages": doc.pages, "chunks": doc.chunks, "error": doc.error})
     finally:
         db.close()
+
+
+def enqueue(doc_id: str, owner_id: int, path: str, filename: str) -> bool:
