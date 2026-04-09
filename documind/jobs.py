@@ -67,3 +67,6 @@ def ingest_document(doc_id: str, owner_id: int, path: str, filename: str) -> Non
 
 
 def enqueue(doc_id: str, owner_id: int, path: str, filename: str) -> bool:
+    """Put the job on the RQ queue. Returns False when Redis is not configured (caller runs it in-process)."""
+    conn = make_redis(decode_responses=False)
+    if conn is None:
