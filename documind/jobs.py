@@ -70,3 +70,6 @@ def enqueue(doc_id: str, owner_id: int, path: str, filename: str) -> bool:
     """Put the job on the RQ queue. Returns False when Redis is not configured (caller runs it in-process)."""
     conn = make_redis(decode_responses=False)
     if conn is None:
+        return False
+    from rq import Queue, Retry
+    queue = Queue(QUEUE_NAME, connection=conn, is_async=not get_settings().queue_sync)
