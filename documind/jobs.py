@@ -76,3 +76,4 @@ def enqueue(doc_id: str, owner_id: int, path: str, filename: str) -> bool:
     queue.enqueue(ingest_document, doc_id, owner_id, path, filename,
                   job_timeout=900, result_ttl=0, failure_ttl=86400,
                   retry=Retry(max=2, interval=[30, 120]))  # retries cover worker crashes; handled errors mark `failed`
+    return True
