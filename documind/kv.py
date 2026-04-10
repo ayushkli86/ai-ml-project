@@ -3,3 +3,6 @@
 Backed by Redis when REDIS_URL is set (so state is shared across API replicas), otherwise by in-process
 memory. If Redis becomes unreachable the service degrades instead of failing: rate limiting fails open,
 caches miss, and the error is logged.
+"""
+import logging
+import threading
