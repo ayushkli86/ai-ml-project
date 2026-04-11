@@ -15,3 +15,6 @@ from documind.config import get_settings
 
 log = logging.getLogger("documind.kv")
 
+
+class KV(Protocol):
+    def get(self, key: str) -> str | None: ...
