@@ -9,3 +9,6 @@ import threading
 import time
 import uuid
 from functools import lru_cache
+from typing import Protocol
+
+from documind.config import get_settings
