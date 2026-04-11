@@ -24,3 +24,6 @@ class KV(Protocol):
     def incr(self, key: str) -> int: ...
     def rate_hit(self, key: str, limit: int, window: float = 60.0) -> int: ...
 
+
+class MemoryKV:
+    """Single-process implementation. Correct for one worker only."""
