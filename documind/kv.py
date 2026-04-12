@@ -45,3 +45,6 @@ class MemoryKV:
 
     def get(self, key):
         with self._lock:
+            return self._live(key)
+
+    def set(self, key, value, ttl=None):
