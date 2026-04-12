@@ -27,3 +27,6 @@ class KV(Protocol):
 
 class MemoryKV:
     """Single-process implementation. Correct for one worker only."""
+
+    def __init__(self) -> None:
+        self._data: dict[str, tuple[str, float | None]] = {}
