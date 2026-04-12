@@ -51,3 +51,6 @@ class MemoryKV:
         with self._lock:
             self._data[key] = (value, time.monotonic() + ttl if ttl else None)
 
+    def setnx(self, key, value, ttl):
+        with self._lock:
+            if self._live(key) is not None:
