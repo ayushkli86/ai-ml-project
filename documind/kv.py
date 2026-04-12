@@ -33,3 +33,6 @@ class MemoryKV:
         self._hits: dict[str, list[float]] = {}
         self._lock = threading.Lock()
 
+    def _live(self, key: str) -> str | None:
+        item = self._data.get(key)
+        if item is None:
