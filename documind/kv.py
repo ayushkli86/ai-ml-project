@@ -42,3 +42,6 @@ class MemoryKV:
             del self._data[key]
             return None
         return value
+
+    def get(self, key):
+        with self._lock:
