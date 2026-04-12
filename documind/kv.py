@@ -30,3 +30,6 @@ class MemoryKV:
 
     def __init__(self) -> None:
         self._data: dict[str, tuple[str, float | None]] = {}
+        self._hits: dict[str, list[float]] = {}
+        self._lock = threading.Lock()
+
