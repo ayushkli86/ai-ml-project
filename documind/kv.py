@@ -57,3 +57,6 @@ class MemoryKV:
                 return False
             self._data[key] = (value, time.monotonic() + ttl)
             return True
+
+    def delete(self, *keys):
+        with self._lock:
