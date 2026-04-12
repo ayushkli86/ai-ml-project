@@ -39,3 +39,6 @@ class MemoryKV:
             return None
         value, exp = item
         if exp is not None and exp <= time.monotonic():
+            del self._data[key]
+            return None
+        return value
