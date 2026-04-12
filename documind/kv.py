@@ -48,3 +48,6 @@ class MemoryKV:
             return self._live(key)
 
     def set(self, key, value, ttl=None):
+        with self._lock:
+            self._data[key] = (value, time.monotonic() + ttl if ttl else None)
+
