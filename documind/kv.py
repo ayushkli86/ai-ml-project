@@ -36,3 +36,6 @@ class MemoryKV:
     def _live(self, key: str) -> str | None:
         item = self._data.get(key)
         if item is None:
+            return None
+        value, exp = item
+        if exp is not None and exp <= time.monotonic():
