@@ -69,3 +69,7 @@ class MemoryKV:
             exp = self._data[key][1] if key in self._data else None
             self._data[key] = (str(n), exp)
             return n
+
+    def rate_hit(self, key, limit, window=60.0):
+        now = time.monotonic()
+        with self._lock:
