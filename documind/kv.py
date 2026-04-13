@@ -73,3 +73,6 @@ class MemoryKV:
     def rate_hit(self, key, limit, window=60.0):
         now = time.monotonic()
         with self._lock:
+            q = [t for t in self._hits.get(key, []) if now - t < window]
+            if len(q) >= limit:
+                self._hits[key] = q
