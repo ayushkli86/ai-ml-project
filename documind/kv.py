@@ -60,3 +60,6 @@ class MemoryKV:
 
     def delete(self, *keys):
         with self._lock:
+            for k in keys:
+                self._data.pop(k, None)
+
