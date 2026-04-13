@@ -76,3 +76,6 @@ class MemoryKV:
             q = [t for t in self._hits.get(key, []) if now - t < window]
             if len(q) >= limit:
                 self._hits[key] = q
+                return int(window - (now - q[0])) + 1
+            q.append(now)
+            self._hits[key] = q
