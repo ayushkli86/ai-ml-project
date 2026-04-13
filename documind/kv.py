@@ -66,3 +66,6 @@ class MemoryKV:
     def incr(self, key):
         with self._lock:
             n = int(self._live(key) or 0) + 1
+            exp = self._data[key][1] if key in self._data else None
+            self._data[key] = (str(n), exp)
+            return n
