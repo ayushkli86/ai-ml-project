@@ -63,3 +63,6 @@ class MemoryKV:
             for k in keys:
                 self._data.pop(k, None)
 
+    def incr(self, key):
+        with self._lock:
+            n = int(self._live(key) or 0) + 1
