@@ -89,3 +89,6 @@ class RedisKV:
         import redis
         self.r = client
         self._err = redis.RedisError
+
+    def get(self, key):
+        try:
