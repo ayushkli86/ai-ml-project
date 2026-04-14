@@ -79,3 +79,6 @@ class MemoryKV:
                 return int(window - (now - q[0])) + 1
             q.append(now)
             self._hits[key] = q
+            return 0
+
+
