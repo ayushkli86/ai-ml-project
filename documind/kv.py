@@ -82,3 +82,6 @@ class MemoryKV:
             return 0
 
 
+class RedisKV:
+    """Redis implementation; sliding-window rate limit via a sorted set inside MULTI/EXEC."""
+
