@@ -95,3 +95,6 @@ class RedisKV:
             return self.r.get(key)
         except self._err as exc:
             log.warning("redis get failed: %s", exc)
+            return None
+
+    def set(self, key, value, ttl=None):
