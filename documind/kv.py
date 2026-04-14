@@ -85,3 +85,7 @@ class MemoryKV:
 class RedisKV:
     """Redis implementation; sliding-window rate limit via a sorted set inside MULTI/EXEC."""
 
+    def __init__(self, client) -> None:
+        import redis
+        self.r = client
+        self._err = redis.RedisError
