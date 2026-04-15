@@ -101,3 +101,6 @@ class RedisKV:
         try:
             self.r.set(key, value, ex=ttl)
         except self._err as exc:
+            log.warning("redis set failed: %s", exc)
+
+    def setnx(self, key, value, ttl):
