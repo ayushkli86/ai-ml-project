@@ -98,3 +98,6 @@ class RedisKV:
             return None
 
     def set(self, key, value, ttl=None):
+        try:
+            self.r.set(key, value, ex=ttl)
+        except self._err as exc:
