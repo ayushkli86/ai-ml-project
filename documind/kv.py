@@ -122,3 +122,6 @@ class RedisKV:
             return int(self.r.incr(key))
         except self._err as exc:
             log.warning("redis incr failed: %s", exc)
+            return int(time.time() * 1000)  # unique-enough value: forces cache invalidation
+
+    def rate_hit(self, key, limit, window=60.0):
