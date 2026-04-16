@@ -128,3 +128,6 @@ class RedisKV:
         now = time.time()
         member = f"{now}:{uuid.uuid4().hex[:8]}"
         try:
+            pipe = self.r.pipeline(transaction=True)
+            pipe.zremrangebyscore(key, 0, now - window)
+            pipe.zadd(key, {member: now})
