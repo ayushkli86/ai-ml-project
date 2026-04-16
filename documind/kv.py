@@ -119,3 +119,6 @@ class RedisKV:
 
     def incr(self, key):
         try:
+            return int(self.r.incr(key))
+        except self._err as exc:
+            log.warning("redis incr failed: %s", exc)
