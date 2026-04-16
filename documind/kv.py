@@ -110,3 +110,6 @@ class RedisKV:
             log.warning("redis setnx failed: %s", exc)
             return True
 
+    def delete(self, *keys):
+        try:
+            if keys:
