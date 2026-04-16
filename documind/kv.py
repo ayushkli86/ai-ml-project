@@ -125,3 +125,6 @@ class RedisKV:
             return int(time.time() * 1000)  # unique-enough value: forces cache invalidation
 
     def rate_hit(self, key, limit, window=60.0):
+        now = time.time()
+        member = f"{now}:{uuid.uuid4().hex[:8]}"
+        try:
