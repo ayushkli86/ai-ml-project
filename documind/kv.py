@@ -116,3 +116,6 @@ class RedisKV:
                 self.r.delete(*keys)
         except self._err as exc:
             log.warning("redis delete failed: %s", exc)
+
+    def incr(self, key):
+        try:
