@@ -143,3 +143,6 @@ class RedisKV:
         except self._err as exc:
             log.warning("redis rate limit unavailable, failing open: %s", exc)
             return 0
+
+
+_fake_server = None
