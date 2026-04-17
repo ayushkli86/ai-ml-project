@@ -131,3 +131,6 @@ class RedisKV:
             pipe = self.r.pipeline(transaction=True)
             pipe.zremrangebyscore(key, 0, now - window)
             pipe.zadd(key, {member: now})
+            pipe.zcard(key)
+            pipe.expire(key, int(window) + 1)
+            _, _, count, _ = pipe.execute()
