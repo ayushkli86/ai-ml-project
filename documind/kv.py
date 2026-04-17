@@ -137,3 +137,6 @@ class RedisKV:
             if count > limit:
                 self.r.zrem(key, member)
                 oldest = self.r.zrange(key, 0, 0, withscores=True)
+                age = now - oldest[0][1] if oldest else 0
+                return max(int(window - age) + 1, 1)
+            return 0
