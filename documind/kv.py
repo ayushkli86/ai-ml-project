@@ -146,3 +146,6 @@ class RedisKV:
 
 
 _fake_server = None
+
+
+def make_redis(decode_responses: bool):
