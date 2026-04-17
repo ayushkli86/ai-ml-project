@@ -140,3 +140,6 @@ class RedisKV:
                 age = now - oldest[0][1] if oldest else 0
                 return max(int(window - age) + 1, 1)
             return 0
+        except self._err as exc:
+            log.warning("redis rate limit unavailable, failing open: %s", exc)
+            return 0
