@@ -134,3 +134,6 @@ class RedisKV:
             pipe.zcard(key)
             pipe.expire(key, int(window) + 1)
             _, _, count, _ = pipe.execute()
+            if count > limit:
+                self.r.zrem(key, member)
+                oldest = self.r.zrange(key, 0, 0, withscores=True)
