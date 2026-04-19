@@ -152,3 +152,6 @@ def make_redis(decode_responses: bool):
     """Raw Redis client for the configured REDIS_URL, or None when Redis is not configured.
 
     REDIS_URL=fakeredis:// uses an in-memory fake (tests/dev only).
+    """
+    global _fake_server
+    url = get_settings().redis_url
