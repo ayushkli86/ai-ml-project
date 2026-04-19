@@ -164,3 +164,6 @@ def make_redis(decode_responses: bool):
     import redis
     return redis.Redis.from_url(url, decode_responses=decode_responses, socket_timeout=2, socket_connect_timeout=2)
 
+
+@lru_cache
+def get_kv() -> KV:
