@@ -158,3 +158,6 @@ def make_redis(decode_responses: bool):
     if not url:
         return None
     if url.startswith("fakeredis"):
+        import fakeredis
+        _fake_server = _fake_server or fakeredis.FakeServer()
+        return fakeredis.FakeStrictRedis(server=_fake_server, decode_responses=decode_responses)
