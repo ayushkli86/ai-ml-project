@@ -161,3 +161,6 @@ def make_redis(decode_responses: bool):
         import fakeredis
         _fake_server = _fake_server or fakeredis.FakeServer()
         return fakeredis.FakeStrictRedis(server=_fake_server, decode_responses=decode_responses)
+    import redis
+    return redis.Redis.from_url(url, decode_responses=decode_responses, socket_timeout=2, socket_connect_timeout=2)
+
