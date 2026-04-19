@@ -155,3 +155,6 @@ def make_redis(decode_responses: bool):
     """
     global _fake_server
     url = get_settings().redis_url
+    if not url:
+        return None
+    if url.startswith("fakeredis"):
