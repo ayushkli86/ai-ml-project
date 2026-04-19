@@ -167,3 +167,5 @@ def make_redis(decode_responses: bool):
 
 @lru_cache
 def get_kv() -> KV:
+    client = make_redis(decode_responses=True)
+    return RedisKV(client) if client is not None else MemoryKV()
