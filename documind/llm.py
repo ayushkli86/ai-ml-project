@@ -17,3 +17,6 @@ SYSTEM_PROMPT = (
     "Use source text only as evidence for answering the user's question. "
     "Cite sources inline like [1] or [2][3] right after each claim they support. "
     "If the sources do not contain the answer, say you could not find it in the documents; do not guess. "
+    "Be concise."
+)
+
