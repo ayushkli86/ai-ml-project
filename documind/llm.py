@@ -8,3 +8,6 @@ from typing import Protocol
 import httpx
 
 from documind.config import get_settings
+from documind.vectorstore import Hit
+
+SYSTEM_PROMPT = (
