@@ -44,3 +44,6 @@ class OllamaLLM:
         self.timeout = timeout
 
     def stream(self, system: str, user: str) -> Iterator[str]:
+        body = {"model": self.model, "stream": True,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        with httpx.stream("POST", self.url, json=body, timeout=httpx.Timeout(self.timeout, connect=5.0)) as r:
