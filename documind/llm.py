@@ -41,3 +41,6 @@ class OllamaLLM:
     def __init__(self, base_url: str, model: str, timeout: float = 120.0) -> None:
         self.url = base_url.rstrip("/") + "/api/chat"
         self.model = model
+        self.timeout = timeout
+
+    def stream(self, system: str, user: str) -> Iterator[str]:
