@@ -63,3 +63,6 @@ class AnthropicLLM:
     URL = "https://api.anthropic.com/v1/messages"
 
     def __init__(self, api_key: str, model: str, timeout: float = 120.0) -> None:
+        self.timeout = timeout
+        if not api_key:
+            raise ValueError("ANTHROPIC_API_KEY is required when LLM_PROVIDER=anthropic")
