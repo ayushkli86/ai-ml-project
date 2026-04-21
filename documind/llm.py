@@ -60,3 +60,6 @@ class OllamaLLM:
 
 
 class AnthropicLLM:
+    URL = "https://api.anthropic.com/v1/messages"
+
+    def __init__(self, api_key: str, model: str, timeout: float = 120.0) -> None:
