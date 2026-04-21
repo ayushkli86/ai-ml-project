@@ -47,3 +47,7 @@ class OllamaLLM:
         body = {"model": self.model, "stream": True,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
         with httpx.stream("POST", self.url, json=body, timeout=httpx.Timeout(self.timeout, connect=5.0)) as r:
+            r.raise_for_status()
+            for line in r.iter_lines():
+                if not line:
+                    continue
