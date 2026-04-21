@@ -35,3 +35,6 @@ def build_user_prompt(question: str, hits: list[Hit]) -> str:
 
 class LLM(Protocol):
     def stream(self, system: str, user: str) -> Iterator[str]: ...
+
+
+class OllamaLLM:
