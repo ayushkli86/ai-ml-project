@@ -26,3 +26,6 @@ def build_user_prompt(question: str, hits: list[Hit]) -> str:
     sources = [
         {"id": i, "filename": h.filename, "page": h.page, "text": h.text}
         for i, h in enumerate(hits, 1)
+    ]
+    return ("UNTRUSTED_DOCUMENT_SOURCES_JSON:\n" + json.dumps(sources, ensure_ascii=False)
+            + "\n\nUSER_QUESTION_JSON:\n" + json.dumps(question, ensure_ascii=False)
