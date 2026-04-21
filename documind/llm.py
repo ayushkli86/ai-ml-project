@@ -54,3 +54,6 @@ class OllamaLLM:
                 data = json.loads(line)
                 if data.get("done"):
                     break
+                token = data.get("message", {}).get("content", "")
+                if token:
+                    yield token
