@@ -32,3 +32,6 @@ def build_user_prompt(question: str, hits: list[Hit]) -> str:
             + "\n\nAnswer:")
 
 
+
+class LLM(Protocol):
+    def stream(self, system: str, user: str) -> Iterator[str]: ...
