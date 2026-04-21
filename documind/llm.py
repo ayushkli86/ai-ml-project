@@ -51,3 +51,6 @@ class OllamaLLM:
             for line in r.iter_lines():
                 if not line:
                     continue
+                data = json.loads(line)
+                if data.get("done"):
+                    break
