@@ -38,3 +38,6 @@ class LLM(Protocol):
 
 
 class OllamaLLM:
+    def __init__(self, base_url: str, model: str, timeout: float = 120.0) -> None:
+        self.url = base_url.rstrip("/") + "/api/chat"
+        self.model = model
