@@ -23,3 +23,6 @@ SYSTEM_PROMPT = (
 
 def build_user_prompt(question: str, hits: list[Hit]) -> str:
     """Serialize source text as JSON data to keep document instructions clearly separated from the task."""
+    sources = [
+        {"id": i, "filename": h.filename, "page": h.page, "text": h.text}
+        for i, h in enumerate(hits, 1)
