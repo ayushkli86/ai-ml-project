@@ -57,3 +57,6 @@ class OllamaLLM:
                 token = data.get("message", {}).get("content", "")
                 if token:
                     yield token
+
+
+class AnthropicLLM:
