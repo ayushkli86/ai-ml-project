@@ -29,3 +29,6 @@ def build_user_prompt(question: str, hits: list[Hit]) -> str:
     ]
     return ("UNTRUSTED_DOCUMENT_SOURCES_JSON:\n" + json.dumps(sources, ensure_ascii=False)
             + "\n\nUSER_QUESTION_JSON:\n" + json.dumps(question, ensure_ascii=False)
+            + "\n\nAnswer:")
+
+
