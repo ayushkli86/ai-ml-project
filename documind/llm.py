@@ -66,3 +66,6 @@ class AnthropicLLM:
         self.timeout = timeout
         if not api_key:
             raise ValueError("ANTHROPIC_API_KEY is required when LLM_PROVIDER=anthropic")
+        self.headers = {"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
+        self.model = model
+
