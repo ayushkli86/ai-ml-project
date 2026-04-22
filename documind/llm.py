@@ -78,3 +78,6 @@ class AnthropicLLM:
             for line in r.iter_lines():
                 if not line.startswith("data:"):
                     continue
+                event = json.loads(line[5:].strip())
+                if event.get("type") == "content_block_delta" and event["delta"].get("type") == "text_delta":
+                    yield event["delta"]["text"]
