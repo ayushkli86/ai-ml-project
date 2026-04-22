@@ -69,3 +69,6 @@ class AnthropicLLM:
         self.headers = {"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
         self.model = model
 
+    def stream(self, system: str, user: str) -> Iterator[str]:
+        body = {"model": self.model, "max_tokens": 1024, "stream": True, "system": system,
+                "messages": [{"role": "user", "content": user}]}
