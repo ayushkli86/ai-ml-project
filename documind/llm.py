@@ -72,3 +72,6 @@ class AnthropicLLM:
     def stream(self, system: str, user: str) -> Iterator[str]:
         body = {"model": self.model, "max_tokens": 1024, "stream": True, "system": system,
                 "messages": [{"role": "user", "content": user}]}
+        with httpx.stream("POST", self.URL, headers=self.headers, json=body,
+                          timeout=httpx.Timeout(self.timeout, connect=5.0)) as r:
+            r.raise_for_status()
