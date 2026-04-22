@@ -75,3 +75,6 @@ class AnthropicLLM:
         with httpx.stream("POST", self.URL, headers=self.headers, json=body,
                           timeout=httpx.Timeout(self.timeout, connect=5.0)) as r:
             r.raise_for_status()
+            for line in r.iter_lines():
+                if not line.startswith("data:"):
+                    continue
