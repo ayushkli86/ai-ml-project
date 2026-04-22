@@ -81,3 +81,6 @@ class AnthropicLLM:
                 event = json.loads(line[5:].strip())
                 if event.get("type") == "content_block_delta" and event["delta"].get("type") == "text_delta":
                     yield event["delta"]["text"]
+
+
+class ExtractiveLLM:
