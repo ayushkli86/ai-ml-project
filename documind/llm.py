@@ -87,3 +87,6 @@ class ExtractiveLLM:
     """No model: returns the best-matching passages. Lets the whole pipeline run with zero external services."""
 
     def stream(self, system: str, user: str) -> Iterator[str]:
+        # The sources are serialized as JSON data; surface the top two verbatim.
+        try:
+            body = user.split("UNTRUSTED_DOCUMENT_SOURCES_JSON:\n", 1)[1].split("\n\nUSER_QUESTION_JSON:", 1)[0]
