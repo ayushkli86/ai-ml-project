@@ -84,3 +84,6 @@ class AnthropicLLM:
 
 
 class ExtractiveLLM:
+    """No model: returns the best-matching passages. Lets the whole pipeline run with zero external services."""
+
+    def stream(self, system: str, user: str) -> Iterator[str]:
