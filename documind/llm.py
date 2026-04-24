@@ -96,3 +96,6 @@ class ExtractiveLLM:
         if not sources:
             yield "I could not find this in the documents."
             return
+        for i, source in enumerate(sources[:2]):
+            passage = f"[{source['id']}] ({source['filename']}, p.{source['page']})\n{source['text']}"
+            yield ("" if i == 0 else "\n\n") + passage
