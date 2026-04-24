@@ -105,3 +105,6 @@ class ExtractiveLLM:
 def get_llm() -> LLM:
     s = get_settings()
     explicit_model = os.getenv("LLM_MODEL")
+    if s.llm_provider == "ollama":
+        return OllamaLLM(s.ollama_url, s.llm_model, s.llm_timeout)
+    if s.llm_provider == "anthropic":
