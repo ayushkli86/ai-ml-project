@@ -93,3 +93,6 @@ class ExtractiveLLM:
             sources = json.loads(body)
         except (IndexError, json.JSONDecodeError):
             sources = []
+        if not sources:
+            yield "I could not find this in the documents."
+            return
