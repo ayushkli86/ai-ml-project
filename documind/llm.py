@@ -99,3 +99,6 @@ class ExtractiveLLM:
         for i, source in enumerate(sources[:2]):
             passage = f"[{source['id']}] ({source['filename']}, p.{source['page']})\n{source['text']}"
             yield ("" if i == 0 else "\n\n") + passage
+
+
+@lru_cache
