@@ -102,3 +102,6 @@ class ExtractiveLLM:
 
 
 @lru_cache
+def get_llm() -> LLM:
+    s = get_settings()
+    explicit_model = os.getenv("LLM_MODEL")
