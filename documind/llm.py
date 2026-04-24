@@ -108,3 +108,6 @@ def get_llm() -> LLM:
     if s.llm_provider == "ollama":
         return OllamaLLM(s.ollama_url, s.llm_model, s.llm_timeout)
     if s.llm_provider == "anthropic":
+        return AnthropicLLM(s.anthropic_api_key, explicit_model or "claude-sonnet-5-5", s.llm_timeout)
+    if s.llm_provider == "extractive":
+        return ExtractiveLLM()
