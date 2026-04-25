@@ -1,2 +1,5 @@
 """DocuMind API: auth (JWT + refresh rotation + OAuth2 client credentials + scopes), PDF ingestion,
 and cited, streaming question answering."""
+import asyncio
+import hashlib
+import hmac
