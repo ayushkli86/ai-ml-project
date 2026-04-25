@@ -111,3 +111,4 @@ def get_llm() -> LLM:
         return AnthropicLLM(s.anthropic_api_key, explicit_model or "claude-sonnet-5-5", s.llm_timeout)
     if s.llm_provider == "extractive":
         return ExtractiveLLM()
+    raise ValueError(f"unknown LLM_PROVIDER: {s.llm_provider}")
