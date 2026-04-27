@@ -30,3 +30,6 @@ from documind.security import (USER_SCOPES, Principal, client_credentials_token,
 from documind.vectorstore import get_vectorstore
 
 log = logging.getLogger("documind")
+
+
+@asynccontextmanager
