@@ -24,3 +24,6 @@ from documind import __version__, jobs, obs, rag, webhooks
 from documind.config import get_settings
 from documind.db import ApiClient, Document, User, get_db, get_sessionmaker
 from documind.kv import get_kv, make_redis
+from documind.security import (USER_SCOPES, Principal, client_credentials_token, decode_access_token, guard,
+                               hash_password, issue_token_pair, new_client_secret, revoke_family,
+                               rotate_refresh_token, verify_password_or_dummy)
