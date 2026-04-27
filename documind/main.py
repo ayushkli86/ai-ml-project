@@ -36,3 +36,6 @@ log = logging.getLogger("documind")
 async def lifespan(_: FastAPI):
     obs.setup_logging(get_settings().log_level)
     get_sessionmaker()  # create tables
+    get_vectorstore()   # open the vector DB early so misconfiguration fails at startup
+    yield
+
