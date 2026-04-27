@@ -27,3 +27,6 @@ from documind.kv import get_kv, make_redis
 from documind.security import (USER_SCOPES, Principal, client_credentials_token, decode_access_token, guard,
                                hash_password, issue_token_pair, new_client_secret, revoke_family,
                                rotate_refresh_token, verify_password_or_dummy)
+from documind.vectorstore import get_vectorstore
+
+log = logging.getLogger("documind")
