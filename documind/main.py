@@ -39,3 +39,6 @@ async def lifespan(_: FastAPI):
     get_vectorstore()   # open the vector DB early so misconfiguration fails at startup
     yield
 
+
+app = FastAPI(title="DocuMind", version=__version__, lifespan=lifespan)
+app.add_middleware(obs.ObservabilityMiddleware)
