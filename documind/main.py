@@ -52,3 +52,6 @@ class Credentials(BaseModel):
 
 class RefreshIn(BaseModel):
     refresh_token: str
+
+
+class TokenOut(BaseModel):
