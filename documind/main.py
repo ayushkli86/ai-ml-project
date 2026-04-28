@@ -49,3 +49,6 @@ class Credentials(BaseModel):
     email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=255)
     password: str = Field(min_length=8, max_length=128)
 
+
+class RefreshIn(BaseModel):
+    refresh_token: str
