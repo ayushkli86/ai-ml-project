@@ -45,3 +45,7 @@ app.add_middleware(obs.ObservabilityMiddleware)
 
 
 # ---------- schemas ----------
+class Credentials(BaseModel):
+    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=255)
+    password: str = Field(min_length=8, max_length=128)
+
