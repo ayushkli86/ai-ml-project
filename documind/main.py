@@ -61,3 +61,6 @@ class TokenOut(BaseModel):
     expires_in: int | None = None
     scope: str | None = None
 
+
+class DocumentOut(BaseModel):
+    id: str
