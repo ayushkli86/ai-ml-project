@@ -42,3 +42,6 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="DocuMind", version=__version__, lifespan=lifespan)
 app.add_middleware(obs.ObservabilityMiddleware)
+
+
+# ---------- schemas ----------
