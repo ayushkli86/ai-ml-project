@@ -64,3 +64,6 @@ class TokenOut(BaseModel):
 
 class DocumentOut(BaseModel):
     id: str
+    filename: str
+    pages: int
+    chunks: int
