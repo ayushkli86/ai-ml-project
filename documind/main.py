@@ -67,3 +67,6 @@ class DocumentOut(BaseModel):
     filename: str
     pages: int
     chunks: int
+    status: str
+    error: str | None = None
+
