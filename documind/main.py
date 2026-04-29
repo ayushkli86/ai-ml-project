@@ -70,3 +70,6 @@ class DocumentOut(BaseModel):
     status: str
     error: str | None = None
 
+    model_config = {"from_attributes": True}
+
+
