@@ -82,3 +82,6 @@ class ClientCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     scopes: list[str] = ["documents:read", "query"]
 
+
+# ---------- system ----------
+@app.get("/health")
