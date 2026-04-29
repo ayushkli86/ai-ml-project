@@ -73,3 +73,6 @@ class DocumentOut(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class QueryIn(BaseModel):
+    question: str = Field(min_length=3, max_length=2000)
+    document_ids: list[str] | None = None
