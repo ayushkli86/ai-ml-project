@@ -85,3 +85,6 @@ class ClientCreate(BaseModel):
 
 # ---------- system ----------
 @app.get("/health")
+def health():
+    """Liveness: the process is up."""
+    return {"status": "ok", "version": __version__}
