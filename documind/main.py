@@ -106,3 +106,6 @@ def ready(response: Response):
     except Exception as exc:
         checks["vector_store"] = f"error: {type(exc).__name__}"
     if get_settings().redis_url:
+        try:
+            make_redis(decode_responses=True).ping()
+            checks["redis"] = "ok"
