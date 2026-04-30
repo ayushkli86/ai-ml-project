@@ -91,3 +91,6 @@ def health():
 
 
 @app.get("/ready")
+def ready(response: Response):
+    """Readiness: dependencies reachable. Use this for load-balancer / orchestrator checks."""
+    checks: dict[str, str] = {}
