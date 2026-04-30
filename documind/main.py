@@ -94,3 +94,6 @@ def health():
 def ready(response: Response):
     """Readiness: dependencies reachable. Use this for load-balancer / orchestrator checks."""
     checks: dict[str, str] = {}
+    try:
+        with get_sessionmaker()() as db:
+            db.execute(text("SELECT 1"))
