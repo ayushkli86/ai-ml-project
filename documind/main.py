@@ -109,3 +109,6 @@ def ready(response: Response):
         try:
             make_redis(decode_responses=True).ping()
             checks["redis"] = "ok"
+        except Exception as exc:
+            checks["redis"] = f"error: {type(exc).__name__}"
+    healthy = all(v == "ok" for v in checks.values())
