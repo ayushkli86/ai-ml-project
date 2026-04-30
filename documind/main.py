@@ -97,3 +97,6 @@ def ready(response: Response):
     try:
         with get_sessionmaker()() as db:
             db.execute(text("SELECT 1"))
+        checks["database"] = "ok"
+    except Exception as exc:
+        checks["database"] = f"error: {type(exc).__name__}"
