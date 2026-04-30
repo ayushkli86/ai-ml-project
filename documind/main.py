@@ -100,3 +100,6 @@ def ready(response: Response):
         checks["database"] = "ok"
     except Exception as exc:
         checks["database"] = f"error: {type(exc).__name__}"
+    try:
+        get_vectorstore().client.heartbeat()
+        checks["vector_store"] = "ok"
