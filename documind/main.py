@@ -112,3 +112,6 @@ def ready(response: Response):
         except Exception as exc:
             checks["redis"] = f"error: {type(exc).__name__}"
     healthy = all(v == "ok" for v in checks.values())
+    if not healthy:
+        response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+    return {"status": "ready" if healthy else "degraded", "checks": checks}
