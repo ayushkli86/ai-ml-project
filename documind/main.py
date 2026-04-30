@@ -103,3 +103,6 @@ def ready(response: Response):
     try:
         get_vectorstore().client.heartbeat()
         checks["vector_store"] = "ok"
+    except Exception as exc:
+        checks["vector_store"] = f"error: {type(exc).__name__}"
+    if get_settings().redis_url:
