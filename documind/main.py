@@ -121,3 +121,6 @@ def ready(response: Response):
 def metrics(authorization: str | None = Header(default=None)):
     token = get_settings().metrics_token
     if not token:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "metrics endpoint is disabled")
+    if not hmac.compare_digest(authorization or "", f"Bearer {token}"):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "metrics token required")
