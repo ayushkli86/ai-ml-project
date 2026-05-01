@@ -115,3 +115,6 @@ def ready(response: Response):
     if not healthy:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return {"status": "ready" if healthy else "degraded", "checks": checks}
+
+
+@app.get("/metrics", include_in_schema=False)
