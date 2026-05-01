@@ -118,3 +118,6 @@ def ready(response: Response):
 
 
 @app.get("/metrics", include_in_schema=False)
+def metrics(authorization: str | None = Header(default=None)):
+    token = get_settings().metrics_token
+    if not token:
