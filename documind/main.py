@@ -124,3 +124,6 @@ def metrics(authorization: str | None = Header(default=None)):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "metrics endpoint is disabled")
     if not hmac.compare_digest(authorization or "", f"Bearer {token}"):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "metrics token required")
+    body, content_type = obs.metrics_payload()
+    return Response(body, media_type=content_type)
+
