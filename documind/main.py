@@ -148,3 +148,6 @@ def _limit_auth(request: Request, identity: str | None = None) -> None:
                                 headers={"Retry-After": str(retry)})
 
 
+@app.post("/auth/register", response_model=TokenOut, status_code=status.HTTP_201_CREATED)
+def register(body: Credentials, request: Request, db: Session = Depends(get_db)):
+    email = body.email.lower()
