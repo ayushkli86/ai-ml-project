@@ -130,3 +130,6 @@ def metrics(authorization: str | None = Header(default=None)):
 
 # ---------- auth ----------
 def _limit_auth(request: Request, identity: str | None = None) -> None:
+    """Rate-limit unauthenticated credential/token endpoints by peer IP and optional identity.
+
+    Uses the ASGI peer address; Uvicorn may replace it from forwarded headers only when the sender is in its explicit trusted-proxy allowlist.
