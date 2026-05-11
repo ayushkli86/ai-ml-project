@@ -127,3 +127,6 @@ def metrics(authorization: str | None = Header(default=None)):
     body, content_type = obs.metrics_payload()
     return Response(body, media_type=content_type)
 
+
+# ---------- auth ----------
+def _limit_auth(request: Request, identity: str | None = None) -> None:
