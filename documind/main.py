@@ -139,3 +139,6 @@ def _limit_auth(request: Request, identity: str | None = None) -> None:
     peer = request.client.host if request.client else "unknown"
     keys = [f"auth:ip:{peer}"]
     if identity:
+        digest = hashlib.sha256(identity.strip().lower().encode()).hexdigest()
+        keys.append(f"auth:identity:{digest}")
+    for key in keys:
