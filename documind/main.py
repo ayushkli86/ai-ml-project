@@ -136,3 +136,6 @@ def _limit_auth(request: Request, identity: str | None = None) -> None:
     The edge proxy must overwrite forwarded client-IP headers, not append user-supplied values.
     """
     limit = get_settings().auth_rate_limit_per_min
+    peer = request.client.host if request.client else "unknown"
+    keys = [f"auth:ip:{peer}"]
+    if identity:
