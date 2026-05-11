@@ -142,3 +142,6 @@ def _limit_auth(request: Request, identity: str | None = None) -> None:
         digest = hashlib.sha256(identity.strip().lower().encode()).hexdigest()
         keys.append(f"auth:identity:{digest}")
     for key in keys:
+        retry = get_kv().rate_hit(key, limit)
+        if retry:
+            raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "too many authentication requests",
