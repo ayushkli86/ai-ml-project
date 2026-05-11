@@ -145,3 +145,6 @@ def _limit_auth(request: Request, identity: str | None = None) -> None:
         retry = get_kv().rate_hit(key, limit)
         if retry:
             raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "too many authentication requests",
+                                headers={"Retry-After": str(retry)})
+
+
