@@ -157,3 +157,6 @@ def register(body: Credentials, request: Request, db: Session = Depends(get_db))
     role = "admin" if email in get_settings().admin_emails else "user"
     user = User(email=email, password_hash=hash_password(body.password), role=role)
     db.add(user)
+    try:
+        db.commit()
+    except IntegrityError:
