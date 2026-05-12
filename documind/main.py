@@ -154,3 +154,6 @@ def register(body: Credentials, request: Request, db: Session = Depends(get_db))
     _limit_auth(request, email)
     if db.scalar(select(User).where(User.email == email)):
         raise HTTPException(status.HTTP_409_CONFLICT, "email already registered")
+    role = "admin" if email in get_settings().admin_emails else "user"
+    user = User(email=email, password_hash=hash_password(body.password), role=role)
+    db.add(user)
