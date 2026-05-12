@@ -163,3 +163,6 @@ def register(body: Credentials, request: Request, db: Session = Depends(get_db))
         db.rollback()
         raise HTTPException(status.HTTP_409_CONFLICT, "email already registered")
     return issue_token_pair(db, user)
+
+
+@app.post("/auth/login", response_model=TokenOut)
