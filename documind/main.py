@@ -160,3 +160,6 @@ def register(body: Credentials, request: Request, db: Session = Depends(get_db))
     try:
         db.commit()
     except IntegrityError:
+        db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "email already registered")
+    return issue_token_pair(db, user)
