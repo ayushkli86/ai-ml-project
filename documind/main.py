@@ -172,3 +172,6 @@ def login(body: Credentials, request: Request, db: Session = Depends(get_db)):
     if not verify_password_or_dummy(body.password, user.password_hash if user else None):
         obs.AUTH_EVENTS.labels("login_failed").inc()
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "incorrect email or password")
+    return issue_token_pair(db, user)
+
+
