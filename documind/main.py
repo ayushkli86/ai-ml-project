@@ -166,3 +166,6 @@ def register(body: Credentials, request: Request, db: Session = Depends(get_db))
 
 
 @app.post("/auth/login", response_model=TokenOut)
+def login(body: Credentials, request: Request, db: Session = Depends(get_db)):
+    _limit_auth(request, body.email)
+    user = db.scalar(select(User).where(User.email == body.email.lower()))
