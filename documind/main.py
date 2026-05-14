@@ -184,3 +184,6 @@ def refresh(body: RefreshIn, request: Request, db: Session = Depends(get_db)):
 
 @app.post("/auth/logout", status_code=status.HTTP_204_NO_CONTENT)
 def logout(body: RefreshIn, request: Request, db: Session = Depends(get_db)):
+    _limit_auth(request)
+    revoke_family(db, body.refresh_token)
+
