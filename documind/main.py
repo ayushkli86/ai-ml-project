@@ -178,3 +178,6 @@ def login(body: Credentials, request: Request, db: Session = Depends(get_db)):
 @app.post("/auth/refresh", response_model=TokenOut)
 def refresh(body: RefreshIn, request: Request, db: Session = Depends(get_db)):
     """Single-use refresh tokens: every call returns a new pair. Replaying an old one revokes the whole session."""
+    _limit_auth(request)
+    return rotate_refresh_token(db, body.refresh_token)
+
