@@ -187,3 +187,6 @@ def logout(body: RefreshIn, request: Request, db: Session = Depends(get_db)):
     _limit_auth(request)
     revoke_family(db, body.refresh_token)
 
+
+@app.post("/oauth/token", response_model=TokenOut)
+def oauth_token(request: Request, grant_type: str = Form(...), client_id: str = Form(...),
