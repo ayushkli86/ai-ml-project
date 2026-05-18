@@ -218,3 +218,6 @@ def list_clients(p: Principal = Depends(guard("clients:manage")), db: Session = 
     rows = db.scalars(select(ApiClient).where(ApiClient.owner_id == p.id, ApiClient.revoked.is_(False))).all()
     return [{"client_id": c.client_id, "name": c.name, "scopes": c.scopes.split()} for c in rows]
 
+
+@app.delete("/clients/{client_id}", status_code=status.HTTP_204_NO_CONTENT)
+def revoke_client(client_id: str, p: Principal = Depends(guard("clients:manage")), db: Session = Depends(get_db)):
