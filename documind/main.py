@@ -205,3 +205,7 @@ def create_client(body: ClientCreate, p: Principal = Depends(guard("clients:mana
     allowed = set(USER_SCOPES) - {"clients:manage"}
     bad = set(body.scopes) - allowed
     if bad or not body.scopes:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, f"scopes must be a non-empty subset of {sorted(allowed)}")
+    secret = new_client_secret()
+    client = ApiClient(owner_id=p.id, name=body.name, secret_hash=hash_password(secret), scopes=" ".join(sorted(set(body.scopes))))
+    db.add(client)
