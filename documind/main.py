@@ -193,3 +193,6 @@ def oauth_token(request: Request, grant_type: str = Form(...), client_id: str = 
                 client_secret: str = Form(...), scope: str | None = Form(default=None),
                 db: Session = Depends(get_db)):
     """OAuth2 client-credentials grant for machine-to-machine access."""
+    _limit_auth(request, client_id)
+    if grant_type != "client_credentials":
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "unsupported_grant_type")
