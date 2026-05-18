@@ -212,3 +212,6 @@ def create_client(body: ClientCreate, p: Principal = Depends(guard("clients:mana
     db.commit()
     return {"client_id": client.client_id, "client_secret": secret, "name": client.name, "scopes": client.scopes.split()}
 
+
+@app.get("/clients")
+def list_clients(p: Principal = Depends(guard("clients:manage")), db: Session = Depends(get_db)):
