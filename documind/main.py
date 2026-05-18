@@ -190,3 +190,6 @@ def logout(body: RefreshIn, request: Request, db: Session = Depends(get_db)):
 
 @app.post("/oauth/token", response_model=TokenOut)
 def oauth_token(request: Request, grant_type: str = Form(...), client_id: str = Form(...),
+                client_secret: str = Form(...), scope: str | None = Form(default=None),
+                db: Session = Depends(get_db)):
+    """OAuth2 client-credentials grant for machine-to-machine access."""
