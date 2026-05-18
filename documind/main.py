@@ -202,3 +202,6 @@ def oauth_token(request: Request, grant_type: str = Form(...), client_id: str = 
 @app.post("/clients", status_code=status.HTTP_201_CREATED)
 def create_client(body: ClientCreate, p: Principal = Depends(guard("clients:manage")), db: Session = Depends(get_db)):
     """Create an API client. The secret is shown once. Clients can never hold `clients:manage` or `admin`."""
+    allowed = set(USER_SCOPES) - {"clients:manage"}
+    bad = set(body.scopes) - allowed
+    if bad or not body.scopes:
