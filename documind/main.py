@@ -196,3 +196,6 @@ def oauth_token(request: Request, grant_type: str = Form(...), client_id: str = 
     _limit_auth(request, client_id)
     if grant_type != "client_credentials":
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "unsupported_grant_type")
+    return client_credentials_token(db, client_id, client_secret, scope)
+
+
