@@ -209,3 +209,6 @@ def create_client(body: ClientCreate, p: Principal = Depends(guard("clients:mana
     secret = new_client_secret()
     client = ApiClient(owner_id=p.id, name=body.name, secret_hash=hash_password(secret), scopes=" ".join(sorted(set(body.scopes))))
     db.add(client)
+    db.commit()
+    return {"client_id": client.client_id, "client_secret": secret, "name": client.name, "scopes": client.scopes.split()}
+
