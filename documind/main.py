@@ -224,3 +224,6 @@ def revoke_client(client_id: str, p: Principal = Depends(guard("clients:manage")
     client = db.get(ApiClient, client_id)
     if not client or client.owner_id != p.id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "client not found")
+    client.revoked = True
+    db.commit()
+
