@@ -227,3 +227,6 @@ def revoke_client(client_id: str, p: Principal = Depends(guard("clients:manage")
     client.revoked = True
     db.commit()
 
+
+# ---------- ingestion ----------
+IDEMPOTENCY_TTL = 24 * 3600
