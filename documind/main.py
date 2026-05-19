@@ -230,3 +230,6 @@ def revoke_client(client_id: str, p: Principal = Depends(guard("clients:manage")
 
 # ---------- ingestion ----------
 IDEMPOTENCY_TTL = 24 * 3600
+_IDEM_KEY = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
+
+
