@@ -233,3 +233,6 @@ IDEMPOTENCY_TTL = 24 * 3600
 _IDEM_KEY = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
 
 
+def _upload_path(doc_id: str) -> Path:
+    return get_settings().data_dir / "uploads" / f"{doc_id}.pdf"
+
