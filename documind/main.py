@@ -221,3 +221,6 @@ def list_clients(p: Principal = Depends(guard("clients:manage")), db: Session = 
 
 @app.delete("/clients/{client_id}", status_code=status.HTTP_204_NO_CONTENT)
 def revoke_client(client_id: str, p: Principal = Depends(guard("clients:manage")), db: Session = Depends(get_db)):
+    client = db.get(ApiClient, client_id)
+    if not client or client.owner_id != p.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "client not found")
