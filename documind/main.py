@@ -236,3 +236,6 @@ _IDEM_KEY = re.compile(r"^[A-Za-z0-9._:-]{8,128}$")
 def _upload_path(doc_id: str) -> Path:
     return get_settings().data_dir / "uploads" / f"{doc_id}.pdf"
 
+
+def _dispatch(background: BackgroundTasks, doc: Document, owner_id: int, db: Session) -> None:
+    path = str(_upload_path(doc.id))
