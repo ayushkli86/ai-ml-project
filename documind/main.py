@@ -272,3 +272,6 @@ async def upload_document(
     filename = Path(file.filename or "document.pdf").name
     max_bytes = s.max_upload_mb * 1024 * 1024
     doc_id = str(uuid.uuid4())
+    dest = _upload_path(doc_id)
+    idem_kv_key = f"idem:{p.id}:{idempotency_key}" if idempotency_key else None
+    reserved = created = False
