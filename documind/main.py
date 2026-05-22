@@ -254,3 +254,6 @@ async def upload_document(
     background: BackgroundTasks,
     file: UploadFile = File(...),
     callback_url: str | None = Form(default=None),
+    idempotency_key: str | None = Header(default=None),
+    p: Principal = Depends(guard("documents:write")),
+    db: Session = Depends(get_db),
