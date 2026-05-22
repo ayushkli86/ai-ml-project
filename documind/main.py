@@ -245,3 +245,6 @@ def _dispatch(background: BackgroundTasks, doc: Document, owner_id: int, db: Ses
     except Exception as exc:  # queue unreachable: fail visibly instead of leaving the document "processing" forever
         log.exception("could not enqueue ingestion")
         doc.status, doc.error = "failed", f"could not enqueue ingestion job: {type(exc).__name__}"
+        db.commit()
+
+
