@@ -248,3 +248,6 @@ def _dispatch(background: BackgroundTasks, doc: Document, owner_id: int, db: Ses
         db.commit()
 
 
+@app.post("/documents", response_model=DocumentOut, status_code=status.HTTP_202_ACCEPTED)
+async def upload_document(
+    response: Response,
