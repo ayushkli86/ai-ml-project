@@ -242,3 +242,6 @@ def _dispatch(background: BackgroundTasks, doc: Document, owner_id: int, db: Ses
     try:
         if not jobs.enqueue(doc.id, owner_id, path, doc.filename):
             background.add_task(jobs.ingest_document, doc.id, owner_id, path, doc.filename)
+    except Exception as exc:  # queue unreachable: fail visibly instead of leaving the document "processing" forever
+        log.exception("could not enqueue ingestion")
+        doc.status, doc.error = "failed", f"could not enqueue ingestion job: {type(exc).__name__}"
