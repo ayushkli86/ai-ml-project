@@ -257,3 +257,6 @@ async def upload_document(
     idempotency_key: str | None = Header(default=None),
     p: Principal = Depends(guard("documents:write")),
     db: Session = Depends(get_db),
+):
+    """Upload a PDF. Processing is asynchronous: poll GET /documents/{id}, open the WebSocket, or pass a
+    `callback_url` to receive a signed webhook. Send an `Idempotency-Key` header to make retries safe."""
