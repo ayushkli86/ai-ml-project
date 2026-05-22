@@ -266,3 +266,6 @@ async def upload_document(
     if callback_url:
         try:
             await run_in_threadpool(webhooks.validate_callback_url, callback_url)
+        except ValueError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
+
