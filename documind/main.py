@@ -251,3 +251,6 @@ def _dispatch(background: BackgroundTasks, doc: Document, owner_id: int, db: Ses
 @app.post("/documents", response_model=DocumentOut, status_code=status.HTTP_202_ACCEPTED)
 async def upload_document(
     response: Response,
+    background: BackgroundTasks,
+    file: UploadFile = File(...),
+    callback_url: str | None = Form(default=None),
