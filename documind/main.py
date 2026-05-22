@@ -263,3 +263,6 @@ async def upload_document(
     s, kv = get_settings(), get_kv()
     if idempotency_key is not None and not _IDEM_KEY.match(idempotency_key):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Idempotency-Key must be 8-128 chars of [A-Za-z0-9._:-]")
+    if callback_url:
+        try:
+            await run_in_threadpool(webhooks.validate_callback_url, callback_url)
