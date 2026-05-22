@@ -275,3 +275,6 @@ async def upload_document(
     dest = _upload_path(doc_id)
     idem_kv_key = f"idem:{p.id}:{idempotency_key}" if idempotency_key else None
     reserved = created = False
+    try:
+        sha, size, head = hashlib.sha256(), 0, b""
+        with dest.open("wb") as out:
