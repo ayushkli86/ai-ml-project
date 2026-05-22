@@ -269,3 +269,6 @@ async def upload_document(
         except ValueError as exc:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
 
+    filename = Path(file.filename or "document.pdf").name
+    max_bytes = s.max_upload_mb * 1024 * 1024
+    doc_id = str(uuid.uuid4())
