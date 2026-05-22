@@ -260,3 +260,6 @@ async def upload_document(
 ):
     """Upload a PDF. Processing is asynchronous: poll GET /documents/{id}, open the WebSocket, or pass a
     `callback_url` to receive a signed webhook. Send an `Idempotency-Key` header to make retries safe."""
+    s, kv = get_settings(), get_kv()
+    if idempotency_key is not None and not _IDEM_KEY.match(idempotency_key):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Idempotency-Key must be 8-128 chars of [A-Za-z0-9._:-]")
