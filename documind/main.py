@@ -294,3 +294,6 @@ async def upload_document(
                 prior = json.loads(kv.get(idem_kv_key) or "{}")
                 if prior.get("sha") != digest:
                     raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Idempotency-Key was already used with a different file")
+                if not prior.get("doc_id"):
+                    raise HTTPException(status.HTTP_409_CONFLICT, "a request with this Idempotency-Key is still in progress")
+                existing = db.get(Document, prior["doc_id"])
