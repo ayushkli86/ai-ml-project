@@ -284,3 +284,6 @@ async def upload_document(
                 if size > max_bytes:
                     raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, f"file exceeds {s.max_upload_mb} MB")
                 sha.update(block)
+                out.write(block)
+        if head != b"%PDF-":
+            raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "only PDF files are accepted")
