@@ -278,3 +278,6 @@ async def upload_document(
     try:
         sha, size, head = hashlib.sha256(), 0, b""
         with dest.open("wb") as out:
+            while block := await file.read(1024 * 1024):
+                head = head or block[:5]
+                size += len(block)
