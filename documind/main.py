@@ -287,3 +287,7 @@ async def upload_document(
                 out.write(block)
         if head != b"%PDF-":
             raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "only PDF files are accepted")
+        digest = sha.hexdigest()
+
+        if idem_kv_key:
+            if not kv.setnx(idem_kv_key, json.dumps({"sha": digest, "doc_id": None}), IDEMPOTENCY_TTL):
