@@ -291,3 +291,6 @@ async def upload_document(
 
         if idem_kv_key:
             if not kv.setnx(idem_kv_key, json.dumps({"sha": digest, "doc_id": None}), IDEMPOTENCY_TTL):
+                prior = json.loads(kv.get(idem_kv_key) or "{}")
+                if prior.get("sha") != digest:
+                    raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Idempotency-Key was already used with a different file")
