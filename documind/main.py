@@ -281,3 +281,6 @@ async def upload_document(
             while block := await file.read(1024 * 1024):
                 head = head or block[:5]
                 size += len(block)
+                if size > max_bytes:
+                    raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, f"file exceeds {s.max_upload_mb} MB")
+                sha.update(block)
