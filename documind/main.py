@@ -303,3 +303,6 @@ async def upload_document(
                     return existing
             else:
                 reserved = True
+
+        dup = db.scalar(select(Document).where(Document.owner_id == p.id, Document.sha256 == digest,
+                                               Document.status != "failed"))
