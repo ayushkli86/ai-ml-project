@@ -309,3 +309,6 @@ async def upload_document(
         if dup:
             dest.unlink(missing_ok=True)
             if idem_kv_key:
+                kv.set(idem_kv_key, json.dumps({"sha": digest, "doc_id": dup.id}), ttl=IDEMPOTENCY_TTL)
+            return dup
+
