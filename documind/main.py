@@ -306,3 +306,6 @@ async def upload_document(
 
         dup = db.scalar(select(Document).where(Document.owner_id == p.id, Document.sha256 == digest,
                                                Document.status != "failed"))
+        if dup:
+            dest.unlink(missing_ok=True)
+            if idem_kv_key:
