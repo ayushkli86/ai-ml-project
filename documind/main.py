@@ -297,3 +297,6 @@ async def upload_document(
                 if not prior.get("doc_id"):
                     raise HTTPException(status.HTTP_409_CONFLICT, "a request with this Idempotency-Key is still in progress")
                 existing = db.get(Document, prior["doc_id"])
+                if existing:
+                    dest.unlink(missing_ok=True)
+                    response.headers["Idempotent-Replay"] = "true"
