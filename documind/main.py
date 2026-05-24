@@ -300,3 +300,6 @@ async def upload_document(
                 if existing:
                     dest.unlink(missing_ok=True)
                     response.headers["Idempotent-Replay"] = "true"
+                    return existing
+            else:
+                reserved = True
