@@ -318,3 +318,6 @@ async def upload_document(
         db.commit()
         if idem_kv_key:
             kv.set(idem_kv_key, json.dumps({"sha": digest, "doc_id": doc.id}), ttl=IDEMPOTENCY_TTL)
+        created = True
+        _dispatch(background, doc, p.id, db)
+        return doc
