@@ -342,3 +342,6 @@ def list_documents(limit: int = Query(50, ge=1, le=200), offset: int = Query(0, 
     q = select(Document).where(Document.owner_id == p.id).order_by(Document.created_at.desc()).limit(limit).offset(offset)
     return db.scalars(q).all()
 
+
+@app.get("/documents/{doc_id}", response_model=DocumentOut)
+def get_document(doc_id: str, p: Principal = Depends(guard("documents:read")), db: Session = Depends(get_db)):
