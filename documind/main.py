@@ -315,3 +315,6 @@ async def upload_document(
         doc = Document(id=doc_id, owner_id=p.id, filename=filename, sha256=digest, status="processing",
                        callback_url=callback_url)
         db.add(doc)
+        db.commit()
+        if idem_kv_key:
+            kv.set(idem_kv_key, json.dumps({"sha": digest, "doc_id": doc.id}), ttl=IDEMPOTENCY_TTL)
