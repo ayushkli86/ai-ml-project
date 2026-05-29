@@ -345,3 +345,6 @@ def list_documents(limit: int = Query(50, ge=1, le=200), offset: int = Query(0, 
 
 @app.get("/documents/{doc_id}", response_model=DocumentOut)
 def get_document(doc_id: str, p: Principal = Depends(guard("documents:read")), db: Session = Depends(get_db)):
+    return _owned_doc(db, p, doc_id)
+
+
