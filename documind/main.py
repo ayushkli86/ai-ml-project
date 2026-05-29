@@ -333,3 +333,6 @@ def _owned_doc(db: Session, p: Principal, doc_id: str) -> Document:
     doc = db.get(Document, doc_id)
     if not doc or doc.owner_id != p.id:  # same 404 for "missing" and "not yours": no existence leak
         raise HTTPException(status.HTTP_404_NOT_FOUND, "document not found")
+    return doc
+
+
