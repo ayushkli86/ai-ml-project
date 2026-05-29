@@ -324,3 +324,6 @@ async def upload_document(
     except BaseException:
         if not created:  # nothing was recorded: remove the partial file and free the idempotency key for a retry
             dest.unlink(missing_ok=True)
+            if idem_kv_key and reserved:
+                kv.delete(idem_kv_key)
+        raise
