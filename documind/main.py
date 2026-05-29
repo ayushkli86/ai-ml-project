@@ -321,3 +321,6 @@ async def upload_document(
         created = True
         _dispatch(background, doc, p.id, db)
         return doc
+    except BaseException:
+        if not created:  # nothing was recorded: remove the partial file and free the idempotency key for a retry
+            dest.unlink(missing_ok=True)
