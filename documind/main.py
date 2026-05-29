@@ -348,3 +348,6 @@ def get_document(doc_id: str, p: Principal = Depends(guard("documents:read")), d
     return _owned_doc(db, p, doc_id)
 
 
+@app.post("/documents/{doc_id}/retry", response_model=DocumentOut, status_code=status.HTTP_202_ACCEPTED)
+def retry_document(doc_id: str, background: BackgroundTasks, p: Principal = Depends(guard("documents:write")),
+                   db: Session = Depends(get_db)):
