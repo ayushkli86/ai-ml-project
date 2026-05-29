@@ -312,3 +312,6 @@ async def upload_document(
                 kv.set(idem_kv_key, json.dumps({"sha": digest, "doc_id": dup.id}), ttl=IDEMPOTENCY_TTL)
             return dup
 
+        doc = Document(id=doc_id, owner_id=p.id, filename=filename, sha256=digest, status="processing",
+                       callback_url=callback_url)
+        db.add(doc)
