@@ -327,3 +327,6 @@ async def upload_document(
             if idem_kv_key and reserved:
                 kv.delete(idem_kv_key)
         raise
+
+
+def _owned_doc(db: Session, p: Principal, doc_id: str) -> Document:
