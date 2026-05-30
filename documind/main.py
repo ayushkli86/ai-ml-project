@@ -351,3 +351,6 @@ def get_document(doc_id: str, p: Principal = Depends(guard("documents:read")), d
 @app.post("/documents/{doc_id}/retry", response_model=DocumentOut, status_code=status.HTTP_202_ACCEPTED)
 def retry_document(doc_id: str, background: BackgroundTasks, p: Principal = Depends(guard("documents:write")),
                    db: Session = Depends(get_db)):
+    doc = _owned_doc(db, p, doc_id)
+    if doc.status != "failed":
+        raise HTTPException(status.HTTP_409_CONFLICT, "only failed documents can be retried")
