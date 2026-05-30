@@ -360,3 +360,6 @@ def retry_document(doc_id: str, background: BackgroundTasks, p: Principal = Depe
     db.commit()
     _dispatch(background, doc, p.id, db)
     return doc
+
+
+@app.delete("/documents/{doc_id}", status_code=status.HTTP_204_NO_CONTENT)
