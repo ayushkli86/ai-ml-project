@@ -363,3 +363,6 @@ def retry_document(doc_id: str, background: BackgroundTasks, p: Principal = Depe
 
 
 @app.delete("/documents/{doc_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_document(doc_id: str, p: Principal = Depends(guard("documents:write")), db: Session = Depends(get_db)):
+    doc = _owned_doc(db, p, doc_id)
+    get_vectorstore().delete_document(p.id, doc.id)
