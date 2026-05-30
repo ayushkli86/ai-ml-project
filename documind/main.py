@@ -357,3 +357,6 @@ def retry_document(doc_id: str, background: BackgroundTasks, p: Principal = Depe
     if not _upload_path(doc.id).exists():
         raise HTTPException(status.HTTP_410_GONE, "original file is no longer stored; upload it again")
     doc.status, doc.error = "processing", None
+    db.commit()
+    _dispatch(background, doc, p.id, db)
+    return doc
