@@ -354,3 +354,6 @@ def retry_document(doc_id: str, background: BackgroundTasks, p: Principal = Depe
     doc = _owned_doc(db, p, doc_id)
     if doc.status != "failed":
         raise HTTPException(status.HTTP_409_CONFLICT, "only failed documents can be retried")
+    if not _upload_path(doc.id).exists():
+        raise HTTPException(status.HTTP_410_GONE, "original file is no longer stored; upload it again")
+    doc.status, doc.error = "processing", None
