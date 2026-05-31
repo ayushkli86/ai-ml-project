@@ -378,3 +378,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
     await ws.accept()
 
     def snapshot() -> dict | None:
+        with get_sessionmaker()() as db:
+            try:
+                p = decode_access_token(token, db)
