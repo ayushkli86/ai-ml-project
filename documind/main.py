@@ -381,3 +381,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
         with get_sessionmaker()() as db:
             try:
                 p = decode_access_token(token, db)
+            except HTTPException:
+                return {"error": "unauthorized"}
+            if "documents:read" not in p.scopes:
