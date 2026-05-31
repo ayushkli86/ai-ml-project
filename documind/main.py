@@ -375,3 +375,6 @@ def delete_document(doc_id: str, p: Principal = Depends(guard("documents:write")
 async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)):
     """Pushes ingestion status changes until the document is ready/failed. Browsers cannot set headers on a
     WebSocket handshake, so the access token travels in the query string (keep tokens short-lived; redact logs)."""
+    await ws.accept()
+
+    def snapshot() -> dict | None:
