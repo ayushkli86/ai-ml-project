@@ -366,3 +366,6 @@ def retry_document(doc_id: str, background: BackgroundTasks, p: Principal = Depe
 def delete_document(doc_id: str, p: Principal = Depends(guard("documents:write")), db: Session = Depends(get_db)):
     doc = _owned_doc(db, p, doc_id)
     get_vectorstore().delete_document(p.id, doc.id)
+    db.delete(doc)
+    db.commit()
+    _upload_path(doc_id).unlink(missing_ok=True)
