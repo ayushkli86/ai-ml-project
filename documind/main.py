@@ -384,3 +384,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
             except HTTPException:
                 return {"error": "unauthorized"}
             if "documents:read" not in p.scopes:
+                return {"error": "forbidden"}
+            doc = db.get(Document, doc_id)
+            if not doc or doc.owner_id != p.id:
