@@ -369,3 +369,6 @@ def delete_document(doc_id: str, p: Principal = Depends(guard("documents:write")
     db.delete(doc)
     db.commit()
     _upload_path(doc_id).unlink(missing_ok=True)
+
+
+@app.websocket("/ws/documents/{doc_id}")
