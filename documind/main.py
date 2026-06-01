@@ -396,3 +396,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
         if "error" in snap and "status" not in snap:
             await ws.send_json(snap)
             await ws.close(code=1008)
+            return
+        if snap != last:
+            await ws.send_json(snap)
