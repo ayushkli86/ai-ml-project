@@ -399,3 +399,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
             return
         if snap != last:
             await ws.send_json(snap)
+            last = snap
+        if snap["status"] in ("ready", "failed"):
+            await ws.close()
