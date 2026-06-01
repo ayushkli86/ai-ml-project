@@ -402,3 +402,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
             last = snap
         if snap["status"] in ("ready", "failed"):
             await ws.close()
+            return
+        await asyncio.sleep(0.5)
+    await ws.close(code=1001)
