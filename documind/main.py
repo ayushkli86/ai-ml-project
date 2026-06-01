@@ -408,3 +408,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
 
 
 # ---------- question answering ----------
+def _validate_scope(db: Session, p: Principal, doc_ids: list[str] | None) -> None:
+    if doc_ids:
+        owned = set(db.scalars(select(Document.id).where(Document.owner_id == p.id, Document.id.in_(doc_ids))))
