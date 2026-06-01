@@ -393,3 +393,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
     last = None
     for _ in range(1200):  # ~10 minutes at 0.5 s
         snap = await run_in_threadpool(snapshot)
+        if "error" in snap and "status" not in snap:
+            await ws.send_json(snap)
+            await ws.close(code=1008)
