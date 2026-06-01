@@ -390,3 +390,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
                 return {"error": "not found"}
             return {"id": doc.id, "status": doc.status, "pages": doc.pages, "chunks": doc.chunks, "error": doc.error}
 
+    last = None
+    for _ in range(1200):  # ~10 minutes at 0.5 s
+        snap = await run_in_threadpool(snapshot)
