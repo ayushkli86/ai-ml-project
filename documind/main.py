@@ -387,3 +387,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
                 return {"error": "forbidden"}
             doc = db.get(Document, doc_id)
             if not doc or doc.owner_id != p.id:
+                return {"error": "not found"}
+            return {"id": doc.id, "status": doc.status, "pages": doc.pages, "chunks": doc.chunks, "error": doc.error}
+
