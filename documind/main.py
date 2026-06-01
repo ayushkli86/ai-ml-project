@@ -405,3 +405,6 @@ async def document_status_ws(ws: WebSocket, doc_id: str, token: str = Query(...)
             return
         await asyncio.sleep(0.5)
     await ws.close(code=1001)
+
+
+# ---------- question answering ----------
