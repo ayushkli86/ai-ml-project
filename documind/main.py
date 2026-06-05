@@ -433,3 +433,7 @@ def query_stream(body: QueryIn, p: Principal = Depends(guard("query")), db: Sess
     return StreamingResponse(sse(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
+
+# ---------- admin ----------
+@app.get("/admin/stats")
+def admin_stats(_: Principal = Depends(guard("admin")), db: Session = Depends(get_db)):
