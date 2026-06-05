@@ -430,3 +430,6 @@ def query_stream(body: QueryIn, p: Principal = Depends(guard("query")), db: Sess
         for ev in rag.answer_events(p.id, body.question, body.document_ids):
             yield f"event: {ev['type']}\ndata: {json.dumps(ev)}\n\n"
 
+    return StreamingResponse(sse(), media_type="text/event-stream",
+                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
