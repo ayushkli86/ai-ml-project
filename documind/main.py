@@ -427,3 +427,6 @@ def query_stream(body: QueryIn, p: Principal = Depends(guard("query")), db: Sess
     _validate_scope(db, p, body.document_ids)
 
     def sse():
+        for ev in rag.answer_events(p.id, body.question, body.document_ids):
+            yield f"event: {ev['type']}\ndata: {json.dumps(ev)}\n\n"
+
