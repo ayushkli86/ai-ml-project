@@ -417,3 +417,6 @@ def _validate_scope(db: Session, p: Principal, doc_ids: list[str] | None) -> Non
 
 @app.post("/query")
 def query(body: QueryIn, p: Principal = Depends(guard("query")), db: Session = Depends(get_db)):
+    _validate_scope(db, p, body.document_ids)
+    return rag.answer(p.id, body.question, body.document_ids)
+
