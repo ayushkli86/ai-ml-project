@@ -414,3 +414,6 @@ def _validate_scope(db: Session, p: Principal, doc_ids: list[str] | None) -> Non
         if owned != set(doc_ids):
             raise HTTPException(status.HTTP_404_NOT_FOUND, "document not found")
 
+
+@app.post("/query")
+def query(body: QueryIn, p: Principal = Depends(guard("query")), db: Session = Depends(get_db)):
