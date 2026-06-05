@@ -437,3 +437,6 @@ def query_stream(body: QueryIn, p: Principal = Depends(guard("query")), db: Sess
 # ---------- admin ----------
 @app.get("/admin/stats")
 def admin_stats(_: Principal = Depends(guard("admin")), db: Session = Depends(get_db)):
+    by_status = dict(db.execute(select(Document.status, func.count()).group_by(Document.status)).all())
+    return {"users": db.scalar(select(func.count()).select_from(User)), "documents": by_status}
+
