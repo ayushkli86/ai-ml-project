@@ -440,3 +440,6 @@ def admin_stats(_: Principal = Depends(guard("admin")), db: Session = Depends(ge
     by_status = dict(db.execute(select(Document.status, func.count()).group_by(Document.status)).all())
     return {"users": db.scalar(select(func.count()).select_from(User)), "documents": by_status}
 
+
+# Serve the lightweight same-origin web frontend after all API routes.
+_frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
