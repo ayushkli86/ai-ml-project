@@ -424,3 +424,6 @@ def query(body: QueryIn, p: Principal = Depends(guard("query")), db: Session = D
 @app.post("/query/stream")
 def query_stream(body: QueryIn, p: Principal = Depends(guard("query")), db: Session = Depends(get_db)):
     """Server-Sent Events: one `sources` event (citations), many `token` events, then `done`."""
+    _validate_scope(db, p, body.document_ids)
+
+    def sse():
