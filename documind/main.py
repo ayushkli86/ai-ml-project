@@ -443,3 +443,5 @@ def admin_stats(_: Principal = Depends(guard("admin")), db: Session = Depends(ge
 
 # Serve the lightweight same-origin web frontend after all API routes.
 _frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+if _frontend_dir.is_dir():
+    app.mount("/", StaticFiles(directory=_frontend_dir, html=True), name="frontend")
