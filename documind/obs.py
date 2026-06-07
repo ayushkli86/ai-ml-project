@@ -14,3 +14,6 @@ REGISTRY = CollectorRegistry()
 
 HTTP_REQUESTS = Counter("documind_http_requests_total", "HTTP requests", ["method", "path", "status"], registry=REGISTRY)
 HTTP_LATENCY = Histogram("documind_http_request_seconds", "HTTP request latency", ["method", "path"], registry=REGISTRY,
+                         buckets=(0.01, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60))
+INGEST_SECONDS = Histogram("documind_ingest_seconds", "Document ingestion duration", registry=REGISTRY,
+                           buckets=(0.5, 1, 2, 5, 10, 30, 60, 120, 300))
