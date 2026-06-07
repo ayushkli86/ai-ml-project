@@ -17,3 +17,6 @@ HTTP_LATENCY = Histogram("documind_http_request_seconds", "HTTP request latency"
                          buckets=(0.01, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60))
 INGEST_SECONDS = Histogram("documind_ingest_seconds", "Document ingestion duration", registry=REGISTRY,
                            buckets=(0.5, 1, 2, 5, 10, 30, 60, 120, 300))
+INGEST_TOTAL = Counter("documind_ingest_total", "Documents ingested", ["status"], registry=REGISTRY)
+RETRIEVAL_HITS = Histogram("documind_retrieval_hits", "Chunks passed to the LLM per question", registry=REGISTRY,
+                           buckets=(0, 1, 2, 3, 5, 8, 13))
