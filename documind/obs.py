@@ -11,3 +11,6 @@ request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id
 
 # A private registry (not the global default) keeps imports idempotent and lets us control what is exposed.
 REGISTRY = CollectorRegistry()
+
+HTTP_REQUESTS = Counter("documind_http_requests_total", "HTTP requests", ["method", "path", "status"], registry=REGISTRY)
+HTTP_LATENCY = Histogram("documind_http_request_seconds", "HTTP request latency", ["method", "path"], registry=REGISTRY,
