@@ -23,3 +23,6 @@ RETRIEVAL_HITS = Histogram("documind_retrieval_hits", "Chunks passed to the LLM 
 ANSWER_CACHE = Counter("documind_answer_cache_total", "Answer cache lookups", ["result"], registry=REGISTRY)
 LLM_ERRORS = Counter("documind_llm_errors_total", "LLM provider failures", registry=REGISTRY)
 WEBHOOKS = Counter("documind_webhook_deliveries_total", "Outbound webhook deliveries", ["result"], registry=REGISTRY)
+AUTH_EVENTS = Counter("documind_auth_events_total", "Security-relevant auth events", ["event"], registry=REGISTRY)
+
+
