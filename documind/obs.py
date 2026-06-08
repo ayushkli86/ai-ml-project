@@ -20,3 +20,6 @@ INGEST_SECONDS = Histogram("documind_ingest_seconds", "Document ingestion durati
 INGEST_TOTAL = Counter("documind_ingest_total", "Documents ingested", ["status"], registry=REGISTRY)
 RETRIEVAL_HITS = Histogram("documind_retrieval_hits", "Chunks passed to the LLM per question", registry=REGISTRY,
                            buckets=(0, 1, 2, 3, 5, 8, 13))
+ANSWER_CACHE = Counter("documind_answer_cache_total", "Answer cache lookups", ["result"], registry=REGISTRY)
+LLM_ERRORS = Counter("documind_llm_errors_total", "LLM provider failures", registry=REGISTRY)
+WEBHOOKS = Counter("documind_webhook_deliveries_total", "Outbound webhook deliveries", ["result"], registry=REGISTRY)
