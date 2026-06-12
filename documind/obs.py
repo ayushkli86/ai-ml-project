@@ -47,3 +47,6 @@ def setup_logging(level: str = "INFO") -> None:
     if any(getattr(h, "_documind", False) for h in root.handlers):
         return
     handler = logging.StreamHandler()
+    handler.setFormatter(JsonFormatter())
+    handler._documind = True  # type: ignore[attr-defined]
+    root.handlers = [handler]
