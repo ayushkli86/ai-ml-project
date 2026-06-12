@@ -41,3 +41,6 @@ class JsonFormatter(logging.Formatter):
             payload["exc"] = self.formatException(record.exc_info)
         return json.dumps(payload, default=str)
 
+
+def setup_logging(level: str = "INFO") -> None:
+    root = logging.getLogger()
