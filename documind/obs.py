@@ -29,3 +29,6 @@ AUTH_EVENTS = Counter("documind_auth_events_total", "Security-relevant auth even
 def metrics_payload() -> tuple[bytes, str]:
     return generate_latest(REGISTRY), CONTENT_TYPE_LATEST
 
+
+class JsonFormatter(logging.Formatter):
+    def format(self, record: logging.LogRecord) -> str:
