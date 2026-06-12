@@ -35,3 +35,6 @@ class JsonFormatter(logging.Formatter):
         payload = {"ts": self.formatTime(record, "%Y-%m-%dT%H:%M:%S%z"), "level": record.levelname,
                    "logger": record.name, "msg": record.getMessage(), "request_id": request_id_var.get()}
         extra = getattr(record, "fields", None)
+        if extra:
+            payload.update(extra)
+        if record.exc_info:
