@@ -50,3 +50,6 @@ def setup_logging(level: str = "INFO") -> None:
     handler.setFormatter(JsonFormatter())
     handler._documind = True  # type: ignore[attr-defined]
     root.handlers = [handler]
+    root.setLevel(level.upper())
+    logging.getLogger("uvicorn.access").disabled = True  # replaced by our own access log line
+
