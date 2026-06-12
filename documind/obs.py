@@ -53,3 +53,7 @@ def setup_logging(level: str = "INFO") -> None:
     root.setLevel(level.upper())
     logging.getLogger("uvicorn.access").disabled = True  # replaced by our own access log line
 
+
+class ObservabilityMiddleware:
+    """Pure-ASGI (so it never buffers SSE streams): request id, access log, request metrics."""
+
