@@ -26,3 +26,6 @@ WEBHOOKS = Counter("documind_webhook_deliveries_total", "Outbound webhook delive
 AUTH_EVENTS = Counter("documind_auth_events_total", "Security-relevant auth events", ["event"], registry=REGISTRY)
 
 
+def metrics_payload() -> tuple[bytes, str]:
+    return generate_latest(REGISTRY), CONTENT_TYPE_LATEST
+
