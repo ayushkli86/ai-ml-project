@@ -32,3 +32,6 @@ def metrics_payload() -> tuple[bytes, str]:
 
 class JsonFormatter(logging.Formatter):
     def format(self, record: logging.LogRecord) -> str:
+        payload = {"ts": self.formatTime(record, "%Y-%m-%dT%H:%M:%S%z"), "level": record.levelname,
+                   "logger": record.name, "msg": record.getMessage(), "request_id": request_id_var.get()}
+        extra = getattr(record, "fields", None)
