@@ -44,3 +44,6 @@ class JsonFormatter(logging.Formatter):
 
 def setup_logging(level: str = "INFO") -> None:
     root = logging.getLogger()
+    if any(getattr(h, "_documind", False) for h in root.handlers):
+        return
+    handler = logging.StreamHandler()
