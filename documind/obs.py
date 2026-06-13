@@ -72,3 +72,6 @@ class ObservabilityMiddleware:
 
         async def send_wrapper(message):
             if message["type"] == "http.response.start":
+                status["code"] = message["status"]
+                message.setdefault("headers", []).append((b"x-request-id", rid.encode()))
+            await send(message)
