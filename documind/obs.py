@@ -75,3 +75,6 @@ class ObservabilityMiddleware:
                 status["code"] = message["status"]
                 message.setdefault("headers", []).append((b"x-request-id", rid.encode()))
             await send(message)
+
+        try:
+            await self.app(scope, receive, send_wrapper)
