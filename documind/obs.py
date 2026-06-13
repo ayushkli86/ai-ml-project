@@ -66,3 +66,6 @@ class ObservabilityMiddleware:
             return await self.app(scope, receive, send)
         incoming = dict(scope["headers"]).get(b"x-request-id", b"").decode()[:64]
         rid = incoming or uuid.uuid4().hex[:16]
+        token = request_id_var.set(rid)
+        start = time.perf_counter()
+        status = {"code": 500}
