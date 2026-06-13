@@ -57,3 +57,6 @@ def setup_logging(level: str = "INFO") -> None:
 class ObservabilityMiddleware:
     """Pure-ASGI (so it never buffers SSE streams): request id, access log, request metrics."""
 
+    def __init__(self, app) -> None:
+        self.app = app
+        self.log = logging.getLogger("documind.access")
