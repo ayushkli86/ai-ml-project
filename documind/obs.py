@@ -69,3 +69,6 @@ class ObservabilityMiddleware:
         token = request_id_var.set(rid)
         start = time.perf_counter()
         status = {"code": 500}
+
+        async def send_wrapper(message):
+            if message["type"] == "http.response.start":
