@@ -63,3 +63,6 @@ class ObservabilityMiddleware:
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        incoming = dict(scope["headers"]).get(b"x-request-id", b"").decode()[:64]
+        rid = incoming or uuid.uuid4().hex[:16]
