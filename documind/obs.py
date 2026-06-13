@@ -60,3 +60,6 @@ class ObservabilityMiddleware:
     def __init__(self, app) -> None:
         self.app = app
         self.log = logging.getLogger("documind.access")
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
