@@ -84,3 +84,6 @@ class ObservabilityMiddleware:
             path = getattr(route, "path", None) or "unmatched"  # route template: bounded label cardinality
             method = scope["method"]
             HTTP_REQUESTS.labels(method, path, str(status["code"])).inc()
+            HTTP_LATENCY.labels(method, path).observe(elapsed)
+            self.log.info("request", extra={"fields": {"method": method, "path": scope["path"], "status": status["code"],
+                                                       "ms": round(elapsed * 1000, 1)}})
