@@ -87,3 +87,4 @@ class ObservabilityMiddleware:
             HTTP_LATENCY.labels(method, path).observe(elapsed)
             self.log.info("request", extra={"fields": {"method": method, "path": scope["path"], "status": status["code"],
                                                        "ms": round(elapsed * 1000, 1)}})
+            request_id_var.reset(token)
