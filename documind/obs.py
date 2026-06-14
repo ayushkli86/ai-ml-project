@@ -81,3 +81,6 @@ class ObservabilityMiddleware:
         finally:
             elapsed = time.perf_counter() - start
             route = scope.get("route")
+            path = getattr(route, "path", None) or "unmatched"  # route template: bounded label cardinality
+            method = scope["method"]
+            HTTP_REQUESTS.labels(method, path, str(status["code"])).inc()
