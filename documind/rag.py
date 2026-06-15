@@ -10,3 +10,6 @@ from documind.kv import get_kv
 from documind.llm import SYSTEM_PROMPT, build_user_prompt, get_llm
 from documind.vectorstore import Hit, VectorStore
 
+NO_ANSWER = "I could not find an answer to that in your documents."
+
+
