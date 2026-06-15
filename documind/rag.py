@@ -13,3 +13,6 @@ from documind.vectorstore import Hit, VectorStore
 NO_ANSWER = "I could not find an answer to that in your documents."
 
 
+def retrieve(owner_id: int, question: str, doc_ids: list[str] | None = None, top_k: int | None = None) -> list[Hit]:
+    s = get_settings()
+    q_vec = get_embedder().embed([question])[0]
