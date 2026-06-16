@@ -19,3 +19,6 @@ def retrieve(owner_id: int, question: str, doc_ids: list[str] | None = None, top
     hits = retrieval.search(owner_id, question, q_vec, top_k or s.top_k, doc_ids)
     obs.RETRIEVAL_HITS.observe(len(hits))
     return hits
+
+
+def citation(i: int, h: Hit) -> dict:
