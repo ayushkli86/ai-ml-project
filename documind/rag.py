@@ -34,3 +34,6 @@ def answer_events(owner_id: int, question: str, doc_ids: list[str] | None = None
     yield {"type": "sources", "sources": [citation(i, h) for i, h in enumerate(hits, 1)]}
     if not hits:
         yield {"type": "token", "text": NO_ANSWER}
+        yield {"type": "done"}
+        return
+    try:
