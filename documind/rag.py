@@ -43,3 +43,6 @@ def answer_events(owner_id: int, question: str, doc_ids: list[str] | None = None
         obs.LLM_ERRORS.inc()
         yield {"type": "error", "message": f"LLM provider error: {type(exc).__name__}"}
     yield {"type": "done"}
+
+
+def _cache_key(owner_id: int, question: str, doc_ids: list[str] | None) -> str:
