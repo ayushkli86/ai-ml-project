@@ -40,3 +40,6 @@ def answer_events(owner_id: int, question: str, doc_ids: list[str] | None = None
         for token in get_llm().stream(SYSTEM_PROMPT, build_user_prompt(question, hits)):
             yield {"type": "token", "text": token}
     except Exception as exc:  # surface provider failures to the client instead of a dropped stream
+        obs.LLM_ERRORS.inc()
+        yield {"type": "error", "message": f"LLM provider error: {type(exc).__name__}"}
+    yield {"type": "done"}
