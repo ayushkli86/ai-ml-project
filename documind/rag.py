@@ -28,3 +28,6 @@ def citation(i: int, h: Hit) -> dict:
             "bm25_score": None if h.bm25_score is None else round(h.bm25_score, 4), "snippet": snippet}
 
 
+def answer_events(owner_id: int, question: str, doc_ids: list[str] | None = None) -> Iterator[dict]:
+    """Yields: {'type': 'sources', ...} once, then {'type': 'token', ...} repeatedly, then {'type': 'done'}."""
+    hits = retrieve(owner_id, question, doc_ids)
