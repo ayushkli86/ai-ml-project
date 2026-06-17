@@ -25,3 +25,6 @@ def citation(i: int, h: Hit) -> dict:
     snippet = h.text if len(h.text) <= 300 else h.text[:297] + "..."
     return {"id": i, "doc_id": h.doc_id, "filename": h.filename, "page": h.page, "score": round(h.score, 4),
             "vector_score": None if h.vector_score is None else round(h.vector_score, 4),
+            "bm25_score": None if h.bm25_score is None else round(h.bm25_score, 4), "snippet": snippet}
+
+
