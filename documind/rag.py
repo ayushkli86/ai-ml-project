@@ -46,3 +46,6 @@ def answer_events(owner_id: int, question: str, doc_ids: list[str] | None = None
 
 
 def _cache_key(owner_id: int, question: str, doc_ids: list[str] | None) -> str:
+    s = get_settings()
+    # The corpus version is part of the key, so uploading or deleting a document invalidates cached answers.
+    raw = json.dumps([owner_id, " ".join(question.lower().split()), sorted(doc_ids or []),
