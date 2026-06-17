@@ -31,3 +31,6 @@ def citation(i: int, h: Hit) -> dict:
 def answer_events(owner_id: int, question: str, doc_ids: list[str] | None = None) -> Iterator[dict]:
     """Yields: {'type': 'sources', ...} once, then {'type': 'token', ...} repeatedly, then {'type': 'done'}."""
     hits = retrieve(owner_id, question, doc_ids)
+    yield {"type": "sources", "sources": [citation(i, h) for i, h in enumerate(hits, 1)]}
+    if not hits:
+        yield {"type": "token", "text": NO_ANSWER}
