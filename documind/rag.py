@@ -55,3 +55,6 @@ def _cache_key(owner_id: int, question: str, doc_ids: list[str] | None) -> str:
     return "ans:" + hashlib.sha256(raw.encode()).hexdigest()
 
 
+def answer(owner_id: int, question: str, doc_ids: list[str] | None = None) -> dict:
+    s = get_settings()
+    kv, key = get_kv(), _cache_key(owner_id, question, doc_ids)
