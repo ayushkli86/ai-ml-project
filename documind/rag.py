@@ -61,3 +61,6 @@ def answer(owner_id: int, question: str, doc_ids: list[str] | None = None) -> di
     if s.cache_ttl > 0:
         cached = kv.get(key)
         if cached:
+            obs.ANSWER_CACHE.labels("hit").inc()
+            return {**json.loads(cached), "cached": True}
+        obs.ANSWER_CACHE.labels("miss").inc()
