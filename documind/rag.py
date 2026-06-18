@@ -52,3 +52,6 @@ def _cache_key(owner_id: int, question: str, doc_ids: list[str] | None) -> str:
                       VectorStore.corpus_version(owner_id), s.embedding_provider, s.embedding_model,
                       s.llm_provider, s.llm_model, s.top_k, s.min_score, s.hybrid,
                       s.reranker, s.rerank_model])
+    return "ans:" + hashlib.sha256(raw.encode()).hexdigest()
+
+
