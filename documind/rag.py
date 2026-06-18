@@ -58,3 +58,6 @@ def _cache_key(owner_id: int, question: str, doc_ids: list[str] | None) -> str:
 def answer(owner_id: int, question: str, doc_ids: list[str] | None = None) -> dict:
     s = get_settings()
     kv, key = get_kv(), _cache_key(owner_id, question, doc_ids)
+    if s.cache_ttl > 0:
+        cached = kv.get(key)
+        if cached:
