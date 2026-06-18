@@ -64,3 +64,6 @@ def answer(owner_id: int, question: str, doc_ids: list[str] | None = None) -> di
             obs.ANSWER_CACHE.labels("hit").inc()
             return {**json.loads(cached), "cached": True}
         obs.ANSWER_CACHE.labels("miss").inc()
+
+    sources: list[dict] = []
+    parts: list[str] = []
