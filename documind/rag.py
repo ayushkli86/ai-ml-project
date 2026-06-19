@@ -67,3 +67,6 @@ def answer(owner_id: int, question: str, doc_ids: list[str] | None = None) -> di
 
     sources: list[dict] = []
     parts: list[str] = []
+    error = None
+    for ev in answer_events(owner_id, question, doc_ids):
+        if ev["type"] == "sources":
