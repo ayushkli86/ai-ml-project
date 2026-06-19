@@ -76,3 +76,6 @@ def answer(owner_id: int, question: str, doc_ids: list[str] | None = None) -> di
         elif ev["type"] == "error":
             error = ev["message"]
     result = {"answer": "".join(parts), "sources": sources}
+    if error:
+        return {**result, "error": error, "cached": False}   # never cache failures
+    if s.cache_ttl > 0 and sources:                          # "no answer" results are cheap and may change soon
