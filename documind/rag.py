@@ -73,3 +73,6 @@ def answer(owner_id: int, question: str, doc_ids: list[str] | None = None) -> di
             sources = ev["sources"]
         elif ev["type"] == "token":
             parts.append(ev["text"])
+        elif ev["type"] == "error":
+            error = ev["message"]
+    result = {"answer": "".join(parts), "sources": sources}
