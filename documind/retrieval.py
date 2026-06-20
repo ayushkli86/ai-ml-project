@@ -2,3 +2,6 @@
 optionally re-scored by a cross-encoder. Dense search catches paraphrases; BM25 catches exact terms
 (names, IDs, clause numbers) that embeddings blur."""
 import logging
+import math
+import re
+import threading
