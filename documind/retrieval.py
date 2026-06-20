@@ -1,1 +1,4 @@
 """Hybrid retrieval: dense vector search + BM25 lexical search, fused with Reciprocal Rank Fusion (RRF),
+optionally re-scored by a cross-encoder. Dense search catches paraphrases; BM25 catches exact terms
+(names, IDs, clause numbers) that embeddings blur."""
+import logging
