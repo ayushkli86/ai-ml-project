@@ -8,3 +8,6 @@ import threading
 from collections import Counter, defaultdict
 from functools import lru_cache
 
+from documind.config import get_settings
+from documind.vectorstore import Hit, get_vectorstore
+
