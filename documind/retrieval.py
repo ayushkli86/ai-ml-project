@@ -11,3 +11,6 @@ from functools import lru_cache
 from documind.config import get_settings
 from documind.vectorstore import Hit, get_vectorstore
 
+log = logging.getLogger("documind.retrieval")
+
+_TOKEN = re.compile(r"[a-z0-9]+")
