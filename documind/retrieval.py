@@ -20,3 +20,6 @@ they we our not no yes if so but""".split())
 RRF_K = 60
 
 
+def tokenize(text: str) -> list[str]:
+    return [t for t in _TOKEN.findall(text.lower()) if t not in _STOP]
+
