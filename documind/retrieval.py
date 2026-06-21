@@ -23,3 +23,6 @@ RRF_K = 60
 def tokenize(text: str) -> list[str]:
     return [t for t in _TOKEN.findall(text.lower()) if t not in _STOP]
 
+
+class BM25:
+    """Okapi BM25 over an inverted index (only documents containing a query term are scored)."""
