@@ -17,3 +17,6 @@ _TOKEN = re.compile(r"[a-z0-9]+")
 _STOP = frozenset("""a an and are as at be by for from has have how i in is it its of on or that the this to was were
 what when where which who why will with you your do does did can could should would about into than then there their
 they we our not no yes if so but""".split())
+RRF_K = 60
+
+
