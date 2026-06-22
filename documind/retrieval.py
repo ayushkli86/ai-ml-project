@@ -32,3 +32,6 @@ class BM25:
         self.n = len(docs)
         self.lengths = [len(d) for d in docs]
         self.avg = (sum(self.lengths) / self.n) if self.n else 0.0
+        self.postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
+        for i, doc in enumerate(docs):
+            for term, tf in Counter(doc).items():
