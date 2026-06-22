@@ -35,3 +35,6 @@ class BM25:
         self.postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
         for i, doc in enumerate(docs):
             for term, tf in Counter(doc).items():
+                self.postings[term].append((i, tf))
+
+    def search(self, query: list[str], limit: int) -> list[tuple[int, float]]:
