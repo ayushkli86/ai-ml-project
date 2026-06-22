@@ -26,3 +26,6 @@ def tokenize(text: str) -> list[str]:
 
 class BM25:
     """Okapi BM25 over an inverted index (only documents containing a query term are scored)."""
+
+    def __init__(self, docs: list[list[str]], k1: float = 1.5, b: float = 0.75) -> None:
+        self.k1, self.b = k1, b
