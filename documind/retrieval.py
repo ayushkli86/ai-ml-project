@@ -53,3 +53,6 @@ class BM25:
                 matched_terms[i] += 1
                 norm = self.k1 * (1 - self.b + self.b * self.lengths[i] / (self.avg or 1.0))
                 scores[i] += idf * tf * (self.k1 + 1) / (tf + norm)
+        return sorted(
+            ((i, score) for i, score in scores.items() if matched_terms[i] >= min_matches),
+            key=lambda kv: kv[1], reverse=True,
