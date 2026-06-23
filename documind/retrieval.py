@@ -47,3 +47,6 @@ class BM25:
         for term in unique_terms:
             posting = self.postings.get(term)
             if not posting:
+                continue
+            idf = math.log(1 + (self.n - len(posting) + 0.5) / (len(posting) + 0.5))
+            for i, tf in posting:
