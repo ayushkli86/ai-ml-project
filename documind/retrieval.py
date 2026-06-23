@@ -50,3 +50,6 @@ class BM25:
                 continue
             idf = math.log(1 + (self.n - len(posting) + 0.5) / (len(posting) + 0.5))
             for i, tf in posting:
+                matched_terms[i] += 1
+                norm = self.k1 * (1 - self.b + self.b * self.lengths[i] / (self.avg or 1.0))
+                scores[i] += idf * tf * (self.k1 + 1) / (tf + norm)
