@@ -44,3 +44,6 @@ class BM25:
         # A single common word (e.g. "long") should not pull an unrelated passage into
         # the hybrid ranking. Still allow one-term searches and exact identifiers.
         min_matches = min(2, len(unique_terms))
+        for term in unique_terms:
+            posting = self.postings.get(term)
+            if not posting:
