@@ -56,3 +56,6 @@ class BM25:
         return sorted(
             ((i, score) for i, score in scores.items() if matched_terms[i] >= min_matches),
             key=lambda kv: kv[1], reverse=True,
+        )[:limit]
+
+
