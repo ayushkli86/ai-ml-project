@@ -38,3 +38,6 @@ class BM25:
                 self.postings[term].append((i, tf))
 
     def search(self, query: list[str], limit: int) -> list[tuple[int, float]]:
+        scores: dict[int, float] = defaultdict(float)
+        matched_terms: dict[int, int] = defaultdict(int)
+        unique_terms = set(query)
