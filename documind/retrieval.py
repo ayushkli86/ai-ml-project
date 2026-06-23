@@ -41,3 +41,6 @@ class BM25:
         scores: dict[int, float] = defaultdict(float)
         matched_terms: dict[int, int] = defaultdict(int)
         unique_terms = set(query)
+        # A single common word (e.g. "long") should not pull an unrelated passage into
+        # the hybrid ranking. Still allow one-term searches and exact identifiers.
+        min_matches = min(2, len(unique_terms))
