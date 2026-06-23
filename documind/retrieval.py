@@ -59,3 +59,6 @@ class BM25:
         )[:limit]
 
 
+# One BM25 index per owner, rebuilt when the shared corpus version changes (works across replicas via the KV).
+_cache: dict[int, tuple[str, BM25, list[Hit]]] = {}
+_lock = threading.Lock()
