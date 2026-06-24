@@ -65,3 +65,6 @@ _lock = threading.Lock()
 
 
 def _index_for(owner_id: int) -> tuple[BM25, list[Hit]]:
+    store = get_vectorstore()
+    version = store.corpus_version(owner_id)
+    with _lock:
