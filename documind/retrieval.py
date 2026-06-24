@@ -68,3 +68,6 @@ def _index_for(owner_id: int) -> tuple[BM25, list[Hit]]:
     store = get_vectorstore()
     version = store.corpus_version(owner_id)
     with _lock:
+        cached = _cache.get(owner_id)
+        if cached and cached[0] == version:
+            return cached[1], cached[2]
