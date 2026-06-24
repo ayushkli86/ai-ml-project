@@ -77,3 +77,6 @@ def _index_for(owner_id: int) -> tuple[BM25, list[Hit]]:
         _cache[owner_id] = (version, index, chunks)
     return index, chunks
 
+
+def lexical_search(owner_id: int, question: str, limit: int, doc_ids: list[str] | None = None) -> list[Hit]:
+    index, chunks = _index_for(owner_id)
