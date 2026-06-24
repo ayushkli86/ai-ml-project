@@ -74,3 +74,6 @@ def _index_for(owner_id: int) -> tuple[BM25, list[Hit]]:
     chunks = store.corpus(owner_id)
     index = BM25([tokenize(c.text) for c in chunks])
     with _lock:
+        _cache[owner_id] = (version, index, chunks)
+    return index, chunks
+
