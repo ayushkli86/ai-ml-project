@@ -110,3 +110,6 @@ def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: floa
         else:
             merged[k] = h
         rrf[k] += 1.0 / (RRF_K + rank)
+
+    best = 2.0 / (RRF_K + 1)  # a chunk ranked first by both retrievers
+    kept: list[Hit] = []
