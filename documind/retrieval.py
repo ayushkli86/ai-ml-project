@@ -83,3 +83,6 @@ def lexical_search(owner_id: int, question: str, limit: int, doc_ids: list[str] 
     allowed = set(doc_ids) if doc_ids else None
     out: list[Hit] = []
     for i, score in index.search(tokenize(question), limit=len(chunks)):
+        c = chunks[i]
+        if allowed is not None and c.doc_id not in allowed:
+            continue
