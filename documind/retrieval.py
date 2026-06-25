@@ -92,3 +92,6 @@ def lexical_search(owner_id: int, question: str, limit: int, doc_ids: list[str] 
     return out
 
 
+def _key(h: Hit) -> tuple[str, int]:
+    return h.doc_id, h.chunk_index
+
