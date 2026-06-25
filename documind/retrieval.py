@@ -80,3 +80,6 @@ def _index_for(owner_id: int) -> tuple[BM25, list[Hit]]:
 
 def lexical_search(owner_id: int, question: str, limit: int, doc_ids: list[str] | None = None) -> list[Hit]:
     index, chunks = _index_for(owner_id)
+    allowed = set(doc_ids) if doc_ids else None
+    out: list[Hit] = []
+    for i, score in index.search(tokenize(question), limit=len(chunks)):
