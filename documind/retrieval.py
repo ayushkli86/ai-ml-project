@@ -98,3 +98,6 @@ def _key(h: Hit) -> tuple[str, int]:
 
 def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: float) -> list[Hit]:
     """RRF over the two rankings. A chunk is kept if it is semantically close enough OR matched lexically."""
+    merged: dict[tuple[str, int], Hit] = {}
+    rrf: dict[tuple[str, int], float] = defaultdict(float)
+    for rank, h in enumerate(vector_hits, 1):
