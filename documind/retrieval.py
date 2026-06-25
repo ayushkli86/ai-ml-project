@@ -86,3 +86,6 @@ def lexical_search(owner_id: int, question: str, limit: int, doc_ids: list[str] 
         c = chunks[i]
         if allowed is not None and c.doc_id not in allowed:
             continue
+        out.append(Hit(c.doc_id, c.filename, c.page, c.chunk_index, c.text, score=0.0, bm25_score=score))
+        if len(out) >= limit:
+            break
