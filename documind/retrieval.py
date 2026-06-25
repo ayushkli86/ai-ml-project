@@ -95,3 +95,6 @@ def lexical_search(owner_id: int, question: str, limit: int, doc_ids: list[str] 
 def _key(h: Hit) -> tuple[str, int]:
     return h.doc_id, h.chunk_index
 
+
+def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: float) -> list[Hit]:
+    """RRF over the two rankings. A chunk is kept if it is semantically close enough OR matched lexically."""
