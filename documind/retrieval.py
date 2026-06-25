@@ -107,3 +107,6 @@ def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: floa
         k = _key(h)
         if k in merged:
             merged[k].bm25_score = h.bm25_score
+        else:
+            merged[k] = h
+        rrf[k] += 1.0 / (RRF_K + rank)
