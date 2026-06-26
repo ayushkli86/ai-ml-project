@@ -116,3 +116,6 @@ def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: floa
     for k, h in merged.items():
         semantic_ok = h.vector_score is not None and h.vector_score >= min_vector_score
         if not (semantic_ok or h.bm25_score):
+            continue
+        h.score = rrf[k] / best
+        kept.append(h)
