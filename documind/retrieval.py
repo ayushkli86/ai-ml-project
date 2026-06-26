@@ -113,3 +113,6 @@ def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: floa
 
     best = 2.0 / (RRF_K + 1)  # a chunk ranked first by both retrievers
     kept: list[Hit] = []
+    for k, h in merged.items():
+        semantic_ok = h.vector_score is not None and h.vector_score >= min_vector_score
+        if not (semantic_ok or h.bm25_score):
