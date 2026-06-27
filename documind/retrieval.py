@@ -119,3 +119,6 @@ def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: floa
             continue
         h.score = rrf[k] / best
         kept.append(h)
+    kept.sort(key=lambda h: h.score, reverse=True)
+    return kept
+
