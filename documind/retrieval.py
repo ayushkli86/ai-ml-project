@@ -122,3 +122,6 @@ def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: floa
     kept.sort(key=lambda h: h.score, reverse=True)
     return kept
 
+
+# ---------- optional reranking ----------
+@lru_cache
