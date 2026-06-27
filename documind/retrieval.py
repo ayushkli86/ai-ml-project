@@ -125,3 +125,6 @@ def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: floa
 
 # ---------- optional reranking ----------
 @lru_cache
+def _load_cross_encoder(model_name: str):
+    try:
+        from sentence_transformers import CrossEncoder
