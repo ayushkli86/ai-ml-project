@@ -128,3 +128,6 @@ def fuse(vector_hits: list[Hit], lexical_hits: list[Hit], min_vector_score: floa
 def _load_cross_encoder(model_name: str):
     try:
         from sentence_transformers import CrossEncoder
+    except ImportError as exc:
+        raise RuntimeError("RERANKER=cross-encoder needs `pip install -r requirements-rerank.txt`") from exc
+    return CrossEncoder(model_name)
