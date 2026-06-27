@@ -134,3 +134,6 @@ def _load_cross_encoder(model_name: str):
 
 
 def _sigmoid(value: float) -> float:
+    """Numerically stable sigmoid for cross-encoder logits, including very large magnitudes."""
+    if value >= 0:
+        exp_value = math.exp(-value)
