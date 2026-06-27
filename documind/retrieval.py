@@ -131,3 +131,6 @@ def _load_cross_encoder(model_name: str):
     except ImportError as exc:
         raise RuntimeError("RERANKER=cross-encoder needs `pip install -r requirements-rerank.txt`") from exc
     return CrossEncoder(model_name)
+
+
+def _sigmoid(value: float) -> float:
