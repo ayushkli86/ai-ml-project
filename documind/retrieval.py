@@ -146,3 +146,6 @@ def rerank(question: str, hits: list[Hit]) -> list[Hit]:
     """Re-score candidates with a cross-encoder, which reads question and passage together."""
     if len(hits) < 2:
         return hits
+    model = _load_cross_encoder(get_settings().rerank_model)
+    logits = model.predict([(question, h.text) for h in hits])
+    for h, logit in zip(hits, logits):
