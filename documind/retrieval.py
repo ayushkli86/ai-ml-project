@@ -143,3 +143,6 @@ def _sigmoid(value: float) -> float:
 
 
 def rerank(question: str, hits: list[Hit]) -> list[Hit]:
+    """Re-score candidates with a cross-encoder, which reads question and passage together."""
+    if len(hits) < 2:
+        return hits
