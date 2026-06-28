@@ -152,3 +152,6 @@ def rerank(question: str, hits: list[Hit]) -> list[Hit]:
         h.score = _sigmoid(float(logit))
     return sorted(hits, key=lambda h: h.score, reverse=True)
 
+
+def search(owner_id: int, question: str, query_vector: list[float], k: int, doc_ids: list[str] | None = None) -> list[Hit]:
+    s = get_settings()
