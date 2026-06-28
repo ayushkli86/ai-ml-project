@@ -149,3 +149,6 @@ def rerank(question: str, hits: list[Hit]) -> list[Hit]:
     model = _load_cross_encoder(get_settings().rerank_model)
     logits = model.predict([(question, h.text) for h in hits])
     for h, logit in zip(hits, logits):
+        h.score = _sigmoid(float(logit))
+    return sorted(hits, key=lambda h: h.score, reverse=True)
+
