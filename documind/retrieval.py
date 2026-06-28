@@ -137,3 +137,6 @@ def _sigmoid(value: float) -> float:
     """Numerically stable sigmoid for cross-encoder logits, including very large magnitudes."""
     if value >= 0:
         exp_value = math.exp(-value)
+        return 1.0 / (1.0 + exp_value)
+    exp_value = math.exp(value)
+    return exp_value / (1.0 + exp_value)
