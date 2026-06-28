@@ -155,3 +155,6 @@ def rerank(question: str, hits: list[Hit]) -> list[Hit]:
 
 def search(owner_id: int, question: str, query_vector: list[float], k: int, doc_ids: list[str] | None = None) -> list[Hit]:
     s = get_settings()
+    candidates = max(k * 4, 20) if (s.hybrid or s.reranker != "none") else k
+    vector_hits = get_vectorstore().query(owner_id, query_vector, candidates, doc_ids)
+    if s.hybrid:
