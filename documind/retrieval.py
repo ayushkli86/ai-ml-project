@@ -140,3 +140,6 @@ def _sigmoid(value: float) -> float:
         return 1.0 / (1.0 + exp_value)
     exp_value = math.exp(value)
     return exp_value / (1.0 + exp_value)
+
+
+def rerank(question: str, hits: list[Hit]) -> list[Hit]:
