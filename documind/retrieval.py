@@ -164,3 +164,6 @@ def search(owner_id: int, question: str, query_vector: list[float], k: int, doc_
     if s.reranker == "cross-encoder" and hits:
         try:
             hits = rerank(question, hits[:candidates])
+        except Exception as exc:  # reranking is an enhancement: never fail the query because of it
+            log.warning("rerank failed, using fused order: %s", exc)
+    return hits[:k]
