@@ -161,3 +161,6 @@ def search(owner_id: int, question: str, query_vector: list[float], k: int, doc_
         hits = fuse(vector_hits, lexical_search(owner_id, question, candidates, doc_ids), s.min_score)
     else:
         hits = [h for h in vector_hits if h.vector_score is not None and h.vector_score >= s.min_score]
+    if s.reranker == "cross-encoder" and hits:
+        try:
+            hits = rerank(question, hits[:candidates])
