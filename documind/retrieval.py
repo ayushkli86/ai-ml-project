@@ -158,3 +158,6 @@ def search(owner_id: int, question: str, query_vector: list[float], k: int, doc_
     candidates = max(k * 4, 20) if (s.hybrid or s.reranker != "none") else k
     vector_hits = get_vectorstore().query(owner_id, query_vector, candidates, doc_ids)
     if s.hybrid:
+        hits = fuse(vector_hits, lexical_search(owner_id, question, candidates, doc_ids), s.min_score)
+    else:
+        hits = [h for h in vector_hits if h.vector_score is not None and h.vector_score >= s.min_score]
