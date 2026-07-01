@@ -16,3 +16,6 @@ from sqlalchemy.orm import Session
 from documind import obs
 from documind.config import get_settings
 from documind.db import ApiClient, RefreshToken, User, get_db
+from documind.kv import get_kv
+
+_ITERATIONS = 200_000
