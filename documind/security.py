@@ -19,3 +19,6 @@ from documind.db import ApiClient, RefreshToken, User, get_db
 from documind.kv import get_kv
 
 _ITERATIONS = 200_000
+bearer = HTTPBearer(auto_error=False)
+
+USER_SCOPES = ("documents:read", "documents:write", "query", "clients:manage")
