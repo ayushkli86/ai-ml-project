@@ -28,3 +28,6 @@ ADMIN_SCOPES = USER_SCOPES + ("admin",)
 # ---------- passwords / secrets ----------
 def hash_password(password: str) -> str:
     salt = os.urandom(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, _ITERATIONS)
+    return f"{salt.hex()}${digest.hex()}"
+
