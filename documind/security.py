@@ -25,3 +25,6 @@ USER_SCOPES = ("documents:read", "documents:write", "query", "clients:manage")
 ADMIN_SCOPES = USER_SCOPES + ("admin",)
 
 
+# ---------- passwords / secrets ----------
+def hash_password(password: str) -> str:
+    salt = os.urandom(16)
