@@ -22,3 +22,6 @@ _ITERATIONS = 200_000
 bearer = HTTPBearer(auto_error=False)
 
 USER_SCOPES = ("documents:read", "documents:write", "query", "clients:manage")
+ADMIN_SCOPES = USER_SCOPES + ("admin",)
+
+
