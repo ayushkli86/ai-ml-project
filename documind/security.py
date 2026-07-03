@@ -49,3 +49,6 @@ def verify_password_or_dummy(password: str, stored: str | None) -> bool:
     return verify_password(password, stored or _DUMMY_HASH) and stored is not None
 
 
+def scopes_for(user: User) -> tuple[str, ...]:
+    return ADMIN_SCOPES if user.role == "admin" else USER_SCOPES
+
