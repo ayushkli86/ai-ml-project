@@ -40,3 +40,6 @@ def verify_password(password: str, stored: str) -> bool:
     except ValueError:
         return False
 
+
+_DUMMY_HASH = hash_password("not-a-real-password")
+
