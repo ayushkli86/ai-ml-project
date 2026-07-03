@@ -37,3 +37,6 @@ def verify_password(password: str, stored: str) -> bool:
         salt_hex, digest_hex = stored.split("$")
         digest = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt_hex), _ITERATIONS)
         return hmac.compare_digest(digest.hex(), digest_hex)
+    except ValueError:
+        return False
+
