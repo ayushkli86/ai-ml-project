@@ -46,3 +46,6 @@ _DUMMY_HASH = hash_password("not-a-real-password")
 
 def verify_password_or_dummy(password: str, stored: str | None) -> bool:
     """Always burns one PBKDF2 round so unknown emails and wrong passwords take the same time."""
+    return verify_password(password, stored or _DUMMY_HASH) and stored is not None
+
+
