@@ -31,3 +31,6 @@ def hash_password(password: str) -> str:
     digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, _ITERATIONS)
     return f"{salt.hex()}${digest.hex()}"
 
+
+def verify_password(password: str, stored: str) -> bool:
+    try:
