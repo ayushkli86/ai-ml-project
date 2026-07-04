@@ -52,3 +52,6 @@ def verify_password_or_dummy(password: str, stored: str | None) -> bool:
 def scopes_for(user: User) -> tuple[str, ...]:
     return ADMIN_SCOPES if user.role == "admin" else USER_SCOPES
 
+
+# ---------- token issue ----------
+def _now() -> datetime:
