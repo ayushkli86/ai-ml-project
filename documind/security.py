@@ -55,3 +55,6 @@ def scopes_for(user: User) -> tuple[str, ...]:
 
 # ---------- token issue ----------
 def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
