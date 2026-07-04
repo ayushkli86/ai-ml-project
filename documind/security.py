@@ -61,3 +61,6 @@ def _now() -> datetime:
 def create_access_token(user: User, scopes: tuple[str, ...] | list[str], client_id: str | None = None) -> str:
     s = get_settings()
     claims = {"sub": str(user.id), "type": "access", "scope": " ".join(scopes), "jti": str(uuid.uuid4()),
+              "iat": _now(), "exp": _now() + timedelta(minutes=s.access_expire_minutes)}
+    if client_id:
+        claims["cid"] = client_id
