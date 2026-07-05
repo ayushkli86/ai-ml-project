@@ -67,3 +67,6 @@ def create_access_token(user: User, scopes: tuple[str, ...] | list[str], client_
     return jwt.encode(claims, s.jwt_secret, algorithm="HS256")
 
 
+def issue_token_pair(db: Session, user: User, family: str | None = None) -> dict:
+    """Access token + a fresh refresh token. A new login starts a new family; rotation keeps the family."""
+    s = get_settings()
