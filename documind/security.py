@@ -83,3 +83,6 @@ def issue_token_pair(db: Session, user: User, family: str | None = None) -> dict
 def _invalid(detail: str = "invalid or expired token") -> HTTPException:
     return HTTPException(status.HTTP_401_UNAUTHORIZED, detail, headers={"WWW-Authenticate": "Bearer"})
 
+
+def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
+    """Exchange a refresh token for a new pair. Each refresh token works exactly once; presenting an
