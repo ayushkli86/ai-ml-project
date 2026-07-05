@@ -64,3 +64,6 @@ def create_access_token(user: User, scopes: tuple[str, ...] | list[str], client_
               "iat": _now(), "exp": _now() + timedelta(minutes=s.access_expire_minutes)}
     if client_id:
         claims["cid"] = client_id
+    return jwt.encode(claims, s.jwt_secret, algorithm="HS256")
+
+
