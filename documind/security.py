@@ -73,3 +73,7 @@ def issue_token_pair(db: Session, user: User, family: str | None = None) -> dict
     jti, family = str(uuid.uuid4()), family or str(uuid.uuid4())
     expires = _now() + timedelta(days=s.refresh_expire_days)
     db.add(RefreshToken(jti=jti, family=family, user_id=user.id, expires_at=expires))
+    db.commit()
+    refresh = jwt.encode({"sub": str(user.id), "type": "refresh", "jti": jti, "family": family, "exp": expires},
+                         s.jwt_secret, algorithm="HS256")
+    return {"access_token": create_access_token(user, scopes_for(user)), "refresh_token": refresh,
