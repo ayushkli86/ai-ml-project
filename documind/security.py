@@ -77,3 +77,6 @@ def issue_token_pair(db: Session, user: User, family: str | None = None) -> dict
     refresh = jwt.encode({"sub": str(user.id), "type": "refresh", "jti": jti, "family": family, "exp": expires},
                          s.jwt_secret, algorithm="HS256")
     return {"access_token": create_access_token(user, scopes_for(user)), "refresh_token": refresh,
+            "token_type": "bearer", "expires_in": s.access_expire_minutes * 60}
+
+
