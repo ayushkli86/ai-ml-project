@@ -80,3 +80,6 @@ def issue_token_pair(db: Session, user: User, family: str | None = None) -> dict
             "token_type": "bearer", "expires_in": s.access_expire_minutes * 60}
 
 
+def _invalid(detail: str = "invalid or expired token") -> HTTPException:
+    return HTTPException(status.HTTP_401_UNAUTHORIZED, detail, headers={"WWW-Authenticate": "Bearer"})
+
