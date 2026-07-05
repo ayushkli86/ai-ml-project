@@ -70,3 +70,6 @@ def create_access_token(user: User, scopes: tuple[str, ...] | list[str], client_
 def issue_token_pair(db: Session, user: User, family: str | None = None) -> dict:
     """Access token + a fresh refresh token. A new login starts a new family; rotation keeps the family."""
     s = get_settings()
+    jti, family = str(uuid.uuid4()), family or str(uuid.uuid4())
+    expires = _now() + timedelta(days=s.refresh_expire_days)
+    db.add(RefreshToken(jti=jti, family=family, user_id=user.id, expires_at=expires))
