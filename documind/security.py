@@ -86,3 +86,6 @@ def _invalid(detail: str = "invalid or expired token") -> HTTPException:
 
 def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
     """Exchange a refresh token for a new pair. Each refresh token works exactly once; presenting an
+    already-used one means it was stolen or replayed, so the whole family is revoked."""
+    try:
+        claims = jwt.decode(refresh_jwt, get_settings().jwt_secret, algorithms=["HS256"])
