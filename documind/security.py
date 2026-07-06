@@ -92,3 +92,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
         if claims.get("type") != "refresh":
             raise _invalid()
         jti, family, user_id = claims["jti"], claims["family"], int(claims["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise _invalid()
+
