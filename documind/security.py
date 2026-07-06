@@ -89,3 +89,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
     already-used one means it was stolen or replayed, so the whole family is revoked."""
     try:
         claims = jwt.decode(refresh_jwt, get_settings().jwt_secret, algorithms=["HS256"])
+        if claims.get("type") != "refresh":
+            raise _invalid()
+        jti, family, user_id = claims["jti"], claims["family"], int(claims["sub"])
