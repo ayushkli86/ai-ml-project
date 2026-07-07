@@ -95,3 +95,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
     except (jwt.PyJWTError, KeyError, ValueError):
         raise _invalid()
 
+    # Atomically claim the token: only one concurrent request can flip used False -> True.
+    claimed = db.execute(update(RefreshToken)
+                         .where(RefreshToken.jti == jti, RefreshToken.used.is_(False), RefreshToken.revoked.is_(False))
