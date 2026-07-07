@@ -101,3 +101,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
                          .values(used=True)).rowcount
     db.commit()
     if claimed != 1:
+        db.execute(update(RefreshToken).where(RefreshToken.family == family).values(revoked=True))
+        db.commit()
+        obs.AUTH_EVENTS.labels("refresh_reuse").inc()
