@@ -98,3 +98,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
     # Atomically claim the token: only one concurrent request can flip used False -> True.
     claimed = db.execute(update(RefreshToken)
                          .where(RefreshToken.jti == jti, RefreshToken.used.is_(False), RefreshToken.revoked.is_(False))
+                         .values(used=True)).rowcount
+    db.commit()
+    if claimed != 1:
