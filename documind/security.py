@@ -107,3 +107,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
         raise _invalid("refresh token reuse detected; session revoked")
     user = db.get(User, user_id)
     if user is None:
+        raise _invalid()
+    return issue_token_pair(db, user, family=family)
+
