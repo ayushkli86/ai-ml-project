@@ -110,3 +110,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
         raise _invalid()
     return issue_token_pair(db, user, family=family)
 
+
+def revoke_family(db: Session, refresh_jwt: str) -> None:
+    try:
