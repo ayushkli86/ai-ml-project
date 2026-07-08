@@ -113,3 +113,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
 
 def revoke_family(db: Session, refresh_jwt: str) -> None:
     try:
+        claims = jwt.decode(refresh_jwt, get_settings().jwt_secret, algorithms=["HS256"],
+                            options={"verify_exp": False})
+        family = claims["family"]
