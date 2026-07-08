@@ -104,3 +104,6 @@ def rotate_refresh_token(db: Session, refresh_jwt: str) -> dict:
         db.execute(update(RefreshToken).where(RefreshToken.family == family).values(revoked=True))
         db.commit()
         obs.AUTH_EVENTS.labels("refresh_reuse").inc()
+        raise _invalid("refresh token reuse detected; session revoked")
+    user = db.get(User, user_id)
+    if user is None:
