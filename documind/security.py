@@ -131,3 +131,6 @@ def client_credentials_token(db: Session, client_id: str, client_secret: str, re
     client = db.get(ApiClient, client_id)
     ok = verify_password_or_dummy(client_secret, client.secret_hash if client else None)
     if not client or client.revoked or not ok:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid client credentials",
+                            headers={"WWW-Authenticate": "Basic"})
+    owner = db.get(User, client.owner_id)
