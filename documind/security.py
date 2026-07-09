@@ -119,3 +119,6 @@ def revoke_family(db: Session, refresh_jwt: str) -> None:
     except (jwt.PyJWTError, KeyError):
         return  # logout is idempotent and never leaks token validity
     db.execute(update(RefreshToken).where(RefreshToken.family == family).values(revoked=True))
+    db.commit()
+
+
