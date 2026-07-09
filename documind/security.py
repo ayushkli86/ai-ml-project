@@ -122,3 +122,6 @@ def revoke_family(db: Session, refresh_jwt: str) -> None:
     db.commit()
 
 
+# ---------- OAuth2 client credentials ----------
+def new_client_secret() -> str:
+    return "dms_" + uuid.uuid4().hex + uuid.uuid4().hex
