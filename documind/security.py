@@ -125,3 +125,6 @@ def revoke_family(db: Session, refresh_jwt: str) -> None:
 # ---------- OAuth2 client credentials ----------
 def new_client_secret() -> str:
     return "dms_" + uuid.uuid4().hex + uuid.uuid4().hex
+
+
+def client_credentials_token(db: Session, client_id: str, client_secret: str, requested_scope: str | None) -> dict:
