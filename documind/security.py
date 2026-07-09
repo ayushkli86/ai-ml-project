@@ -116,3 +116,6 @@ def revoke_family(db: Session, refresh_jwt: str) -> None:
         claims = jwt.decode(refresh_jwt, get_settings().jwt_secret, algorithms=["HS256"],
                             options={"verify_exp": False})
         family = claims["family"]
+    except (jwt.PyJWTError, KeyError):
+        return  # logout is idempotent and never leaks token validity
+    db.execute(update(RefreshToken).where(RefreshToken.family == family).values(revoked=True))
