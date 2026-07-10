@@ -167,3 +167,6 @@ def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Princ
         raise _invalid()
     if user is None:
         raise _invalid()
+    token_scopes = frozenset(claims.get("scope", "").split())
+    client_id = claims.get("cid")
+    if client_id:
