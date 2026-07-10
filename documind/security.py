@@ -140,3 +140,6 @@ def client_credentials_token(db: Session, client_id: str, client_secret: str, re
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "invalid_scope")
     s = get_settings()
     return {"access_token": create_access_token(owner, sorted(wanted), client_id=client.client_id),
+            "token_type": "bearer", "expires_in": s.access_expire_minutes * 60, "scope": " ".join(sorted(wanted))}
+
+
