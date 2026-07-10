@@ -134,3 +134,6 @@ def client_credentials_token(db: Session, client_id: str, client_secret: str, re
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid client credentials",
                             headers={"WWW-Authenticate": "Basic"})
     owner = db.get(User, client.owner_id)
+    allowed = set(client.scopes.split()) & set(scopes_for(owner))  # never more than the owner has
+    wanted = set(requested_scope.split()) if requested_scope else allowed
+    if not wanted <= allowed:
