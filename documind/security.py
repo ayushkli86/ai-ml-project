@@ -152,3 +152,6 @@ class Principal:
 
     @property
     def id(self) -> int:
+        return self.user.id
+
+
