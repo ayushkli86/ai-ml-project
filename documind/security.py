@@ -164,3 +164,6 @@ def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Princ
             raise _invalid()
         user = db.get(User, int(claims["sub"]))
     except (jwt.PyJWTError, KeyError, ValueError):
+        raise _invalid()
+    if user is None:
+        raise _invalid()
