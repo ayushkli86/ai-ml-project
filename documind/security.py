@@ -146,3 +146,6 @@ def client_credentials_token(db: Session, client_id: str, client_secret: str, re
 # ---------- request guards ----------
 @dataclass
 class Principal:
+    user: User
+    scopes: frozenset[str]
+    client_id: str | None = None
