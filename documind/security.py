@@ -143,3 +143,6 @@ def client_credentials_token(db: Session, client_id: str, client_secret: str, re
             "token_type": "bearer", "expires_in": s.access_expire_minutes * 60, "scope": " ".join(sorted(wanted))}
 
 
+# ---------- request guards ----------
+@dataclass
+class Principal:
