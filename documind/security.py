@@ -149,3 +149,6 @@ class Principal:
     user: User
     scopes: frozenset[str]
     client_id: str | None = None
+
+    @property
+    def id(self) -> int:
