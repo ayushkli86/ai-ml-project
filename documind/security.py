@@ -137,3 +137,6 @@ def client_credentials_token(db: Session, client_id: str, client_secret: str, re
     allowed = set(client.scopes.split()) & set(scopes_for(owner))  # never more than the owner has
     wanted = set(requested_scope.split()) if requested_scope else allowed
     if not wanted <= allowed:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "invalid_scope")
+    s = get_settings()
+    return {"access_token": create_access_token(owner, sorted(wanted), client_id=client.client_id),
