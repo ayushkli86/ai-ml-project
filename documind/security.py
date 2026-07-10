@@ -155,3 +155,6 @@ class Principal:
         return self.user.id
 
 
+def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Principal:
+    if creds is None:
+        raise _invalid("missing bearer token")
