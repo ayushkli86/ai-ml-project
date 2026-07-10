@@ -158,3 +158,6 @@ class Principal:
 def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Principal:
     if creds is None:
         raise _invalid("missing bearer token")
+    try:
+        claims = jwt.decode(creds.credentials, get_settings().jwt_secret, algorithms=["HS256"])
+        if claims.get("type") != "access":
