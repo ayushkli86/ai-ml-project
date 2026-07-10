@@ -161,3 +161,6 @@ def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Princ
     try:
         claims = jwt.decode(creds.credentials, get_settings().jwt_secret, algorithms=["HS256"])
         if claims.get("type") != "access":
+            raise _invalid()
+        user = db.get(User, int(claims["sub"]))
+    except (jwt.PyJWTError, KeyError, ValueError):
