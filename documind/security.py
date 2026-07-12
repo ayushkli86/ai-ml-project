@@ -182,3 +182,6 @@ def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Princ
 def guard(*required: str, limited: bool = True):
     """FastAPI dependency factory: authenticate, require every listed scope (403 otherwise), rate limit."""
 
+    def dependency(creds: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)) -> Principal:
+        p = _principal(creds, db)
+        missing = [r for r in required if r not in p.scopes]
