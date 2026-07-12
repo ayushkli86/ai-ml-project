@@ -170,3 +170,6 @@ def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Princ
     token_scopes = frozenset(claims.get("scope", "").split())
     client_id = claims.get("cid")
     if client_id:
+        client = db.get(ApiClient, client_id)
+        if client is None or client.revoked or client.owner_id != user.id:
+            raise _invalid("API client has been revoked")
