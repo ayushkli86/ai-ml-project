@@ -176,3 +176,6 @@ def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Princ
         allowed = set(client.scopes.split()) & set(scopes_for(user))
         if not token_scopes <= allowed:
             raise _invalid("API client permissions have changed")
+    return Principal(user, token_scopes, client_id)
+
+
