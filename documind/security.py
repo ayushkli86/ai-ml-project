@@ -173,3 +173,6 @@ def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Princ
         client = db.get(ApiClient, client_id)
         if client is None or client.revoked or client.owner_id != user.id:
             raise _invalid("API client has been revoked")
+        allowed = set(client.scopes.split()) & set(scopes_for(user))
+        if not token_scopes <= allowed:
+            raise _invalid("API client permissions have changed")
