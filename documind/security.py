@@ -179,3 +179,6 @@ def _principal(creds: HTTPAuthorizationCredentials | None, db: Session) -> Princ
     return Principal(user, token_scopes, client_id)
 
 
+def guard(*required: str, limited: bool = True):
+    """FastAPI dependency factory: authenticate, require every listed scope (403 otherwise), rate limit."""
+
