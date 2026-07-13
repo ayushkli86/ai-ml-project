@@ -194,3 +194,6 @@ def guard(*required: str, limited: bool = True):
                                     headers={"Retry-After": str(retry)})
         return p
 
+    return dependency
+
+
