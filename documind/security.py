@@ -185,3 +185,6 @@ def guard(*required: str, limited: bool = True):
     def dependency(creds: HTTPAuthorizationCredentials | None = Depends(bearer), db: Session = Depends(get_db)) -> Principal:
         p = _principal(creds, db)
         missing = [r for r in required if r not in p.scopes]
+        if missing:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, f"missing scope: {' '.join(missing)}")
+        if limited:
