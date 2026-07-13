@@ -188,3 +188,6 @@ def guard(*required: str, limited: bool = True):
         if missing:
             raise HTTPException(status.HTTP_403_FORBIDDEN, f"missing scope: {' '.join(missing)}")
         if limited:
+            retry = get_kv().rate_hit(f"rl:{p.client_id or p.user.id}", get_settings().rate_limit_per_min)
+            if retry:
+                raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "rate limit exceeded",
