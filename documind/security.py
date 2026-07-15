@@ -197,3 +197,6 @@ def guard(*required: str, limited: bool = True):
     return dependency
 
 
+def decode_access_token(token: str, db: Session) -> Principal:
+    """For WebSockets, where the token comes from the query string rather than an Authorization header."""
+    return _principal(HTTPAuthorizationCredentials(scheme="Bearer", credentials=token), db)
