@@ -4,3 +4,6 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 import chromadb
+
+from documind.config import get_settings
+from documind.ingest import Chunk
