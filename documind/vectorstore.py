@@ -7,3 +7,6 @@ import chromadb
 
 from documind.config import get_settings
 from documind.ingest import Chunk
+from documind.kv import get_kv
+
+
