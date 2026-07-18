@@ -16,3 +16,6 @@ class Hit:
     filename: str
     page: int
     chunk_index: int
+    text: str
+    score: float                       # final relevance used for ordering/display (0..1-ish, higher is better)
+    vector_score: float | None = None  # cosine similarity, if the chunk came from vector search
