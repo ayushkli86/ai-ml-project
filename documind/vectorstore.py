@@ -22,3 +22,6 @@ class Hit:
     bm25_score: float | None = None    # raw BM25, if the chunk matched lexically
 
 
+class VectorStore:
+    def __init__(self, client) -> None:
+        self.client = client
