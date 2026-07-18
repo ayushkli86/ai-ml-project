@@ -25,3 +25,6 @@ class Hit:
 class VectorStore:
     def __init__(self, client) -> None:
         self.client = client
+        self.col = client.get_or_create_collection("documind", metadata={"hnsw:space": "cosine"})
+
+    # ---- corpus versioning: lets other processes' BM25 caches notice that this owner's data changed
