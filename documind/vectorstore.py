@@ -10,3 +10,6 @@ from documind.ingest import Chunk
 from documind.kv import get_kv
 
 
+@dataclass
+class Hit:
+    doc_id: str
