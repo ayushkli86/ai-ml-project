@@ -28,3 +28,6 @@ class VectorStore:
         self.col = client.get_or_create_collection("documind", metadata={"hnsw:space": "cosine"})
 
     # ---- corpus versioning: lets other processes' BM25 caches notice that this owner's data changed
+    @staticmethod
+    def corpus_version(owner_id: int) -> str:
+        return get_kv().get(f"corpus:{owner_id}") or "0"
