@@ -31,3 +31,6 @@ class VectorStore:
     @staticmethod
     def corpus_version(owner_id: int) -> str:
         return get_kv().get(f"corpus:{owner_id}") or "0"
+
+    @staticmethod
+    def _bump(owner_id: int) -> None:
