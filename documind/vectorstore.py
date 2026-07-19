@@ -37,3 +37,6 @@ class VectorStore:
         get_kv().incr(f"corpus:{owner_id}")
 
     def add(self, owner_id: int, doc_id: str, filename: str, chunks: list[Chunk], embeddings: list[list[float]]) -> None:
+        if not chunks:
+            return
+        self.col.add(
