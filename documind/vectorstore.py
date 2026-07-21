@@ -40,3 +40,6 @@ class VectorStore:
         if not chunks:
             return
         self.col.add(
+            ids=[f"{doc_id}:{c.index}" for c in chunks],
+            embeddings=embeddings,
+            documents=[c.text for c in chunks],
