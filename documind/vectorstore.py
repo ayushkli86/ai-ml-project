@@ -43,3 +43,6 @@ class VectorStore:
             ids=[f"{doc_id}:{c.index}" for c in chunks],
             embeddings=embeddings,
             documents=[c.text for c in chunks],
+            metadatas=[{"owner_id": owner_id, "doc_id": doc_id, "filename": filename,
+                        "page": c.page, "chunk_index": c.index} for c in chunks],
+        )
