@@ -46,3 +46,6 @@ class VectorStore:
             metadatas=[{"owner_id": owner_id, "doc_id": doc_id, "filename": filename,
                         "page": c.page, "chunk_index": c.index} for c in chunks],
         )
+        self._bump(owner_id)
+
+    def query(self, owner_id: int, embedding: list[float], k: int, doc_ids: list[str] | None = None) -> list[Hit]:
