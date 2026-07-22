@@ -55,3 +55,7 @@ class VectorStore:
         res = self.col.query(query_embeddings=[embedding], n_results=k, where=where,
                              include=["documents", "metadatas", "distances"])
         hits: list[Hit] = []
+        for text, meta, dist in zip(res["documents"][0], res["metadatas"][0], res["distances"][0]):
+            sim = 1.0 - dist
+            hits.append(Hit(doc_id=meta["doc_id"], filename=meta["filename"], page=meta["page"],
+                            chunk_index=meta["chunk_index"], text=text, score=sim, vector_score=sim))
