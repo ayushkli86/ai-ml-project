@@ -59,3 +59,6 @@ class VectorStore:
             sim = 1.0 - dist
             hits.append(Hit(doc_id=meta["doc_id"], filename=meta["filename"], page=meta["page"],
                             chunk_index=meta["chunk_index"], text=text, score=sim, vector_score=sim))
+        return hits
+
+    def corpus(self, owner_id: int) -> list[Hit]:
