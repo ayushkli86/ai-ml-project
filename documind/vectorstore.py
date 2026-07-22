@@ -52,3 +52,6 @@ class VectorStore:
         where: dict = {"owner_id": owner_id}
         if doc_ids:
             where = {"$and": [{"owner_id": owner_id}, {"doc_id": {"$in": doc_ids}}]}
+        res = self.col.query(query_embeddings=[embedding], n_results=k, where=where,
+                             include=["documents", "metadatas", "distances"])
+        hits: list[Hit] = []
