@@ -49,3 +49,6 @@ class VectorStore:
         self._bump(owner_id)
 
     def query(self, owner_id: int, embedding: list[float], k: int, doc_ids: list[str] | None = None) -> list[Hit]:
+        where: dict = {"owner_id": owner_id}
+        if doc_ids:
+            where = {"$and": [{"owner_id": owner_id}, {"doc_id": {"$in": doc_ids}}]}
