@@ -71,3 +71,6 @@ class VectorStore:
         self.col.delete(where={"$and": [{"owner_id": owner_id}, {"doc_id": doc_id}]})
         self._bump(owner_id)
 
+
+@lru_cache
+def get_vectorstore() -> VectorStore:
