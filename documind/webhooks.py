@@ -1,3 +1,6 @@
 """Outbound webhooks with signed callbacks and DNS-pinned SSRF protection.
 
 Callback URLs are user-supplied. Only HTTP(S) is allowed, credentials are rejected,
+and DNS answers must be globally routable unless WEBHOOK_ALLOW_PRIVATE is explicitly
+enabled for a trusted network. Each delivery resolves the hostname once and pins
+the TCP connection to one of those validated addresses while retaining the original
