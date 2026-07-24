@@ -4,3 +4,6 @@ Callback URLs are user-supplied. Only HTTP(S) is allowed, credentials are reject
 and DNS answers must be globally routable unless WEBHOOK_ALLOW_PRIVATE is explicitly
 enabled for a trusted network. Each delivery resolves the hostname once and pins
 the TCP connection to one of those validated addresses while retaining the original
+hostname for HTTP Host and TLS certificate/SNI verification. Redirects are disabled.
+Network egress policy is still recommended as defence in depth.
+"""
