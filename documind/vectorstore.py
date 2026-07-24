@@ -62,3 +62,6 @@ class VectorStore:
         return hits
 
     def corpus(self, owner_id: int) -> list[Hit]:
+        """All of one user's chunks (for the lexical index). Scores are unset."""
+        res = self.col.get(where={"owner_id": owner_id}, include=["documents", "metadatas"])
+        return [Hit(doc_id=m["doc_id"], filename=m["filename"], page=m["page"], chunk_index=m["chunk_index"],
