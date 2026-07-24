@@ -65,3 +65,6 @@ class VectorStore:
         """All of one user's chunks (for the lexical index). Scores are unset."""
         res = self.col.get(where={"owner_id": owner_id}, include=["documents", "metadatas"])
         return [Hit(doc_id=m["doc_id"], filename=m["filename"], page=m["page"], chunk_index=m["chunk_index"],
+                    text=t, score=0.0) for t, m in zip(res["documents"], res["metadatas"])]
+
+    def delete_document(self, owner_id: int, doc_id: str) -> None:
