@@ -74,3 +74,6 @@ class VectorStore:
 
 @lru_cache
 def get_vectorstore() -> VectorStore:
+    s = get_settings()
+    if s.chroma_host:
+        client = chromadb.HttpClient(host=s.chroma_host, port=s.chroma_port)
