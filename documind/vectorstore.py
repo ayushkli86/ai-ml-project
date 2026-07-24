@@ -68,3 +68,6 @@ class VectorStore:
                     text=t, score=0.0) for t, m in zip(res["documents"], res["metadatas"])]
 
     def delete_document(self, owner_id: int, doc_id: str) -> None:
+        self.col.delete(where={"$and": [{"owner_id": owner_id}, {"doc_id": doc_id}]})
+        self._bump(owner_id)
+
