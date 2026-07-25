@@ -7,3 +7,6 @@ the TCP connection to one of those validated addresses while retaining the origi
 hostname for HTTP Host and TLS certificate/SNI verification. Redirects are disabled.
 Network egress policy is still recommended as defence in depth.
 """
+import hashlib
+import hmac
+import httpcore
