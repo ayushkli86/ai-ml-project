@@ -19,3 +19,6 @@ import time
 import uuid
 from urllib.parse import urlparse
 
+from tenacity import retry, retry_if_exception, stop_after_attempt, wait_exponential
+
+from documind import obs
