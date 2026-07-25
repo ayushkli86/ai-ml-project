@@ -28,3 +28,6 @@ log = logging.getLogger("documind.webhooks")
 
 
 def _parse_callback_url(url: str):
+    try:
+        parsed = urlparse(url)
+        hostname = parsed.hostname
