@@ -25,3 +25,6 @@ from documind import obs
 from documind.config import get_settings
 
 log = logging.getLogger("documind.webhooks")
+
+
+def _parse_callback_url(url: str):
