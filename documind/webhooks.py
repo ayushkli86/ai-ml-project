@@ -43,3 +43,6 @@ def _parse_callback_url(url: str):
         raise ValueError("callback_url contains invalid control characters")
     return parsed, hostname, port
 
+
+def _resolve_callback_addresses(hostname: str, port: int, allow_private: bool) -> list[str]:
+    try:
