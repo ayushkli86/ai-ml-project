@@ -58,3 +58,7 @@ def _resolve_callback_addresses(hostname: str, port: int, allow_private: bool) -
             raise ValueError("callback_url resolved to an invalid IP address") from exc
         if not allow_private and not address.is_global:
             raise ValueError("callback_url must resolve only to globally routable addresses")
+        normalized = str(address)
+        if normalized not in addresses:
+            addresses.append(normalized)
+
