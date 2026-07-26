@@ -40,3 +40,6 @@ def _parse_callback_url(url: str):
     if parsed.username or parsed.password:
         raise ValueError("callback_url must not contain credentials")
     if any(ord(char) < 32 for char in url):
+        raise ValueError("callback_url contains invalid control characters")
+    return parsed, hostname, port
+
