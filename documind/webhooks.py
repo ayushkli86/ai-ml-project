@@ -62,3 +62,6 @@ def _resolve_callback_addresses(hostname: str, port: int, allow_private: bool) -
         if normalized not in addresses:
             addresses.append(normalized)
 
+    if not addresses:
+        raise ValueError("callback_url host has no usable address")
+    return addresses
