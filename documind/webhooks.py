@@ -46,3 +46,6 @@ def _parse_callback_url(url: str):
 
 def _resolve_callback_addresses(hostname: str, port: int, allow_private: bool) -> list[str]:
     try:
+        infos = socket.getaddrinfo(hostname, port, proto=socket.IPPROTO_TCP)
+    except socket.gaierror as exc:
+        raise ValueError("callback_url host does not resolve") from exc
