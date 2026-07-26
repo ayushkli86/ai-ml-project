@@ -52,3 +52,6 @@ def _resolve_callback_addresses(hostname: str, port: int, allow_private: bool) -
 
     addresses: list[str] = []
     for info in infos:
+        try:
+            address = ipaddress.ip_address(info[4][0])
+        except ValueError as exc:
