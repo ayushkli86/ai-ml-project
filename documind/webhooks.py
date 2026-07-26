@@ -34,3 +34,6 @@ def _parse_callback_url(url: str):
         port = parsed.port or (443 if parsed.scheme == "https" else 80)
     except ValueError as exc:
         raise ValueError("callback_url is malformed or contains an invalid port") from exc
+
+    if parsed.scheme not in ("http", "https") or not hostname:
+        raise ValueError("callback_url must be an http(s) URL")
