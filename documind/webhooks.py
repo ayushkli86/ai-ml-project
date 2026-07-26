@@ -65,3 +65,6 @@ def _resolve_callback_addresses(hostname: str, port: int, allow_private: bool) -
     if not addresses:
         raise ValueError("callback_url host has no usable address")
     return addresses
+
+
+def validate_callback_url(url: str) -> None:
