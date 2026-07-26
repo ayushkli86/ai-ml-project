@@ -37,3 +37,6 @@ def _parse_callback_url(url: str):
 
     if parsed.scheme not in ("http", "https") or not hostname:
         raise ValueError("callback_url must be an http(s) URL")
+    if parsed.username or parsed.password:
+        raise ValueError("callback_url must not contain credentials")
+    if any(ord(char) < 32 for char in url):
