@@ -71,3 +71,6 @@ def validate_callback_url(url: str) -> None:
     """Raises ValueError with a user-safe message if the URL must not be called."""
     _, hostname, port = _parse_callback_url(url)
     _resolve_callback_addresses(hostname, port, get_settings().webhook_allow_private)
+
+
+class _PinnedDNSBackend(httpcore.SyncBackend):
