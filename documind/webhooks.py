@@ -74,3 +74,6 @@ def validate_callback_url(url: str) -> None:
 
 
 class _PinnedDNSBackend(httpcore.SyncBackend):
+    """Connect only to an IP already resolved and validated for this request."""
+
+    def __init__(self, hostname: str, addresses: list[str]) -> None:
