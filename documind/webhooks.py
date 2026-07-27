@@ -80,3 +80,6 @@ class _PinnedDNSBackend(httpcore.SyncBackend):
         self.hostname = hostname.lower().rstrip(".")
         self.addresses = addresses
 
+    def connect_tcp(self, host, port, timeout=None, local_address=None, socket_options=None):
+        if host.lower().rstrip(".") != self.hostname:
+            raise httpcore.ConnectError("webhook attempted to connect to an unexpected host")
