@@ -77,3 +77,6 @@ class _PinnedDNSBackend(httpcore.SyncBackend):
     """Connect only to an IP already resolved and validated for this request."""
 
     def __init__(self, hostname: str, addresses: list[str]) -> None:
+        self.hostname = hostname.lower().rstrip(".")
+        self.addresses = addresses
+
