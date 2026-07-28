@@ -98,3 +98,6 @@ class _PinnedDNSBackend(httpcore.SyncBackend):
             raise last_error
         raise httpcore.ConnectError("webhook host did not resolve to a usable address")
 
+
+def sign(secret: str, timestamp: str, body: bytes) -> str:
+    mac = hmac.new(secret.encode(), timestamp.encode() + b"." + body, hashlib.sha256)
