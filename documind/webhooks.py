@@ -89,3 +89,6 @@ class _PinnedDNSBackend(httpcore.SyncBackend):
                 # The HTTP origin remains the hostname; only the TCP destination is pinned.
                 # httpcore therefore still verifies TLS against the original hostname.
                 return super().connect_tcp(
+                    address, port, timeout=timeout,
+                    local_address=local_address, socket_options=socket_options,
+                )
