@@ -86,3 +86,6 @@ class _PinnedDNSBackend(httpcore.SyncBackend):
         last_error = None
         for address in self.addresses:
             try:
+                # The HTTP origin remains the hostname; only the TCP destination is pinned.
+                # httpcore therefore still verifies TLS against the original hostname.
+                return super().connect_tcp(
