@@ -95,3 +95,6 @@ class _PinnedDNSBackend(httpcore.SyncBackend):
             except httpcore.NetworkError as exc:
                 last_error = exc
         if last_error is not None:
+            raise last_error
+        raise httpcore.ConnectError("webhook host did not resolve to a usable address")
+
