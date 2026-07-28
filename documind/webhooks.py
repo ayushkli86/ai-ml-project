@@ -92,3 +92,6 @@ class _PinnedDNSBackend(httpcore.SyncBackend):
                     address, port, timeout=timeout,
                     local_address=local_address, socket_options=socket_options,
                 )
+            except httpcore.NetworkError as exc:
+                last_error = exc
+        if last_error is not None:
