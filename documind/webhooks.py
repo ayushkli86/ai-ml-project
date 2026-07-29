@@ -101,3 +101,7 @@ class _PinnedDNSBackend(httpcore.SyncBackend):
 
 def sign(secret: str, timestamp: str, body: bytes) -> str:
     mac = hmac.new(secret.encode(), timestamp.encode() + b"." + body, hashlib.sha256)
+    return "sha256=" + mac.hexdigest()
+
+
+def _retryable(exc: BaseException) -> bool:
