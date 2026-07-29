@@ -105,3 +105,6 @@ def sign(secret: str, timestamp: str, body: bytes) -> str:
 
 
 def _retryable(exc: BaseException) -> bool:
+    if isinstance(exc, httpx.HTTPStatusError):
+        return exc.response.status_code >= 500 or exc.response.status_code == 429
+    return isinstance(exc, httpx.TransportError)
