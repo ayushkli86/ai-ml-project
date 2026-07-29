@@ -108,3 +108,6 @@ def _retryable(exc: BaseException) -> bool:
     if isinstance(exc, httpx.HTTPStatusError):
         return exc.response.status_code >= 500 or exc.response.status_code == 429
     return isinstance(exc, httpx.TransportError)
+
+
+@retry(retry=retry_if_exception(_retryable), stop=stop_after_attempt(4),
