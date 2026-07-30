@@ -117,3 +117,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
     addresses = _resolve_callback_addresses(
         hostname, port, get_settings().webhook_allow_private
     )
+    backend = _PinnedDNSBackend(hostname, addresses)
+    request = httpx.Request("POST", url)
+    request_headers = dict(headers)
