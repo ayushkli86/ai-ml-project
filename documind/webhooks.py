@@ -123,3 +123,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
     request_headers["Host"] = parsed.netloc
     request_headers["Content-Length"] = str(len(body))
     core_request = httpcore.Request(
+        "POST", url, headers=request_headers, content=body,
+        extensions={"timeout": {
+            "connect": timeout, "read": timeout, "write": timeout, "pool": timeout,
