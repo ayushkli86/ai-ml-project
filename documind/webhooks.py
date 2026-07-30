@@ -126,3 +126,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
         "POST", url, headers=request_headers, content=body,
         extensions={"timeout": {
             "connect": timeout, "read": timeout, "write": timeout, "pool": timeout,
+        }},
+    )
+    try:
