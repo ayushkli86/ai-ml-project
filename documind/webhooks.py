@@ -111,3 +111,6 @@ def _retryable(exc: BaseException) -> bool:
 
 
 @retry(retry=retry_if_exception(_retryable), stop=stop_after_attempt(4),
+       wait=wait_exponential(multiplier=0.5, max=8), reraise=True)
+def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
+    parsed, hostname, port = _parse_callback_url(url)
