@@ -132,3 +132,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
         with httpcore.ConnectionPool(
             network_backend=backend, max_connections=1,
             max_keepalive_connections=0, retries=0,
+        ) as pool:
+            core_response = pool.handle_request(core_request)
+            try:
