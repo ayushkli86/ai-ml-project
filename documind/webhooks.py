@@ -114,3 +114,6 @@ def _retryable(exc: BaseException) -> bool:
        wait=wait_exponential(multiplier=0.5, max=8), reraise=True)
 def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
     parsed, hostname, port = _parse_callback_url(url)
+    addresses = _resolve_callback_addresses(
+        hostname, port, get_settings().webhook_allow_private
+    )
