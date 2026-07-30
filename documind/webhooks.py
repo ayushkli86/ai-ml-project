@@ -135,3 +135,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
         ) as pool:
             core_response = pool.handle_request(core_request)
             try:
+                response = httpx.Response(
+                    core_response.status, headers=core_response.headers,
+                    content=core_response.read(), request=request,
