@@ -138,3 +138,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
                 response = httpx.Response(
                     core_response.status, headers=core_response.headers,
                     content=core_response.read(), request=request,
+                )
+            finally:
+                core_response.close()
