@@ -120,3 +120,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
     backend = _PinnedDNSBackend(hostname, addresses)
     request = httpx.Request("POST", url)
     request_headers = dict(headers)
+    request_headers["Host"] = parsed.netloc
+    request_headers["Content-Length"] = str(len(body))
+    core_request = httpcore.Request(
