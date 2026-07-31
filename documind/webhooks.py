@@ -168,3 +168,5 @@ def deliver(url: str, event: str, payload: dict) -> bool:
         obs.WEBHOOKS.labels("failed").inc()
         log.warning("webhook delivery failed: %s", type(exc).__name__)
         return False
+    obs.WEBHOOKS.labels("ok").inc()
+    return True
