@@ -162,3 +162,6 @@ def deliver(url: str, event: str, payload: dict) -> bool:
             "X-DocuMind-Delivery": str(uuid.uuid4()),
             "X-DocuMind-Timestamp": ts,
             "X-DocuMind-Signature": sign(s.webhook_secret, ts, body),
+        }
+        _post(url, body, headers, s.webhook_timeout)
+    except Exception as exc:
