@@ -156,3 +156,6 @@ def deliver(url: str, event: str, payload: dict) -> bool:
         body = json.dumps({"event": event, "data": payload}, separators=(",", ":")).encode()
         ts = str(int(time.time()))
         headers = {
+            "Content-Type": "application/json",
+            "User-Agent": "DocuMind-Webhook/1",
+            "X-DocuMind-Event": event,
