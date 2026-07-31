@@ -153,3 +153,6 @@ def deliver(url: str, event: str, payload: dict) -> bool:
     s = get_settings()
     try:
         validate_callback_url(url)
+        body = json.dumps({"event": event, "data": payload}, separators=(",", ":")).encode()
+        ts = str(int(time.time()))
+        headers = {
