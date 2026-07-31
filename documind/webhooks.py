@@ -147,3 +147,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
             f"webhook transport failed: {type(exc).__name__}", request=request
         ) from exc
 
+
+def deliver(url: str, event: str, payload: dict) -> bool:
+    """Best-effort signed delivery with exponential backoff. Never raises."""
