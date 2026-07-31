@@ -165,3 +165,6 @@ def deliver(url: str, event: str, payload: dict) -> bool:
         }
         _post(url, body, headers, s.webhook_timeout)
     except Exception as exc:
+        obs.WEBHOOKS.labels("failed").inc()
+        log.warning("webhook delivery failed: %s", type(exc).__name__)
+        return False
