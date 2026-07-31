@@ -141,3 +141,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
                 )
             finally:
                 core_response.close()
+        response.raise_for_status()
+    except (httpcore.NetworkError, httpcore.TimeoutException, httpcore.ProtocolError) as exc:
+        raise httpx.TransportError(
