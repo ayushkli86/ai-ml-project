@@ -150,3 +150,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
 
 def deliver(url: str, event: str, payload: dict) -> bool:
     """Best-effort signed delivery with exponential backoff. Never raises."""
+    s = get_settings()
+    try:
+        validate_callback_url(url)
