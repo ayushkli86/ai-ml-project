@@ -159,3 +159,6 @@ def deliver(url: str, event: str, payload: dict) -> bool:
             "Content-Type": "application/json",
             "User-Agent": "DocuMind-Webhook/1",
             "X-DocuMind-Event": event,
+            "X-DocuMind-Delivery": str(uuid.uuid4()),
+            "X-DocuMind-Timestamp": ts,
+            "X-DocuMind-Signature": sign(s.webhook_secret, ts, body),
