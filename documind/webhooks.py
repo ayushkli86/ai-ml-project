@@ -144,3 +144,6 @@ def _post(url: str, body: bytes, headers: dict, timeout: float) -> None:
         response.raise_for_status()
     except (httpcore.NetworkError, httpcore.TimeoutException, httpcore.ProtocolError) as exc:
         raise httpx.TransportError(
+            f"webhook transport failed: {type(exc).__name__}", request=request
+        ) from exc
+
