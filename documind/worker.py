@@ -2,3 +2,6 @@
 import sys
 
 from rq import Queue, Worker
+
+from documind.config import get_settings
+from documind.jobs import QUEUE_NAME
