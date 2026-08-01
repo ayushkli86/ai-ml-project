@@ -11,3 +11,6 @@ from documind.obs import setup_logging
 
 def main() -> int:
     setup_logging(get_settings().log_level)
+    conn = make_redis(decode_responses=False)
+    if conn is None:
+        print("REDIS_URL is not set; nothing to consume.", file=sys.stderr)
