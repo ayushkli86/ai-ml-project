@@ -17,3 +17,6 @@ def main() -> int:
         return 1
     # jobs.enqueue() uses delayed Retry intervals, which require the RQ scheduler.
     Worker([Queue(QUEUE_NAME, connection=conn)], connection=conn).work(with_scheduler=True)
+    return 0
+
+
