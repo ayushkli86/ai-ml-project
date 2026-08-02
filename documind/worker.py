@@ -14,3 +14,6 @@ def main() -> int:
     conn = make_redis(decode_responses=False)
     if conn is None:
         print("REDIS_URL is not set; nothing to consume.", file=sys.stderr)
+        return 1
+    # jobs.enqueue() uses delayed Retry intervals, which require the RQ scheduler.
+    Worker([Queue(QUEUE_NAME, connection=conn)], connection=conn).work(with_scheduler=True)
