@@ -16,3 +16,6 @@ async function api(path, options={}) {
     if(rr.ok){const t=await rr.json();saveTokens(t);headers.set('Authorization','Bearer '+accessToken);return fetch(API+path,{...options,headers})}
     clearSession();showAuth();
   }
+  return response;
+}
+function saveTokens(t){accessToken=t.access_token;refreshToken=t.refresh_token||refreshToken;localStorage.setItem('documind_access',accessToken);if(refreshToken)localStorage.setItem('documind_refresh',refreshToken)}
