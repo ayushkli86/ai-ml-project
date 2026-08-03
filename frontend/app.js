@@ -19,3 +19,6 @@ async function api(path, options={}) {
   return response;
 }
 function saveTokens(t){accessToken=t.access_token;refreshToken=t.refresh_token||refreshToken;localStorage.setItem('documind_access',accessToken);if(refreshToken)localStorage.setItem('documind_refresh',refreshToken)}
+function clearSession(){accessToken='';refreshToken='';localStorage.removeItem('documind_access');localStorage.removeItem('documind_refresh');clearInterval(docsTimer)}
+function showAuth(){ $('auth-panel').hidden=false;$('app-panel').hidden=true;$('user-email').textContent='Not signed in'}
+function showApp(){ $('auth-panel').hidden=true;$('app-panel').hidden=false;const email=localStorage.getItem('documind_email')||'Signed in';$('user-email').textContent=email;$('profile-label').textContent=email;$('profile-avatar').textContent=(email[0]||'U').toUpperCase();$('avatar').textContent=(email[0]||'U').toUpperCase();loadDocs();clearInterval(docsTimer);docsTimer=setInterval(loadDocs,5000)}
