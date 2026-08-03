@@ -13,3 +13,6 @@ async function api(path, options={}) {
   const response = await fetch(API+path,{...options,headers});
   if(response.status===401 && refreshToken && path!='/auth/refresh'){
     const rr=await fetch(API+'/auth/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:refreshToken})});
+    if(rr.ok){const t=await rr.json();saveTokens(t);headers.set('Authorization','Bearer '+accessToken);return fetch(API+path,{...options,headers})}
+    clearSession();showAuth();
+  }
