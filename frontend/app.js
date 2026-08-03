@@ -7,3 +7,6 @@ let docsTimer;
 
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3000)}
 function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function api(path, options={}) {
+  const headers = new Headers(options.headers || {});
+  if(accessToken) headers.set('Authorization','Bearer '+accessToken);
