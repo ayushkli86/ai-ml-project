@@ -43,3 +43,6 @@ function addMessage(role,text){const welcome=document.querySelector('.welcome-me
 $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('question-form').requestSubmit()}});
 if(accessToken)showApp();else showAuth();
 $('avatar').textContent='U';
+
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
