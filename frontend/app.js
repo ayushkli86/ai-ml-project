@@ -28,3 +28,6 @@ $('auth-form').addEventListener('submit',async e=>{e.preventDefault();const btn=
 $('logout').addEventListener('click',async()=>{if(refreshToken)try{await fetch(API+'/auth/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:refreshToken})})}catch{}clearSession();showAuth()});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
 function switchView(view){$('library-view').hidden=view!=='library';$('assistant-view').hidden=view!=='assistant';$('page-title').textContent=view==='library'?'Library':'Ask documents';document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view))}
+$('upload-trigger').addEventListener('click',()=>$('file-input').click());
+$('hero-upload').addEventListener('click',()=>$('file-input').click());
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{$('question').value=b.dataset.prompt;switchView('assistant');$('question').focus()}));
