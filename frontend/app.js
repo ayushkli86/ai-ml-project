@@ -46,3 +46,6 @@ $('avatar').textContent='U';
 
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gs = !reduceMotion && window.gsap ? window.gsap : null;
+  const canAnimate = !reduceMotion;
+
