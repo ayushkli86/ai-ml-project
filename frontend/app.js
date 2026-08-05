@@ -53,3 +53,6 @@ $('avatar').textContent='U';
     const button = event.target.closest('button');
     if (!button || button.disabled || !canAnimate) return;
     const rect = button.getBoundingClientRect();
+    const diameter = Math.max(rect.width, rect.height) * 1.7;
+    const ripple = document.createElement('span');
+    ripple.className = 'ui-ripple';
