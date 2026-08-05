@@ -49,3 +49,7 @@ $('avatar').textContent='U';
   const gs = !reduceMotion && window.gsap ? window.gsap : null;
   const canAnimate = !reduceMotion;
 
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled || !canAnimate) return;
+    const rect = button.getBoundingClientRect();
