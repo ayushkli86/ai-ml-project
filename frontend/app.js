@@ -56,3 +56,6 @@ $('avatar').textContent='U';
     const diameter = Math.max(rect.width, rect.height) * 1.7;
     const ripple = document.createElement('span');
     ripple.className = 'ui-ripple';
+    ripple.style.width = ripple.style.height = diameter + 'px';
+    ripple.style.left = (event.clientX ? event.clientX - rect.left : rect.width / 2) - diameter / 2 + 'px';
+    ripple.style.top = (event.clientY ? event.clientY - rect.top : rect.height / 2) - diameter / 2 + 'px';
