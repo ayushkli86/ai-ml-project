@@ -59,3 +59,6 @@ $('avatar').textContent='U';
     ripple.style.width = ripple.style.height = diameter + 'px';
     ripple.style.left = (event.clientX ? event.clientX - rect.left : rect.width / 2) - diameter / 2 + 'px';
     ripple.style.top = (event.clientY ? event.clientY - rect.top : rect.height / 2) - diameter / 2 + 'px';
+    button.appendChild(ripple);
+    if (gs) {
+      gs.fromTo(ripple, { scale: 0, opacity: .18 }, { scale: 1, opacity: 0, duration: .52, ease: 'power2.out', onComplete: () => ripple.remove() });
