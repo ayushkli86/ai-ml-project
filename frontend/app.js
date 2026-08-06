@@ -83,3 +83,6 @@ $('avatar').textContent='U';
       originalSwitchView(view);
       gs.fromTo(next, {opacity:0, y:10}, {opacity:1, y:0, duration:.38, ease:'power3.out', clearProps:'all'});
     }});
+  };
+
+  const originalToast = toast;
