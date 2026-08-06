@@ -80,3 +80,6 @@ $('avatar').textContent='U';
     const next = view === 'library' ? $('library-view') : $('assistant-view');
     if (current.hidden || current === next) { originalSwitchView(view); return; }
     gs.to(current, {opacity:0, y:-5, duration:.13, ease:'power1.out', onComplete:() => {
+      originalSwitchView(view);
+      gs.fromTo(next, {opacity:0, y:10}, {opacity:1, y:0, duration:.38, ease:'power3.out', clearProps:'all'});
+    }});
