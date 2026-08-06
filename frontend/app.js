@@ -62,3 +62,6 @@ $('avatar').textContent='U';
     button.appendChild(ripple);
     if (gs) {
       gs.fromTo(ripple, { scale: 0, opacity: .18 }, { scale: 1, opacity: 0, duration: .52, ease: 'power2.out', onComplete: () => ripple.remove() });
+      gs.fromTo(button, { scale: .985 }, { scale: 1, duration: .28, ease: 'back.out(2)', overwrite: true });
+    } else {
+      ripple.animate([{transform:'scale(0)',opacity:.18},{transform:'scale(1)',opacity:0}], {duration:520,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish = () => ripple.remove();
