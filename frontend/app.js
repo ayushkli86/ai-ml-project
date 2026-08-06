@@ -71,3 +71,6 @@ $('avatar').textContent='U';
   const originalSwitchView = switchView;
   switchView = function(view) {
     if (!gs) {
+      originalSwitchView(view);
+      const active = view === 'library' ? $('library-view') : $('assistant-view');
+      if (canAnimate && active.animate) active.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});
