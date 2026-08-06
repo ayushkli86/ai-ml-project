@@ -68,3 +68,6 @@ $('avatar').textContent='U';
     }
   });
 
+  const originalSwitchView = switchView;
+  switchView = function(view) {
+    if (!gs) {
