@@ -77,3 +77,6 @@ $('avatar').textContent='U';
       return;
     }
     const current = view === 'library' ? $('assistant-view') : $('library-view');
+    const next = view === 'library' ? $('library-view') : $('assistant-view');
+    if (current.hidden || current === next) { originalSwitchView(view); return; }
+    gs.to(current, {opacity:0, y:-5, duration:.13, ease:'power1.out', onComplete:() => {
