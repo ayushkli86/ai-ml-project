@@ -89,3 +89,6 @@ $('avatar').textContent='U';
   toast = function(message) {
     originalToast(message);
     const el = $('toast');
+    if (gs && el) gs.fromTo(el, {y:14, opacity:0, scale:.98}, {y:0, opacity:1, scale:1, duration:.3, ease:'power3.out', overwrite:true});
+  };
+
