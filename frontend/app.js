@@ -86,3 +86,6 @@ $('avatar').textContent='U';
   };
 
   const originalToast = toast;
+  toast = function(message) {
+    originalToast(message);
+    const el = $('toast');
