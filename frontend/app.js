@@ -92,3 +92,6 @@ $('avatar').textContent='U';
     if (gs && el) gs.fromTo(el, {y:14, opacity:0, scale:.98}, {y:0, opacity:1, scale:1, duration:.3, ease:'power3.out', overwrite:true});
   };
 
+  const list = $('documents');
+  if (list && gs) {
+    const observer = new MutationObserver(() => {
