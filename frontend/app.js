@@ -101,3 +101,6 @@ $('avatar').textContent='U';
     observer.observe(list, {childList:true});
   }
 
+  if (gs && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.addEventListener('pointerover', event => {
+      const button = event.target.closest('button:not(:disabled)');
