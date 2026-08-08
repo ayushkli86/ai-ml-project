@@ -98,3 +98,6 @@ $('avatar').textContent='U';
       const rows = list.querySelectorAll('.doc-row');
       if (rows.length) gs.fromTo(rows, {opacity:0, y:12}, {opacity:1, y:0, duration:.34, stagger:.055, ease:'power2.out', clearProps:'all'});
     });
+    observer.observe(list, {childList:true});
+  }
+
