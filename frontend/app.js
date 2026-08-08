@@ -104,3 +104,6 @@ $('avatar').textContent='U';
   if (gs && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
     document.addEventListener('pointerover', event => {
       const button = event.target.closest('button:not(:disabled)');
+      if (button && !button.contains(event.relatedTarget)) gs.to(button, {y:-1, duration:.16, ease:'power1.out', overwrite:'auto'});
+    });
+    document.addEventListener('pointerout', event => {
