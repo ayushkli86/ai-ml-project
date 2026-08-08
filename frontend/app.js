@@ -110,3 +110,5 @@ $('avatar').textContent='U';
       const button = event.target.closest('button');
       if (button && !button.contains(event.relatedTarget)) gs.to(button, {y:0, duration:.2, ease:'power1.out', overwrite:'auto'});
     });
+  }
+})();
