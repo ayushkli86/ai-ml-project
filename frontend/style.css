@@ -45,3 +45,6 @@ html,body{width:100%;min-width:320px;overflow-x:hidden}
 button{ -webkit-tap-highlight-color:transparent;touch-action:manipulation }
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #75a98580;outline-offset:3px}
 
+button{position:relative;isolation:isolate;overflow:hidden}
+.ui-ripple{position:absolute;z-index:0;pointer-events:none;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);will-change:transform,opacity}
+button>*:not(.ui-ripple){position:relative;z-index:1}
