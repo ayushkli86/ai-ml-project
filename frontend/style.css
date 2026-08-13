@@ -36,3 +36,6 @@ html{background:var(--bg)}body{background:linear-gradient(135deg,#f7f8f5,#f1f4ef
 
 html,body{width:100%;min-width:320px;overflow-x:hidden}
 .shell{width:100%;grid-template-columns:256px minmax(0,1fr);align-items:stretch;min-height:100vh}
+.sidebar{width:256px;min-width:0;height:100vh;min-height:640px;position:sticky;top:0;align-self:start;overflow-y:auto}
+.main{width:100%;min-width:0;max-width:none;margin:0;padding:0 clamp(28px,4vw,64px) 64px}
+.topbar,.page-intro,.section-head,.chat-top,.composer-inner{min-width:0}
