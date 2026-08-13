@@ -24,3 +24,6 @@ html{background:var(--bg)}body{background:linear-gradient(135deg,#f7f8f5,#f1f4ef
 @keyframes dm-drift-b{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-14px,-12px,0)}}
 @keyframes dm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes dm-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes dm-orbit-reverse{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes dm-pulse{0%,100%{box-shadow:0 0 0 0 #4a9b6b22}50%{box-shadow:0 0 0 7px #4a9b6b00}}
+@keyframes dm-message-in{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
