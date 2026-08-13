@@ -48,3 +48,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 button{position:relative;isolation:isolate;overflow:hidden}
 .ui-ripple{position:absolute;z-index:0;pointer-events:none;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);will-change:transform,opacity}
 button>*:not(.ui-ripple){position:relative;z-index:1}
+button:active{filter:brightness(.98)}
+@media(min-width:761px) and (max-width:1100px){.shell{grid-template-columns:226px minmax(0,1fr)}.sidebar{width:226px;padding-left:17px;padding-right:17px}.main{padding-left:28px;padding-right:28px}.auth-wrap{grid-template-columns:minmax(0,1fr) minmax(350px,1fr)}.auth-side{padding-left:30px;padding-right:30px}.assistant-layout{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:760px){
