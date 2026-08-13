@@ -54,3 +54,6 @@ button:active{filter:brightness(.98)}
   .shell{display:block;width:100%;min-height:100vh}
   .sidebar{position:relative;top:auto;width:100%;height:auto;min-height:62px;padding:12px 16px;display:flex;flex-direction:row;align-items:center;overflow:visible}
   .brand{flex:none}.brand-name small,.workspace-label,.sidebar-note,.online-indicator,.profile-meta{display:none}
+  .navigation{display:flex;align-items:center;gap:4px;margin-left:auto;min-width:0}.nav-item{width:auto;min-width:0;padding:9px 10px;gap:7px;white-space:nowrap}.nav-item kbd{display:none}.sidebar-footer{flex:none;margin:0 0 0 9px}.profile-row{border:0;padding:0}.profile-avatar{width:29px;height:29px}.logout{margin-left:5px}
+  .main{width:100%;max-width:none;padding:0 17px 36px}.topbar{height:60px;margin:0 0 26px;padding:0 1px}.secure-label{display:none}.top-actions{gap:0}.user-chip{font-size:0}.user-chip #user-email{display:none}
+  .page-intro{align-items:flex-start;margin-bottom:20px;gap:12px}.page-intro h1{font-size:30px}.upload-main{font-size:0;padding:10px 12px;white-space:nowrap}.upload-plus{font-size:19px}
