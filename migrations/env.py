@@ -14,3 +14,6 @@ if config.config_file_name is not None:
 
 # Use the same URL resolution as the application; escape percent signs for ConfigParser.
 database_url = get_settings().database_url.replace("%", "%%")
+config.set_main_option("sqlalchemy.url", database_url)
+target_metadata = Base.metadata
+
