@@ -11,3 +11,6 @@ from documind.db import Base  # imports all mapped tables into metadata
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
+
+# Use the same URL resolution as the application; escape percent signs for ConfigParser.
+database_url = get_settings().database_url.replace("%", "%%")
