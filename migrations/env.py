@@ -29,3 +29,6 @@ def run_migrations_offline() -> None:
         render_as_batch=url.startswith("sqlite"),
     )
     with context.begin_transaction():
+        context.run_migrations()
+
+
