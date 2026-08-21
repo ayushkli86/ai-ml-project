@@ -30,3 +30,6 @@ def upgrade() -> None:
     op.create_table('api_clients',
     sa.Column('client_id', sa.String(length=36), nullable=False),
     sa.Column('secret_hash', sa.String(length=255), nullable=False),
+    sa.Column('owner_id', sa.Integer(), nullable=False),
+    sa.Column('name', sa.String(length=120), nullable=False),
+    sa.Column('scopes', sa.String(length=255), nullable=False),
