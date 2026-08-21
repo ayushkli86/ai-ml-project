@@ -27,3 +27,6 @@ def upgrade() -> None:
     with op.batch_alter_table('users', schema=None) as batch_op:
         batch_op.create_index(batch_op.f('ix_users_email'), ['email'], unique=True)
 
+    op.create_table('api_clients',
+    sa.Column('client_id', sa.String(length=36), nullable=False),
+    sa.Column('secret_hash', sa.String(length=255), nullable=False),
