@@ -45,3 +45,6 @@ def upgrade() -> None:
     sa.Column('id', sa.String(length=36), nullable=False),
     sa.Column('owner_id', sa.Integer(), nullable=False),
     sa.Column('filename', sa.String(length=512), nullable=False),
+    sa.Column('sha256', sa.String(length=64), nullable=False),
+    sa.Column('pages', sa.Integer(), nullable=False),
+    sa.Column('chunks', sa.Integer(), nullable=False),
