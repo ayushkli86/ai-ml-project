@@ -42,3 +42,6 @@ def upgrade() -> None:
         batch_op.create_index(batch_op.f('ix_api_clients_owner_id'), ['owner_id'], unique=False)
 
     op.create_table('documents',
+    sa.Column('id', sa.String(length=36), nullable=False),
+    sa.Column('owner_id', sa.Integer(), nullable=False),
+    sa.Column('filename', sa.String(length=512), nullable=False),
