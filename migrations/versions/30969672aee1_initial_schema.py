@@ -63,3 +63,6 @@ def upgrade() -> None:
     sa.Column('jti', sa.String(length=36), nullable=False),
     sa.Column('family', sa.String(length=36), nullable=False),
     sa.Column('user_id', sa.Integer(), nullable=False),
+    sa.Column('used', sa.Boolean(), nullable=False),
+    sa.Column('revoked', sa.Boolean(), nullable=False),
+    sa.Column('expires_at', sa.DateTime(timezone=True), nullable=False),
