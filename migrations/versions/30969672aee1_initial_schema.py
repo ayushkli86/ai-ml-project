@@ -57,3 +57,6 @@ def upgrade() -> None:
     )
     with op.batch_alter_table('documents', schema=None) as batch_op:
         batch_op.create_index('ix_documents_owner_created', ['owner_id', 'created_at'], unique=False)
+        batch_op.create_index('ix_documents_owner_sha', ['owner_id', 'sha256'], unique=False)
+
+    op.create_table('refresh_tokens',
