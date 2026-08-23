@@ -48,3 +48,6 @@ def upgrade() -> None:
     sa.Column('sha256', sa.String(length=64), nullable=False),
     sa.Column('pages', sa.Integer(), nullable=False),
     sa.Column('chunks', sa.Integer(), nullable=False),
+    sa.Column('status', sa.String(length=16), nullable=False),
+    sa.Column('error', sa.String(length=1024), nullable=True),
+    sa.Column('callback_url', sa.String(length=2048), nullable=True),
