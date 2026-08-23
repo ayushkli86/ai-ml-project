@@ -60,3 +60,6 @@ def upgrade() -> None:
         batch_op.create_index('ix_documents_owner_sha', ['owner_id', 'sha256'], unique=False)
 
     op.create_table('refresh_tokens',
+    sa.Column('jti', sa.String(length=36), nullable=False),
+    sa.Column('family', sa.String(length=36), nullable=False),
+    sa.Column('user_id', sa.Integer(), nullable=False),
