@@ -66,3 +66,6 @@ def upgrade() -> None:
     sa.Column('used', sa.Boolean(), nullable=False),
     sa.Column('revoked', sa.Boolean(), nullable=False),
     sa.Column('expires_at', sa.DateTime(timezone=True), nullable=False),
+    sa.ForeignKeyConstraint(['user_id'], ['users.id'], ),
+    sa.PrimaryKeyConstraint('jti')
+    )
