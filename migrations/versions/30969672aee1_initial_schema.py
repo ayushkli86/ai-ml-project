@@ -81,3 +81,6 @@ def downgrade() -> None:
     with op.batch_alter_table('refresh_tokens', schema=None) as batch_op:
         batch_op.drop_index(batch_op.f('ix_refresh_tokens_user_id'))
         batch_op.drop_index(batch_op.f('ix_refresh_tokens_family'))
+
+    op.drop_table('refresh_tokens')
+    with op.batch_alter_table('documents', schema=None) as batch_op:
