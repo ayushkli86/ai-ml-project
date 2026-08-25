@@ -84,3 +84,6 @@ def downgrade() -> None:
 
     op.drop_table('refresh_tokens')
     with op.batch_alter_table('documents', schema=None) as batch_op:
+        batch_op.drop_index('ix_documents_owner_sha')
+        batch_op.drop_index('ix_documents_owner_created')
+
