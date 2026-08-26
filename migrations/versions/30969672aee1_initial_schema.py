@@ -93,3 +93,6 @@ def downgrade() -> None:
 
     op.drop_table('api_clients')
     with op.batch_alter_table('users', schema=None) as batch_op:
+        batch_op.drop_index(batch_op.f('ix_users_email'))
+
+    op.drop_table('users')
