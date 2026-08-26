@@ -96,3 +96,4 @@ def downgrade() -> None:
         batch_op.drop_index(batch_op.f('ix_users_email'))
 
     op.drop_table('users')
+    # ### end Alembic commands ###
