@@ -3,3 +3,6 @@ uvicorn[standard]>=0.30
 python-multipart>=0.0.9
 sqlalchemy>=2.0
 alembic>=1.13           # explicit schema migrations; existing DBs must be baselined before first upgrade
+psycopg[binary]>=3.1      # Postgres driver (used when DOCUMIND_DATABASE_URL=postgresql+psycopg://...)
+pydantic>=2.7
+pyjwt>=2.8
