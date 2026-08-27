@@ -1,3 +1,6 @@
 """Small controlled benchmark for the optional cross-encoder.
 
 Run after installing requirements-rerank.txt:
+    RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2 .venv/bin/python scripts/benchmark_reranker.py
+
+This is a smoke benchmark, not a substitute for evaluating a representative corpus.
