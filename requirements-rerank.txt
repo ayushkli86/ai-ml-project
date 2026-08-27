@@ -1,0 +1,3 @@
+# Optional: enables RERANKER=cross-encoder (downloads a model on first use; pulls in PyTorch).
+# Keep the major version bounded until the project is revalidated against a newer API.
+sentence-transformers>=3.0,<7.0
