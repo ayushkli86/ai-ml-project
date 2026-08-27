@@ -12,3 +12,6 @@ tenacity>=8.2
 chromadb>=1.0
 pypdf>=4.2
 redis>=5.0                # shared rate limit / cache / idempotency / queue backend
+rq>=1.16                  # background job queue (python -m documind.worker)
+prometheus-client>=0.20
+# OCR for scanned PDFs (also needs the tesseract-ocr system package)
