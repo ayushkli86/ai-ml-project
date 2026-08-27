@@ -9,3 +9,6 @@ pyjwt>=2.8
 httpx>=0.27
 httpcore>=1.0,<2.0       # custom pinned-DNS transport for SSRF-safe webhooks
 tenacity>=8.2
+chromadb>=1.0
+pypdf>=4.2
+redis>=5.0                # shared rate limit / cache / idempotency / queue backend
