@@ -15,3 +15,6 @@ redis>=5.0                # shared rate limit / cache / idempotency / queue back
 rq>=1.16                  # background job queue (python -m documind.worker)
 prometheus-client>=0.20
 # OCR for scanned PDFs (also needs the tesseract-ocr system package)
+pytesseract>=0.3.10
+pypdfium2>=4.30
+pillow>=10.1
