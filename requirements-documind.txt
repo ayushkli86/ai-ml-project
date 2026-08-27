@@ -6,3 +6,6 @@ alembic>=1.13           # explicit schema migrations; existing DBs must be basel
 psycopg[binary]>=3.1      # Postgres driver (used when DOCUMIND_DATABASE_URL=postgresql+psycopg://...)
 pydantic>=2.7
 pyjwt>=2.8
+httpx>=0.27
+httpcore>=1.0,<2.0       # custom pinned-DNS transport for SSRF-safe webhooks
+tenacity>=8.2
