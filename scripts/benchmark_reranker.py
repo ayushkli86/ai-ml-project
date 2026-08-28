@@ -31,3 +31,6 @@ CASES = [
     (
         "How do I reset my password?",
         "Open account recovery, enter your email, and follow the password reset link.",
+        "Orders are normally dispatched within two business days.",
+    ),
+    (
