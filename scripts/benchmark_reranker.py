@@ -37,3 +37,6 @@ CASES = [
         "Is there a cancellation fee?",
         "A cancellation fee of 10 percent applies after confirmation.",
         "The product includes a twelve-month limited warranty.",
+    ),
+    (
+        "When is the invoice payment due?",
