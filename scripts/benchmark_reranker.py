@@ -25,3 +25,6 @@ from documind.vectorstore import Hit
 CASES = [
     (
         "What is the warranty period?",
+        "The product is covered by a two-year manufacturing warranty.",
+        "Personal information is retained only as long as necessary.",
+    ),
