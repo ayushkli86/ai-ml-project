@@ -28,3 +28,6 @@ CASES = [
         "The product is covered by a two-year manufacturing warranty.",
         "Personal information is retained only as long as necessary.",
     ),
+    (
+        "How do I reset my password?",
+        "Open account recovery, enter your email, and follow the password reset link.",
