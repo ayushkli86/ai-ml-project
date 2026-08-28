@@ -22,3 +22,6 @@ from documind.retrieval import rerank
 from documind.vectorstore import Hit
 
 
+CASES = [
+    (
+        "What is the warranty period?",
