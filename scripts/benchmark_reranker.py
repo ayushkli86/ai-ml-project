@@ -43,3 +43,6 @@ CASES = [
         "Payment is due within 30 calendar days from the invoice date.",
         "Customer account data is encrypted at rest.",
     ),
+    (
+        "How long does delivery take?",
+        "Delivery usually takes three to five business days after dispatch.",
