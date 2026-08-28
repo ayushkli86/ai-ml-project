@@ -34,3 +34,6 @@ CASES = [
         "Orders are normally dispatched within two business days.",
     ),
     (
+        "Is there a cancellation fee?",
+        "A cancellation fee of 10 percent applies after confirmation.",
+        "The product includes a twelve-month limited warranty.",
