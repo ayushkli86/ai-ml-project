@@ -58,3 +58,6 @@ def make_hit(index: int, text: str) -> Hit:
         page=1,
         chunk_index=index,
         text=text,
+        score=0.0,
+    )
+
