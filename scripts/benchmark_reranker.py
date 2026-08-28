@@ -61,3 +61,6 @@ def make_hit(index: int, text: str) -> Hit:
         score=0.0,
     )
 
+
+def main() -> None:
+    model_name = os.getenv(
