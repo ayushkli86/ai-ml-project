@@ -52,3 +52,6 @@ CASES = [
 
 
 def make_hit(index: int, text: str) -> Hit:
+    return Hit(
+        doc_id=f"benchmark-{index}",
+        filename="benchmark.pdf",
