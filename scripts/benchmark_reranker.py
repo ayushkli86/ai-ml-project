@@ -40,3 +40,6 @@ CASES = [
     ),
     (
         "When is the invoice payment due?",
+        "Payment is due within 30 calendar days from the invoice date.",
+        "Customer account data is encrypted at rest.",
+    ),
