@@ -49,3 +49,6 @@ CASES = [
         "You can pay by card, bank transfer, or cash.",
     ),
 ]
+
+
+def make_hit(index: int, text: str) -> Hit:
