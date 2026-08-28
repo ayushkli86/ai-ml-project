@@ -46,3 +46,6 @@ CASES = [
     (
         "How long does delivery take?",
         "Delivery usually takes three to five business days after dispatch.",
+        "You can pay by card, bank transfer, or cash.",
+    ),
+]
