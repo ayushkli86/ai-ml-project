@@ -79,3 +79,6 @@ def main() -> None:
         candidates = [make_hit(index * 2, negative), make_hit(index * 2 + 1, positive)]
         started = time.perf_counter()
         ranked = rerank(question, candidates)
+        elapsed = time.perf_counter() - started
+        latencies.append(elapsed)
+        passed = ranked[0].text == positive
