@@ -64,3 +64,6 @@ def make_hit(index: int, text: str) -> Hit:
 
 def main() -> None:
     model_name = os.getenv(
+        "RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    )
+    print(f"Model: {model_name}")
