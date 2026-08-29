@@ -67,3 +67,6 @@ def main() -> None:
         "RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2"
     )
     print(f"Model: {model_name}")
+    print(f"Device: {'cuda' if torch.cuda.is_available() else 'cpu'}")
+
+    # Load and warm up once so per-query measurements exclude model initialisation.
