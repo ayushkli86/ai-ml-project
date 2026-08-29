@@ -82,3 +82,6 @@ def main() -> None:
         elapsed = time.perf_counter() - started
         latencies.append(elapsed)
         passed = ranked[0].text == positive
+        correct += int(passed)
+        print(
+            f"{index}. top1={'PASS' if passed else 'FAIL'} "
