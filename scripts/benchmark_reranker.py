@@ -76,3 +76,6 @@ def main() -> None:
     latencies: list[float] = []
     correct = 0
     for index, (question, positive, negative) in enumerate(CASES, 1):
+        candidates = [make_hit(index * 2, negative), make_hit(index * 2 + 1, positive)]
+        started = time.perf_counter()
+        ranked = rerank(question, candidates)
