@@ -70,3 +70,6 @@ def main() -> None:
     print(f"Device: {'cuda' if torch.cuda.is_available() else 'cpu'}")
 
     # Load and warm up once so per-query measurements exclude model initialisation.
+    warm_question, positive, negative = CASES[0]
+    rerank(warm_question, [make_hit(0, negative), make_hit(1, positive)])
+
