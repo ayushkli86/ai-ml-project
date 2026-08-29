@@ -73,3 +73,6 @@ def main() -> None:
     warm_question, positive, negative = CASES[0]
     rerank(warm_question, [make_hit(0, negative), make_hit(1, positive)])
 
+    latencies: list[float] = []
+    correct = 0
+    for index, (question, positive, negative) in enumerate(CASES, 1):
