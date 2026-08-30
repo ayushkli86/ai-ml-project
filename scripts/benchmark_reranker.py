@@ -85,3 +85,6 @@ def main() -> None:
         correct += int(passed)
         print(
             f"{index}. top1={'PASS' if passed else 'FAIL'} "
+            f"latency={elapsed * 1000:.1f} ms "
+            f"scores={[round(hit.score, 4) for hit in ranked]}"
+        )
