@@ -94,3 +94,6 @@ def main() -> None:
     print(f"Mean warm latency: {statistics.mean(latencies) * 1000:.1f} ms")
     print(f"P95 warm latency: {sorted(latencies)[p95_index] * 1000:.1f} ms")
 
+
+if __name__ == "__main__":
+    main()
