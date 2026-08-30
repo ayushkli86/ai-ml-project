@@ -88,3 +88,6 @@ def main() -> None:
             f"latency={elapsed * 1000:.1f} ms "
             f"scores={[round(hit.score, 4) for hit in ranked]}"
         )
+
+    p95_index = min(len(latencies) - 1, math.ceil(0.95 * len(latencies)) - 1)
+    print(f"Recall@1: {correct}/{len(CASES)} ({correct / len(CASES):.0%})")
