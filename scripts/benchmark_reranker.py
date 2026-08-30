@@ -91,3 +91,6 @@ def main() -> None:
 
     p95_index = min(len(latencies) - 1, math.ceil(0.95 * len(latencies)) - 1)
     print(f"Recall@1: {correct}/{len(CASES)} ({correct / len(CASES):.0%})")
+    print(f"Mean warm latency: {statistics.mean(latencies) * 1000:.1f} ms")
+    print(f"P95 warm latency: {sorted(latencies)[p95_index] * 1000:.1f} ms")
+
