@@ -5,3 +5,6 @@
 
 Uploads a 3-page PDF, waits for ingestion, then asks a question phrased WITHOUT the document's key words, so
 only semantic (embedding) search can find the right page. Exits non-zero if any check fails.
+"""
+import json
+import sys
