@@ -8,3 +8,6 @@ only semantic (embedding) search can find the right page. Exits non-zero if any 
 """
 import json
 import sys
+import time
+import uuid
+from pathlib import Path
