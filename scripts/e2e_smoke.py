@@ -14,3 +14,6 @@ from pathlib import Path
 
 import httpx
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tests"))
+from conftest import make_pdf  # noqa: E402  (hand-built PDF generator, no extra dependency)
+
