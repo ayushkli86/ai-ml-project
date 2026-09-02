@@ -17,3 +17,6 @@ import httpx
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tests"))
 from conftest import make_pdf  # noqa: E402  (hand-built PDF generator, no extra dependency)
 
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000").rstrip("/")
+PAGES = [
+    "Refund policy. Customers may return any product within 30 days of delivery for a full refund. "
