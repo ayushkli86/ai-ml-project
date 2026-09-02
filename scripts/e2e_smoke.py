@@ -20,3 +20,6 @@ from conftest import make_pdf  # noqa: E402  (hand-built PDF generator, no extra
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8000").rstrip("/")
 PAGES = [
     "Refund policy. Customers may return any product within 30 days of delivery for a full refund. "
+    "Items must be unused and in their original packaging.",
+    "Shipping. Orders are dispatched within two business days. Standard delivery takes five to seven days, "
+    "express delivery takes two days.",
