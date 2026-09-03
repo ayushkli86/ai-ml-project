@@ -29,3 +29,7 @@ failures: list[str] = []
 
 
 def check(ok: bool, label: str) -> None:
+    print(("  PASS  " if ok else "  FAIL  ") + label)
+    if not ok:
+        failures.append(label)
+
