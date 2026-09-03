@@ -33,3 +33,6 @@ def check(ok: bool, label: str) -> None:
     if not ok:
         failures.append(label)
 
+
+with httpx.Client(base_url=BASE, timeout=300) as c:
+    print(f"server: {c.get('/health').json()}  ready: {c.get('/ready').json()['status']}")
