@@ -23,3 +23,6 @@ PAGES = [
     "Items must be unused and in their original packaging.",
     "Shipping. Orders are dispatched within two business days. Standard delivery takes five to seven days, "
     "express delivery takes two days.",
+    "Warranty. All devices carry a twelve month limited warranty covering manufacturing defects only.",
+]
+failures: list[str] = []
