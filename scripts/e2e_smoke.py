@@ -26,3 +26,6 @@ PAGES = [
     "Warranty. All devices carry a twelve month limited warranty covering manufacturing defects only.",
 ]
 failures: list[str] = []
+
+
+def check(ok: bool, label: str) -> None:
