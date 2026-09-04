@@ -42,3 +42,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
     r = c.post("/documents", headers=h, files={"file": ("shop-policies.pdf", make_pdf(PAGES), "application/pdf")})
     doc = r.json()
     print(f"uploaded: {doc}")
+    started = time.time()
+    while doc["status"] == "processing" and time.time() - started < 180:
+        time.sleep(1)
