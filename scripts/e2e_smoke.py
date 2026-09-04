@@ -39,3 +39,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
     tokens = c.post("/auth/register", json={"email": f"e2e-{uuid.uuid4().hex[:8]}@example.com", "password": "password123"}).json()
     h = {"Authorization": f"Bearer {tokens['access_token']}"}
 
+    r = c.post("/documents", headers=h, files={"file": ("shop-policies.pdf", make_pdf(PAGES), "application/pdf")})
+    doc = r.json()
+    print(f"uploaded: {doc}")
