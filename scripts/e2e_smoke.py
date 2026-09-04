@@ -48,3 +48,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
         doc = c.get(f"/documents/{doc['id']}", headers=h).json()
     check(doc["status"] == "ready" and doc["pages"] == 3, f"ingested 3 pages in {time.time() - started:.1f}s ({doc['status']})")
 
+    # paraphrase: shares no content words with the source sentence ("return"/"refund"/"30 days")
+    question = "How much time do shoppers get to send an item back and get their money returned?"
+    print(f"\nQ: {question}")
