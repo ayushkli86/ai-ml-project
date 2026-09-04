@@ -54,3 +54,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
     sources, text = [], ""
     with c.stream("POST", "/query/stream", headers=h, json={"question": question}) as resp:
         first_token_at = None
+        for line in resp.iter_lines():
+            if not line.startswith("data:"):
+                continue
