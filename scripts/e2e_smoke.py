@@ -45,3 +45,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
     started = time.time()
     while doc["status"] == "processing" and time.time() - started < 180:
         time.sleep(1)
+        doc = c.get(f"/documents/{doc['id']}", headers=h).json()
+    check(doc["status"] == "ready" and doc["pages"] == 3, f"ingested 3 pages in {time.time() - started:.1f}s ({doc['status']})")
+
