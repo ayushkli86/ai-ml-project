@@ -51,3 +51,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
     # paraphrase: shares no content words with the source sentence ("return"/"refund"/"30 days")
     question = "How much time do shoppers get to send an item back and get their money returned?"
     print(f"\nQ: {question}")
+    sources, text = [], ""
+    with c.stream("POST", "/query/stream", headers=h, json={"question": question}) as resp:
+        first_token_at = None
