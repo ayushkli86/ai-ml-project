@@ -60,3 +60,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
             ev = json.loads(line[5:])
             if ev["type"] == "sources":
                 sources = ev["sources"]
+                print("sources:", [(s["filename"], s["page"], s["score"], s["vector_score"], s["bm25_score"]) for s in sources])
+            elif ev["type"] == "token":
+                first_token_at = first_token_at or time.time()
