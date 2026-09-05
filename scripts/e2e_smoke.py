@@ -57,3 +57,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
         for line in resp.iter_lines():
             if not line.startswith("data:"):
                 continue
+            ev = json.loads(line[5:])
+            if ev["type"] == "sources":
+                sources = ev["sources"]
