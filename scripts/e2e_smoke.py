@@ -63,3 +63,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
                 print("sources:", [(s["filename"], s["page"], s["score"], s["vector_score"], s["bm25_score"]) for s in sources])
             elif ev["type"] == "token":
                 first_token_at = first_token_at or time.time()
+                text += ev["text"]
+            elif ev["type"] == "error":
+                failures.append(ev["message"])
