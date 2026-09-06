@@ -69,3 +69,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
     print(f"A: {text.strip()}\n")
 
     check(bool(sources) and sources[0]["page"] == 1, "semantic search ranks the refund page first (paraphrased question)")
+    check("30" in text, "answer states the 30-day window")
+    check("[1]" in text, "answer cites its source inline as [1]")
+
