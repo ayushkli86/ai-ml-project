@@ -78,3 +78,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
           "unrelated question retrieves nothing and the LLM is not called")
 
     c.delete(f"/documents/{doc['id']}", headers=h)
+
+print("\nRESULT:", "ALL CHECKS PASSED" if not failures else f"{len(failures)} FAILED: {failures}")
+sys.exit(1 if failures else 0)
