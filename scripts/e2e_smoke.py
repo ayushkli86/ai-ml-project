@@ -72,3 +72,6 @@ with httpx.Client(base_url=BASE, timeout=300) as c:
     check("30" in text, "answer states the 30-day window")
     check("[1]" in text, "answer cites its source inline as [1]")
 
+    off_topic = c.post("/query", headers=h, json={"question": "What is the capital of Australia?"}).json()
+    print(f"off-topic -> sources={len(off_topic['sources'])} answer={off_topic['answer'][:90]!r}")
+    check(not off_topic["sources"] and "could not find" in off_topic["answer"].lower(),
