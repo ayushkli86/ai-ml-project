@@ -7,3 +7,6 @@ Usage:
 Uses temporary SQLite and Chroma storage plus hash embeddings. It never connects
 to the application's configured database or persistent document storage.
 """
+from __future__ import annotations
+
+import multiprocessing
