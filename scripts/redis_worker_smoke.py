@@ -4,3 +4,6 @@
 Usage:
   REDIS_URL=redis://127.0.0.1:6379/15 .venv/bin/python scripts/redis_worker_smoke.py
 
+Uses temporary SQLite and Chroma storage plus hash embeddings. It never connects
+to the application's configured database or persistent document storage.
+"""
