@@ -25,3 +25,6 @@ sys.path.insert(0, str(ROOT / "tests"))
 from conftest import make_pdf  # noqa: E402
 
 
+def fail_once(redis_url: str, key: str) -> int:
+    """Importable RQ probe: fail on first run, succeed on the retry."""
+    from redis import Redis
