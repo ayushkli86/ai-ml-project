@@ -31,3 +31,6 @@ def fail_once(redis_url: str, key: str) -> int:
 
     attempts = Redis.from_url(redis_url).incr(key)
     if attempts == 1:
+        raise RuntimeError("intentional first-attempt failure for retry smoke test")
+    return int(attempts)
+
