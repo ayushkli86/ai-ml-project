@@ -37,3 +37,6 @@ def fail_once(redis_url: str, key: str) -> int:
 
 def crash_once(redis_url: str, counter_key: str, pid_key: str) -> int:
     """Record the RQ workhorse PID, hang on attempt one, and finish on retry."""
+    from redis import Redis
+
+    conn = Redis.from_url(redis_url)
