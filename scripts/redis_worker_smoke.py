@@ -58,3 +58,6 @@ def run_crash_probe_worker(redis_url: str) -> None:
 
 
 def main() -> int:
+    redis_url = os.getenv("REDIS_URL")
+    if not redis_url:
+        raise SystemExit("Set REDIS_URL to a disposable Redis database (for example redis://127.0.0.1:6379/15).")
