@@ -64,3 +64,6 @@ def main() -> int:
 
     with tempfile.TemporaryDirectory(prefix="documind-redis-smoke-") as tmp:
         os.environ.update({
+            "DOCUMIND_DATA_DIR": tmp,
+            "DOCUMIND_DATABASE_URL": "",
+            "JWT_SECRET": uuid.uuid4().hex + uuid.uuid4().hex,
