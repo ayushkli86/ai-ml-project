@@ -43,3 +43,6 @@ def crash_once(redis_url: str, counter_key: str, pid_key: str) -> int:
     attempt = int(conn.incr(counter_key))
     conn.set(pid_key, str(os.getpid()))
     if attempt == 1:
+        time.sleep(60)
+    return attempt
+
