@@ -34,3 +34,6 @@ def fail_once(redis_url: str, key: str) -> int:
         raise RuntimeError("intentional first-attempt failure for retry smoke test")
     return int(attempts)
 
+
+def crash_once(redis_url: str, counter_key: str, pid_key: str) -> int:
+    """Record the RQ workhorse PID, hang on attempt one, and finish on retry."""
