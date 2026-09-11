@@ -55,3 +55,6 @@ def run_crash_probe_worker(redis_url: str) -> None:
     conn = Redis.from_url(redis_url)
     queue = Queue("documind-crash-probe", connection=conn)
     Worker([queue], connection=conn).work(with_scheduler=True, max_idle_time=8)
+
+
+def main() -> int:
