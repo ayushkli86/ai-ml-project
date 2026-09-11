@@ -40,3 +40,6 @@ def crash_once(redis_url: str, counter_key: str, pid_key: str) -> int:
     from redis import Redis
 
     conn = Redis.from_url(redis_url)
+    attempt = int(conn.incr(counter_key))
+    conn.set(pid_key, str(os.getpid()))
+    if attempt == 1:
