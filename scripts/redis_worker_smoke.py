@@ -49,3 +49,6 @@ def crash_once(redis_url: str, counter_key: str, pid_key: str) -> int:
 
 def run_crash_probe_worker(redis_url: str) -> None:
     """Separate worker process so the smoke test can SIGKILL its workhorse."""
+    from redis import Redis
+    from rq import Queue, Worker
+
