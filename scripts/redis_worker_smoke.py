@@ -61,3 +61,6 @@ def main() -> int:
     redis_url = os.getenv("REDIS_URL")
     if not redis_url:
         raise SystemExit("Set REDIS_URL to a disposable Redis database (for example redis://127.0.0.1:6379/15).")
+
+    with tempfile.TemporaryDirectory(prefix="documind-redis-smoke-") as tmp:
+        os.environ.update({
