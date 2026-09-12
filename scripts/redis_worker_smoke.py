@@ -67,3 +67,6 @@ def main() -> int:
             "DOCUMIND_DATA_DIR": tmp,
             "DOCUMIND_DATABASE_URL": "",
             "JWT_SECRET": uuid.uuid4().hex + uuid.uuid4().hex,
+            "REDIS_URL": redis_url,
+            "QUEUE_SYNC": "false",
+            "EMBEDDING_PROVIDER": "hash",
