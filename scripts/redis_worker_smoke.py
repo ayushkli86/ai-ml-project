@@ -76,3 +76,6 @@ def main() -> int:
         })
 
         # The app caches settings, DB engines and providers at import time.
+        for name in list(sys.modules):
+            if name.startswith("documind"):
+                del sys.modules[name]
