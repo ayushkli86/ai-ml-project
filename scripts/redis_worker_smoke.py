@@ -73,3 +73,6 @@ def main() -> int:
             "LLM_PROVIDER": "extractive",
             "MIN_SCORE": "0.05",
             "RATE_LIMIT_PER_MIN": "1000",
+        })
+
+        # The app caches settings, DB engines and providers at import time.
