@@ -70,3 +70,6 @@ def main() -> int:
             "REDIS_URL": redis_url,
             "QUEUE_SYNC": "false",
             "EMBEDDING_PROVIDER": "hash",
+            "LLM_PROVIDER": "extractive",
+            "MIN_SCORE": "0.05",
+            "RATE_LIMIT_PER_MIN": "1000",
