@@ -82,3 +82,6 @@ def main() -> int:
 
         from fastapi.testclient import TestClient
         from redis import Redis
+        from rq import Queue, Retry, SimpleWorker, Worker
+        from rq.job import Job
+        from documind.main import app
