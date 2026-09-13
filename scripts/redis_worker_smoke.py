@@ -85,3 +85,6 @@ def main() -> int:
         from rq import Queue, Retry, SimpleWorker, Worker
         from rq.job import Job
         from documind.main import app
+
+        conn = Redis.from_url(redis_url)
+        try:
