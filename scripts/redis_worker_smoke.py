@@ -79,3 +79,6 @@ def main() -> int:
         for name in list(sys.modules):
             if name.startswith("documind"):
                 del sys.modules[name]
+
+        from fastapi.testclient import TestClient
+        from redis import Redis
