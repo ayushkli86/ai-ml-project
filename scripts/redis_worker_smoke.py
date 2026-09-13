@@ -88,3 +88,6 @@ def main() -> int:
 
         conn = Redis.from_url(redis_url)
         try:
+            conn.ping()
+            with TestClient(app) as client:
+                ready = client.get("/ready")
