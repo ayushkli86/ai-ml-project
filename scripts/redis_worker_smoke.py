@@ -91,3 +91,7 @@ def main() -> int:
             conn.ping()
             with TestClient(app) as client:
                 ready = client.get("/ready")
+                assert ready.status_code == 200, ready.text
+                assert ready.json()["checks"].get("redis") == "ok", ready.text
+                print("PASS Redis dependency readiness")
+
