@@ -101,3 +101,6 @@ def main() -> int:
                     json={"email": email, "password": "temporary-smoke-password"},
                 )
                 assert registered.status_code == 201, registered.text
+                headers = {"Authorization": f"Bearer {registered.json()['access_token']}"}
+
+                pdf = make_pdf([
