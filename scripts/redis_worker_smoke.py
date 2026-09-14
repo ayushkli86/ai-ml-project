@@ -95,3 +95,6 @@ def main() -> int:
                 assert ready.json()["checks"].get("redis") == "ok", ready.text
                 print("PASS Redis dependency readiness")
 
+                email = f"redis-smoke-{uuid.uuid4().hex[:12]}@example.test"
+                registered = client.post(
+                    "/auth/register",
