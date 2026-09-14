@@ -107,3 +107,6 @@ def main() -> int:
                     "Warranty policy. Manufacturing defects are covered for 24 months after purchase.",
                     "Returns policy. Unused items may be returned within 21 days of delivery.",
                 ])
+                upload = client.post(
+                    "/documents",
+                    headers=headers,
