@@ -98,3 +98,6 @@ def main() -> int:
                 email = f"redis-smoke-{uuid.uuid4().hex[:12]}@example.test"
                 registered = client.post(
                     "/auth/register",
+                    json={"email": email, "password": "temporary-smoke-password"},
+                )
+                assert registered.status_code == 201, registered.text
