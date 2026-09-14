@@ -104,3 +104,6 @@ def main() -> int:
                 headers = {"Authorization": f"Bearer {registered.json()['access_token']}"}
 
                 pdf = make_pdf([
+                    "Warranty policy. Manufacturing defects are covered for 24 months after purchase.",
+                    "Returns policy. Unused items may be returned within 21 days of delivery.",
+                ])
