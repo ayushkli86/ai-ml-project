@@ -119,3 +119,6 @@ def main() -> int:
                 queue = Queue("documind", connection=conn)
                 assert queue.count == 1, f"Expected one queued job, found {queue.count}"
                 print("PASS API enqueued ingestion asynchronously in Redis")
+
+                SimpleWorker([queue], connection=conn).work(burst=True)
+                deadline = time.monotonic() + 20
