@@ -128,3 +128,6 @@ def main() -> int:
                         break
                     time.sleep(0.1)
                 assert doc["status"] == "ready", doc
+                assert doc["pages"] == 2 and doc["chunks"] >= 2, doc
+                print(f"PASS RQ worker ingested PDF ({doc['pages']} pages, {doc['chunks']} chunks)")
+
