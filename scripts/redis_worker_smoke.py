@@ -110,3 +110,6 @@ def main() -> int:
                 upload = client.post(
                     "/documents",
                     headers=headers,
+                    files={"file": ("redis-worker-check.pdf", pdf, "application/pdf")},
+                )
+                assert upload.status_code == 202, upload.text
