@@ -125,3 +125,6 @@ def main() -> int:
                 while time.monotonic() < deadline:
                     doc = client.get(f"/documents/{doc['id']}", headers=headers).json()
                     if doc["status"] != "processing":
+                        break
+                    time.sleep(0.1)
+                assert doc["status"] == "ready", doc
