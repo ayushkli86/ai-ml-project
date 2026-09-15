@@ -122,3 +122,6 @@ def main() -> int:
 
                 SimpleWorker([queue], connection=conn).work(burst=True)
                 deadline = time.monotonic() + 20
+                while time.monotonic() < deadline:
+                    doc = client.get(f"/documents/{doc['id']}", headers=headers).json()
+                    if doc["status"] != "processing":
