@@ -113,3 +113,6 @@ def main() -> int:
                     files={"file": ("redis-worker-check.pdf", pdf, "application/pdf")},
                 )
                 assert upload.status_code == 202, upload.text
+                doc = upload.json()
+                assert doc["status"] == "processing", doc
+
