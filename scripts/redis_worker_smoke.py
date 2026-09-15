@@ -116,3 +116,6 @@ def main() -> int:
                 doc = upload.json()
                 assert doc["status"] == "processing", doc
 
+                queue = Queue("documind", connection=conn)
+                assert queue.count == 1, f"Expected one queued job, found {queue.count}"
+                print("PASS API enqueued ingestion asynchronously in Redis")
