@@ -137,3 +137,7 @@ def main() -> int:
                     json={"question": "How long are manufacturing defects covered?"},
                 )
                 assert result.status_code == 200, result.text
+                answer = result.json()
+                assert answer["sources"], answer
+                assert "24 months" in answer["answer"].lower(), answer
+                print("PASS retrieval returned a grounded answer with citations")
