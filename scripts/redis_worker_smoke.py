@@ -131,3 +131,6 @@ def main() -> int:
                 assert doc["pages"] == 2 and doc["chunks"] >= 2, doc
                 print(f"PASS RQ worker ingested PDF ({doc['pages']} pages, {doc['chunks']} chunks)")
 
+                result = client.post(
+                    "/query",
+                    headers=headers,
