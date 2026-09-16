@@ -134,3 +134,6 @@ def main() -> int:
                 result = client.post(
                     "/query",
                     headers=headers,
+                    json={"question": "How long are manufacturing defects covered?"},
+                )
+                assert result.status_code == 200, result.text
