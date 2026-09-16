@@ -141,3 +141,6 @@ def main() -> int:
                 assert answer["sources"], answer
                 assert "24 months" in answer["answer"].lower(), answer
                 print("PASS retrieval returned a grounded answer with citations")
+
+            # Verify delayed retry after an ordinary task exception.
+            retry_key = f"documind-retry-smoke:{uuid.uuid4().hex}"
