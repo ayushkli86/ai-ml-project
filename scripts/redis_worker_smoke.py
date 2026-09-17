@@ -147,3 +147,6 @@ def main() -> int:
             retry_queue = Queue("documind-retry-smoke", connection=conn)
             retry_job = retry_queue.enqueue(
                 "scripts.redis_worker_smoke.fail_once",
+                redis_url,
+                retry_key,
+                retry=Retry(max=1, interval=[1]),
