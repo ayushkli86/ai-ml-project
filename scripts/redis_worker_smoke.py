@@ -150,3 +150,6 @@ def main() -> int:
                 redis_url,
                 retry_key,
                 retry=Retry(max=1, interval=[1]),
+                result_ttl=60,
+            )
+            Worker([retry_queue], connection=conn).work(with_scheduler=True, max_idle_time=5)
