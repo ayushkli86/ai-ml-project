@@ -144,3 +144,6 @@ def main() -> int:
 
             # Verify delayed retry after an ordinary task exception.
             retry_key = f"documind-retry-smoke:{uuid.uuid4().hex}"
+            retry_queue = Queue("documind-retry-smoke", connection=conn)
+            retry_job = retry_queue.enqueue(
+                "scripts.redis_worker_smoke.fail_once",
