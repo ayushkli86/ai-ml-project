@@ -156,3 +156,6 @@ def main() -> int:
             retry_job.refresh()
             assert retry_job.is_finished and retry_job.result == 2 and conn.get(retry_key) == b"2"
             print("PASS RQ scheduler promoted and completed a delayed retry")
+
+            # Verify retry when the actual RQ workhorse process is killed.
+            counter_key = f"documind-crash-counter:{uuid.uuid4().hex}"
