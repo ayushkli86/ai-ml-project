@@ -159,3 +159,6 @@ def main() -> int:
 
             # Verify retry when the actual RQ workhorse process is killed.
             counter_key = f"documind-crash-counter:{uuid.uuid4().hex}"
+            pid_key = f"documind-crash-pid:{uuid.uuid4().hex}"
+            crash_queue = Queue("documind-crash-probe", connection=conn)
+            crash_job = crash_queue.enqueue(
