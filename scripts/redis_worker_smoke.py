@@ -153,3 +153,6 @@ def main() -> int:
                 result_ttl=60,
             )
             Worker([retry_queue], connection=conn).work(with_scheduler=True, max_idle_time=5)
+            retry_job.refresh()
+            assert retry_job.is_finished and retry_job.result == 2 and conn.get(retry_key) == b"2"
+            print("PASS RQ scheduler promoted and completed a delayed retry")
