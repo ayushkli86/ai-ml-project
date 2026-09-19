@@ -174,3 +174,6 @@ def main() -> int:
                 args=(redis_url,),
             )
             worker_process.start()
+            try:
+                deadline = time.monotonic() + 15
+                while time.monotonic() < deadline and not conn.exists(pid_key):
