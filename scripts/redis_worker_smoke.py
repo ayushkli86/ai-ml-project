@@ -177,3 +177,6 @@ def main() -> int:
             try:
                 deadline = time.monotonic() + 15
                 while time.monotonic() < deadline and not conn.exists(pid_key):
+                    time.sleep(0.1)
+                workhorse_pid = conn.get(pid_key)
+                assert workhorse_pid, "RQ workhorse did not start"
