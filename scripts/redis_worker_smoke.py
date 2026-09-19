@@ -162,3 +162,6 @@ def main() -> int:
             pid_key = f"documind-crash-pid:{uuid.uuid4().hex}"
             crash_queue = Queue("documind-crash-probe", connection=conn)
             crash_job = crash_queue.enqueue(
+                "scripts.redis_worker_smoke.crash_once",
+                redis_url,
+                counter_key,
