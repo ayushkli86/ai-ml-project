@@ -171,3 +171,6 @@ def main() -> int:
             )
             worker_process = multiprocessing.get_context("fork").Process(
                 target=run_crash_probe_worker,
+                args=(redis_url,),
+            )
+            worker_process.start()
