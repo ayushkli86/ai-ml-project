@@ -165,3 +165,6 @@ def main() -> int:
                 "scripts.redis_worker_smoke.crash_once",
                 redis_url,
                 counter_key,
+                pid_key,
+                retry=Retry(max=1, interval=[1]),
+                result_ttl=60,
