@@ -168,3 +168,6 @@ def main() -> int:
                 pid_key,
                 retry=Retry(max=1, interval=[1]),
                 result_ttl=60,
+            )
+            worker_process = multiprocessing.get_context("fork").Process(
+                target=run_crash_probe_worker,
