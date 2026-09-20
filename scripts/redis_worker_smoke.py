@@ -186,3 +186,6 @@ def main() -> int:
                 while time.monotonic() < deadline:
                     crash_job = Job.fetch(crash_job.id, connection=conn)
                     if crash_job.is_finished:
+                        break
+                    time.sleep(0.2)
+                assert crash_job.is_finished and crash_job.result == 2
