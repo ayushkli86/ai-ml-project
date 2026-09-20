@@ -192,3 +192,6 @@ def main() -> int:
                 assert conn.get(counter_key) == b"2"
                 print("PASS killed RQ workhorse was retried and job completed")
             finally:
+                if worker_process.is_alive():
+                    worker_process.terminate()
+                worker_process.join(timeout=5)
