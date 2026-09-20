@@ -195,3 +195,6 @@ def main() -> int:
                 if worker_process.is_alive():
                     worker_process.terminate()
                 worker_process.join(timeout=5)
+
+            print("RESULT: ALL REDIS WORKER CHECKS PASSED")
+        finally:
