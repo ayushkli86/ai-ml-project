@@ -183,3 +183,6 @@ def main() -> int:
                 os.kill(int(workhorse_pid), signal.SIGKILL)
 
                 deadline = time.monotonic() + 20
+                while time.monotonic() < deadline:
+                    crash_job = Job.fetch(crash_job.id, connection=conn)
+                    if crash_job.is_finished:
