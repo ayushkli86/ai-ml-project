@@ -180,3 +180,6 @@ def main() -> int:
                     time.sleep(0.1)
                 workhorse_pid = conn.get(pid_key)
                 assert workhorse_pid, "RQ workhorse did not start"
+                os.kill(int(workhorse_pid), signal.SIGKILL)
+
+                deadline = time.monotonic() + 20
