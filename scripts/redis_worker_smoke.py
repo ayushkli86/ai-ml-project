@@ -189,3 +189,6 @@ def main() -> int:
                         break
                     time.sleep(0.2)
                 assert crash_job.is_finished and crash_job.result == 2
+                assert conn.get(counter_key) == b"2"
+                print("PASS killed RQ workhorse was retried and job completed")
+            finally:
