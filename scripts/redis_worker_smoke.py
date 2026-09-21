@@ -198,3 +198,6 @@ def main() -> int:
 
             print("RESULT: ALL REDIS WORKER CHECKS PASSED")
         finally:
+            conn.close()
+
+    return 0
