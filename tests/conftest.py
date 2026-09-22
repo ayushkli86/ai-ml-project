@@ -9,3 +9,6 @@ from fastapi.testclient import TestClient
 def client(request, tmp_path, monkeypatch):
     """Fresh app per test: temp data dir, offline embeddings, extractive LLM (no external services).
 
+    "memory": in-process rate limit / cache / FastAPI background tasks.
+    "redis":  fakeredis for rate limit / cache / idempotency, and ingestion through an RQ queue run inline.
+    """
