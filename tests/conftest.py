@@ -15,3 +15,6 @@ def client(request, tmp_path, monkeypatch):
     monkeypatch.setenv("DOCUMIND_DATA_DIR", str(tmp_path))
     monkeypatch.setenv("DOCUMIND_DATABASE_URL", "")
     monkeypatch.setenv("JWT_SECRET", "test-secret-test-secret-test-secret!")
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "hash")
+    monkeypatch.setenv("LLM_PROVIDER", "extractive")
+    monkeypatch.setenv("MIN_SCORE", "0.05")
