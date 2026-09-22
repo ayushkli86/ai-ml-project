@@ -12,3 +12,6 @@ def client(request, tmp_path, monkeypatch):
     "memory": in-process rate limit / cache / FastAPI background tasks.
     "redis":  fakeredis for rate limit / cache / idempotency, and ingestion through an RQ queue run inline.
     """
+    monkeypatch.setenv("DOCUMIND_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("DOCUMIND_DATABASE_URL", "")
+    monkeypatch.setenv("JWT_SECRET", "test-secret-test-secret-test-secret!")
