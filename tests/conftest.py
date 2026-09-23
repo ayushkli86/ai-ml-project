@@ -21,3 +21,6 @@ def client(request, tmp_path, monkeypatch):
     monkeypatch.setenv("RATE_LIMIT_PER_MIN", "1000")
     monkeypatch.setenv("AUTH_RATE_LIMIT_PER_MIN", "1000")
     monkeypatch.setenv("METRICS_TOKEN", "test-metrics-token")
+    monkeypatch.setenv("ADMIN_EMAILS", "admin@example.com")
+    monkeypatch.setenv("LOG_LEVEL", "WARNING")
+    if request.param == "redis":
