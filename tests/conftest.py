@@ -27,3 +27,6 @@ def client(request, tmp_path, monkeypatch):
         monkeypatch.setenv("REDIS_URL", "fakeredis://")
         monkeypatch.setenv("QUEUE_SYNC", "true")
     else:
+        monkeypatch.delenv("REDIS_URL", raising=False)
+
+    # drop cached singletons from any previous test, then reload so everything re-reads the env
