@@ -24,3 +24,6 @@ def client(request, tmp_path, monkeypatch):
     monkeypatch.setenv("ADMIN_EMAILS", "admin@example.com")
     monkeypatch.setenv("LOG_LEVEL", "WARNING")
     if request.param == "redis":
+        monkeypatch.setenv("REDIS_URL", "fakeredis://")
+        monkeypatch.setenv("QUEUE_SYNC", "true")
+    else:
