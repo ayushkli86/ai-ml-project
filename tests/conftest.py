@@ -18,3 +18,6 @@ def client(request, tmp_path, monkeypatch):
     monkeypatch.setenv("EMBEDDING_PROVIDER", "hash")
     monkeypatch.setenv("LLM_PROVIDER", "extractive")
     monkeypatch.setenv("MIN_SCORE", "0.05")
+    monkeypatch.setenv("RATE_LIMIT_PER_MIN", "1000")
+    monkeypatch.setenv("AUTH_RATE_LIMIT_PER_MIN", "1000")
+    monkeypatch.setenv("METRICS_TOKEN", "test-metrics-token")
