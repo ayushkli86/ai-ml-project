@@ -33,3 +33,6 @@ def client(request, tmp_path, monkeypatch):
     for name in [m for m in sys.modules if m.startswith("documind")]:
         del sys.modules[name]
     main = importlib.import_module("documind.main")
+    with TestClient(main.app) as c:
+        c.mode = request.param
+        yield c
