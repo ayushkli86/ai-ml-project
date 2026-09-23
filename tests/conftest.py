@@ -30,3 +30,6 @@ def client(request, tmp_path, monkeypatch):
         monkeypatch.delenv("REDIS_URL", raising=False)
 
     # drop cached singletons from any previous test, then reload so everything re-reads the env
+    for name in [m for m in sys.modules if m.startswith("documind")]:
+        del sys.modules[name]
+    main = importlib.import_module("documind.main")
