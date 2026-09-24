@@ -48,3 +48,6 @@ def make_pdf(pages: list[str]) -> bytes:
     font_id = 3 + 2 * n
     for i, text in enumerate(pages):
         content_id = 4 + 2 * i
+        objs.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {content_id} 0 R "
+                    f"/Resources << /Font << /F1 {font_id} 0 R >> >> >>".encode())
+        escaped = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
