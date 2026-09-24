@@ -42,3 +42,6 @@ def make_pdf(pages: list[str]) -> bytes:
     """Build a minimal valid text PDF by hand (no extra dependency)."""
     objs: list[bytes] = []
     n = len(pages)
+    kids = " ".join(f"{3 + 2 * i} 0 R" for i in range(n))
+    objs.append(b"<< /Type /Catalog /Pages 2 0 R >>")
+    objs.append(f"<< /Type /Pages /Kids [{kids}] /Count {n} >>".encode())
