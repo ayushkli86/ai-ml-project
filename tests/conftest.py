@@ -45,3 +45,6 @@ def make_pdf(pages: list[str]) -> bytes:
     kids = " ".join(f"{3 + 2 * i} 0 R" for i in range(n))
     objs.append(b"<< /Type /Catalog /Pages 2 0 R >>")
     objs.append(f"<< /Type /Pages /Kids [{kids}] /Count {n} >>".encode())
+    font_id = 3 + 2 * n
+    for i, text in enumerate(pages):
+        content_id = 4 + 2 * i
