@@ -39,3 +39,6 @@ def client(request, tmp_path, monkeypatch):
 
 
 def make_pdf(pages: list[str]) -> bytes:
+    """Build a minimal valid text PDF by hand (no extra dependency)."""
+    objs: list[bytes] = []
+    n = len(pages)
