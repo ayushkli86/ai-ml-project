@@ -36,3 +36,6 @@ def client(request, tmp_path, monkeypatch):
     with TestClient(main.app) as c:
         c.mode = request.param
         yield c
+
+
+def make_pdf(pages: list[str]) -> bytes:
