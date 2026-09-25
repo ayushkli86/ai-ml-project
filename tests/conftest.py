@@ -57,3 +57,6 @@ def make_pdf(pages: list[str]) -> bytes:
 
     out = bytearray(b"%PDF-1.4\n")
     offsets = []
+    for i, body in enumerate(objs, 1):
+        offsets.append(len(out))
+        out += f"{i} 0 obj\n".encode() + body + b"\nendobj\n"
