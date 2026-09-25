@@ -54,3 +54,6 @@ def make_pdf(pages: list[str]) -> bytes:
         stream = f"BT /F1 12 Tf 50 700 Td ({escaped}) Tj ET".encode()
         objs.append(b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream")
     objs.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+
+    out = bytearray(b"%PDF-1.4\n")
+    offsets = []
