@@ -66,3 +66,6 @@ def make_pdf(pages: list[str]) -> bytes:
         out += f"{off:010d} 00000 n \n".encode()
     out += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF".encode()
     return bytes(out)
+
+
+def register(client: TestClient, email: str = "a@example.com", password: str = "password123") -> dict:
