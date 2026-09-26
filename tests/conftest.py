@@ -78,3 +78,6 @@ def bearer(token: str) -> dict:
     return {"Authorization": f"Bearer {token}"}
 
 
+def auth(client: TestClient, email: str = "a@example.com", password: str = "password123") -> dict:
+    return bearer(register(client, email, password)["access_token"])
+
