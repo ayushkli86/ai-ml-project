@@ -69,3 +69,6 @@ def make_pdf(pages: list[str]) -> bytes:
 
 
 def register(client: TestClient, email: str = "a@example.com", password: str = "password123") -> dict:
+    r = client.post("/auth/register", json={"email": email, "password": password})
+    assert r.status_code == 201, r.text
+    return r.json()
