@@ -81,3 +81,6 @@ def bearer(token: str) -> dict:
 def auth(client: TestClient, email: str = "a@example.com", password: str = "password123") -> dict:
     return bearer(register(client, email, password)["access_token"])
 
+
+def upload(client: TestClient, headers: dict, pages: list[str], name: str = "doc.pdf"):
+    return client.post("/documents", headers=headers, files={"file": (name, make_pdf(pages), "application/pdf")})
