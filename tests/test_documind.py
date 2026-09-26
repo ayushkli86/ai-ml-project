@@ -7,3 +7,6 @@ BILLING = "Invoices are payable within thirty days. Late payments incur a two pe
 
 
 def test_pdf_page_and_extracted_text_limits(tmp_path):
+    from documind.ingest import extract_pages
+    path = tmp_path / "two-pages.pdf"
+    path.write_bytes(upload_pdf_bytes(["A policy paragraph with enough text to extract.",
