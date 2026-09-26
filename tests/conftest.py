@@ -75,3 +75,6 @@ def register(client: TestClient, email: str = "a@example.com", password: str = "
 
 
 def bearer(token: str) -> dict:
+    return {"Authorization": f"Bearer {token}"}
+
+
