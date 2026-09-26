@@ -72,3 +72,6 @@ def register(client: TestClient, email: str = "a@example.com", password: str = "
     r = client.post("/auth/register", json={"email": email, "password": password})
     assert r.status_code == 201, r.text
     return r.json()
+
+
+def bearer(token: str) -> dict:
