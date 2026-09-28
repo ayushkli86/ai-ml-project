@@ -19,3 +19,6 @@ def test_pdf_page_and_extracted_text_limits(tmp_path):
 
 def upload_pdf_bytes(pages):
     from conftest import make_pdf
+    return make_pdf(pages)
+
+
