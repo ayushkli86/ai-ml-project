@@ -37,3 +37,6 @@ def test_document_prompt_treats_source_as_untrusted_json():
 
 
 def test_chunker_overlaps_and_terminates():
+    from documind.ingest import chunk_text
+    text = ". ".join(f"Sentence number {i} about nothing in particular" for i in range(200))
+    chunks = chunk_text(text, size=300, overlap=60)
