@@ -16,3 +16,6 @@ def test_pdf_page_and_extracted_text_limits(tmp_path):
     with pytest.raises(ValueError, match="character extraction limit"):
         extract_pages(path, max_chars=20)
 
+
+def upload_pdf_bytes(pages):
+    from conftest import make_pdf
