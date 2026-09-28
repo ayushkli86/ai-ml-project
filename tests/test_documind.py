@@ -13,3 +13,6 @@ def test_pdf_page_and_extracted_text_limits(tmp_path):
                                        "Another policy paragraph with enough text."]))
     with pytest.raises(ValueError, match="page.*limit"):
         extract_pages(path, max_pages=1)
+    with pytest.raises(ValueError, match="character extraction limit"):
+        extract_pages(path, max_chars=20)
+
