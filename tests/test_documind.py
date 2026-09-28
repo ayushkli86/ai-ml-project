@@ -22,3 +22,6 @@ def upload_pdf_bytes(pages):
     return make_pdf(pages)
 
 
+def test_document_prompt_treats_source_as_untrusted_json():
+    import json
+    from documind.llm import SYSTEM_PROMPT, build_user_prompt
