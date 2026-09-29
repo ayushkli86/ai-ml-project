@@ -40,3 +40,6 @@ def test_chunker_overlaps_and_terminates():
     from documind.ingest import chunk_text
     text = ". ".join(f"Sentence number {i} about nothing in particular" for i in range(200))
     chunks = chunk_text(text, size=300, overlap=60)
+    assert len(chunks) > 5
+    assert all(0 < len(c) <= 300 for c in chunks)
+    assert chunk_text("short", 300, 60) == ["short"]
