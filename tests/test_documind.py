@@ -47,3 +47,6 @@ def test_chunker_overlaps_and_terminates():
 
 
 def test_auth_flow(client):
+    assert client.get("/documents").status_code == 401
+    headers = auth(client)
+    assert client.get("/documents", headers=headers).json() == []
