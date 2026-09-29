@@ -50,3 +50,6 @@ def test_auth_flow(client):
     assert client.get("/documents").status_code == 401
     headers = auth(client)
     assert client.get("/documents", headers=headers).json() == []
+    assert client.post("/auth/register", json={"email": "A@example.com", "password": "password123"}).status_code == 409
+    assert client.post("/auth/login", json={"email": "a@example.com", "password": "wrong-password"}).status_code == 401
+    assert client.post("/auth/login", json={"email": "a@example.com", "password": "password123"}).status_code == 200
