@@ -43,3 +43,7 @@ def test_chunker_overlaps_and_terminates():
     assert len(chunks) > 5
     assert all(0 < len(c) <= 300 for c in chunks)
     assert chunk_text("short", 300, 60) == ["short"]
+    assert chunk_text("   ", 300, 60) == []
+
+
+def test_auth_flow(client):
