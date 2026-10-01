@@ -59,3 +59,6 @@ def test_auth_flow(client):
 def test_upload_query_with_citations(client):
     h = auth(client)
     r = upload(client, h, [FOX, BILLING], "terms.pdf")
+    assert r.status_code == 202
+    doc = client.get(f"/documents/{r.json()['id']}", headers=h).json()
+    assert doc["status"] == "ready" and doc["pages"] == 2 and doc["chunks"] >= 2
