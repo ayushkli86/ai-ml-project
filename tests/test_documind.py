@@ -56,3 +56,6 @@ def test_auth_flow(client):
     assert client.get("/documents", headers={"Authorization": "Bearer garbage"}).status_code == 401
 
 
+def test_upload_query_with_citations(client):
+    h = auth(client)
+    r = upload(client, h, [FOX, BILLING], "terms.pdf")
