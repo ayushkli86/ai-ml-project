@@ -53,3 +53,6 @@ def test_auth_flow(client):
     assert client.post("/auth/register", json={"email": "A@example.com", "password": "password123"}).status_code == 409
     assert client.post("/auth/login", json={"email": "a@example.com", "password": "wrong-password"}).status_code == 401
     assert client.post("/auth/login", json={"email": "a@example.com", "password": "password123"}).status_code == 200
+    assert client.get("/documents", headers={"Authorization": "Bearer garbage"}).status_code == 401
+
+
