@@ -71,3 +71,6 @@ def test_upload_query_with_citations(client):
 
 def test_duplicate_upload_is_deduplicated(client):
     h = auth(client)
+    first = upload(client, h, [FOX]).json()
+    second = upload(client, h, [FOX]).json()
+    assert first["id"] == second["id"]
