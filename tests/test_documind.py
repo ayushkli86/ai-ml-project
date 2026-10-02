@@ -65,3 +65,6 @@ def test_upload_query_with_citations(client):
 
     res = client.post("/query", headers=h, json={"question": "When are invoices payable and what are late fees?"}).json()
     top = res["sources"][0]
+    assert top["filename"] == "terms.pdf" and top["page"] == 2
+    assert "thirty days" in res["answer"]
+
