@@ -74,3 +74,6 @@ def test_duplicate_upload_is_deduplicated(client):
     first = upload(client, h, [FOX]).json()
     second = upload(client, h, [FOX]).json()
     assert first["id"] == second["id"]
+    assert len(client.get("/documents", headers=h).json()) == 1
+
+
