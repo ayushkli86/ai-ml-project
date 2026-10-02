@@ -77,3 +77,6 @@ def test_duplicate_upload_is_deduplicated(client):
     assert len(client.get("/documents", headers=h).json()) == 1
 
 
+def test_rejects_non_pdf(client):
+    h = auth(client)
+    r = client.post("/documents", headers=h, files={"file": ("x.pdf", b"not a pdf at all", "application/pdf")})
