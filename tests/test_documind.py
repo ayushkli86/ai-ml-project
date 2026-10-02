@@ -80,3 +80,6 @@ def test_duplicate_upload_is_deduplicated(client):
 def test_rejects_non_pdf(client):
     h = auth(client)
     r = client.post("/documents", headers=h, files={"file": ("x.pdf", b"not a pdf at all", "application/pdf")})
+    assert r.status_code == 415
+
+
