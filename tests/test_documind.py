@@ -68,3 +68,6 @@ def test_upload_query_with_citations(client):
     assert top["filename"] == "terms.pdf" and top["page"] == 2
     assert "thirty days" in res["answer"]
 
+
+def test_duplicate_upload_is_deduplicated(client):
+    h = auth(client)
