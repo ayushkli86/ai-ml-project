@@ -92,3 +92,6 @@ def test_users_are_isolated(client):
     assert client.delete(f"/documents/{doc_id}", headers=b).status_code == 404
     assert client.post("/query", headers=b, json={"question": "invoices payable days", "document_ids": [doc_id]}).status_code == 404
     leak = client.post("/query", headers=b, json={"question": "When are invoices payable?"}).json()
+    assert leak["sources"] == []
+
+
