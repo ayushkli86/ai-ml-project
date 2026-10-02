@@ -86,3 +86,6 @@ def test_rejects_non_pdf(client):
 def test_users_are_isolated(client):
     a, b = auth(client, "a@example.com"), auth(client, "b@example.com")
     doc_id = upload(client, a, [BILLING]).json()["id"]
+
+    assert client.get("/documents", headers=b).json() == []
+    assert client.get(f"/documents/{doc_id}", headers=b).status_code == 404
