@@ -83,3 +83,6 @@ def test_rejects_non_pdf(client):
     assert r.status_code == 415
 
 
+def test_users_are_isolated(client):
+    a, b = auth(client, "a@example.com"), auth(client, "b@example.com")
+    doc_id = upload(client, a, [BILLING]).json()["id"]
