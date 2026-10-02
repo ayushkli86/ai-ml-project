@@ -62,3 +62,6 @@ def test_upload_query_with_citations(client):
     assert r.status_code == 202
     doc = client.get(f"/documents/{r.json()['id']}", headers=h).json()
     assert doc["status"] == "ready" and doc["pages"] == 2 and doc["chunks"] >= 2
+
+    res = client.post("/query", headers=h, json={"question": "When are invoices payable and what are late fees?"}).json()
+    top = res["sources"][0]
