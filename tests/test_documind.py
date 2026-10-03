@@ -107,3 +107,6 @@ def test_stream_emits_sources_then_tokens_then_done(client):
     with client.stream("POST", "/query/stream", headers=h, json={"question": "invoices payable within days"}) as r:
         assert r.headers["content-type"].startswith("text/event-stream")
         events = [json.loads(line[5:]) for line in r.iter_lines() if line.startswith("data:")]
+    types = [e["type"] for e in events]
+    assert types[0] == "sources" and types[-1] == "done" and "token" in types
+    assert events[0]["sources"][0]["page"] == 1
