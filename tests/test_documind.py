@@ -116,3 +116,7 @@ def test_delete_removes_vectors(client):
     h = auth(client)
     doc_id = upload(client, h, [BILLING]).json()["id"]
     assert client.delete(f"/documents/{doc_id}", headers=h).status_code == 204
+    assert client.get(f"/documents/{doc_id}", headers=h).status_code == 404
+    assert client.post("/query", headers=h, json={"question": "invoices payable days"}).json()["sources"] == []
+
+
