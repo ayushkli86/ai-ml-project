@@ -104,3 +104,6 @@ def test_no_relevant_context_does_not_hallucinate(client):
 def test_stream_emits_sources_then_tokens_then_done(client):
     h = auth(client)
     upload(client, h, [BILLING])
+    with client.stream("POST", "/query/stream", headers=h, json={"question": "invoices payable within days"}) as r:
+        assert r.headers["content-type"].startswith("text/event-stream")
+        events = [json.loads(line[5:]) for line in r.iter_lines() if line.startswith("data:")]
