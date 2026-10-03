@@ -98,3 +98,6 @@ def test_users_are_isolated(client):
 def test_no_relevant_context_does_not_hallucinate(client):
     h = auth(client)
     res = client.post("/query", headers=h, json={"question": "What is the refund policy?"}).json()
+    assert res["sources"] == [] and "could not find" in res["answer"]
+
+
