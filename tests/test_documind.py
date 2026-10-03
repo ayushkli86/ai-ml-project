@@ -110,3 +110,6 @@ def test_stream_emits_sources_then_tokens_then_done(client):
     types = [e["type"] for e in events]
     assert types[0] == "sources" and types[-1] == "done" and "token" in types
     assert events[0]["sources"][0]["page"] == 1
+
+
+def test_delete_removes_vectors(client):
