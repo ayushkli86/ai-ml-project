@@ -95,3 +95,6 @@ def test_users_are_isolated(client):
     assert leak["sources"] == []
 
 
+def test_no_relevant_context_does_not_hallucinate(client):
+    h = auth(client)
+    res = client.post("/query", headers=h, json={"question": "What is the refund policy?"}).json()
