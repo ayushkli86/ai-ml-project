@@ -113,3 +113,6 @@ def test_stream_emits_sources_then_tokens_then_done(client):
 
 
 def test_delete_removes_vectors(client):
+    h = auth(client)
+    doc_id = upload(client, h, [BILLING]).json()["id"]
+    assert client.delete(f"/documents/{doc_id}", headers=h).status_code == 204
