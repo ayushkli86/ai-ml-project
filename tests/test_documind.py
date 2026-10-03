@@ -101,3 +101,6 @@ def test_no_relevant_context_does_not_hallucinate(client):
     assert res["sources"] == [] and "could not find" in res["answer"]
 
 
+def test_stream_emits_sources_then_tokens_then_done(client):
+    h = auth(client)
+    upload(client, h, [BILLING])
