@@ -154,3 +154,6 @@ needs_ocr = pytest.mark.skipif(
 
 @needs_ocr
 def test_scanned_pdf_is_ocrd(client):
+    h = auth(client)
+    pdf = make_scanned_pdf("Warranty covers parts for twelve months")
+    r = client.post("/documents", headers=h, files={"file": ("scan.pdf", pdf, "application/pdf")})
