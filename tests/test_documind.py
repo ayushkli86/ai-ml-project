@@ -151,3 +151,6 @@ needs_ocr = pytest.mark.skipif(
     not __import__("documind.ingest", fromlist=["x"]).ocr_available(), reason="tesseract not installed"
 )
 
+
+@needs_ocr
+def test_scanned_pdf_is_ocrd(client):
