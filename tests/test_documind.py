@@ -148,3 +148,6 @@ def make_scanned_pdf(text: str) -> bytes:
 
 
 needs_ocr = pytest.mark.skipif(
+    not __import__("documind.ingest", fromlist=["x"]).ocr_available(), reason="tesseract not installed"
+)
+
