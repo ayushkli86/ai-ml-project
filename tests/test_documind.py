@@ -145,3 +145,6 @@ def make_scanned_pdf(text: str) -> bytes:
     buf = io.BytesIO()
     img.save(buf, format="PDF", resolution=200)
     return buf.getvalue()
+
+
+needs_ocr = pytest.mark.skipif(
