@@ -130,3 +130,6 @@ def test_rate_limit(client, monkeypatch):
     assert [r.status_code for r in responses] == [200, 200, 429, 429]
     assert int(responses[2].headers["Retry-After"]) >= 1
 
+
+# ---------- OCR (scanned PDFs) ----------
+import io
