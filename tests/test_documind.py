@@ -139,3 +139,6 @@ import pytest
 
 def make_scanned_pdf(text: str) -> bytes:
     """An image-only PDF: no text layer, so only OCR can read it."""
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGB", (1700, 400), "white")
+    ImageDraw.Draw(img).text((60, 120), text, fill="black", font=ImageFont.load_default(size=64))
