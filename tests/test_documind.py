@@ -142,3 +142,6 @@ def make_scanned_pdf(text: str) -> bytes:
     from PIL import Image, ImageDraw, ImageFont
     img = Image.new("RGB", (1700, 400), "white")
     ImageDraw.Draw(img).text((60, 120), text, fill="black", font=ImageFont.load_default(size=64))
+    buf = io.BytesIO()
+    img.save(buf, format="PDF", resolution=200)
+    return buf.getvalue()
