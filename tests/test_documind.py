@@ -133,3 +133,6 @@ def test_rate_limit(client, monkeypatch):
 
 # ---------- OCR (scanned PDFs) ----------
 import io
+
+import pytest
+
