@@ -120,3 +120,6 @@ def test_delete_removes_vectors(client):
     assert client.post("/query", headers=h, json={"question": "invoices payable days"}).json()["sources"] == []
 
 
+def test_rate_limit(client, monkeypatch):
+    import dataclasses
+    import documind.security as sec
