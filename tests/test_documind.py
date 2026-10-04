@@ -136,3 +136,6 @@ import io
 
 import pytest
 
+
+def make_scanned_pdf(text: str) -> bytes:
+    """An image-only PDF: no text layer, so only OCR can read it."""
