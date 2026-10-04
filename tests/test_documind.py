@@ -126,3 +126,7 @@ def test_rate_limit(client, monkeypatch):
     h = auth(client)
     limited = dataclasses.replace(sec.get_settings(), rate_limit_per_min=2)
     monkeypatch.setattr(sec, "get_settings", lambda: limited)
+    responses = [client.post("/query", headers=h, json={"question": "anything here"}) for _ in range(4)]
+    assert [r.status_code for r in responses] == [200, 200, 429, 429]
+    assert int(responses[2].headers["Retry-After"]) >= 1
+
