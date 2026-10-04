@@ -123,3 +123,6 @@ def test_delete_removes_vectors(client):
 def test_rate_limit(client, monkeypatch):
     import dataclasses
     import documind.security as sec
+    h = auth(client)
+    limited = dataclasses.replace(sec.get_settings(), rate_limit_per_min=2)
+    monkeypatch.setattr(sec, "get_settings", lambda: limited)
