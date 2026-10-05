@@ -166,3 +166,6 @@ def test_scanned_pdf_is_ocrd(client):
 
 def test_scanned_pdf_fails_cleanly_when_ocr_disabled(client, monkeypatch):
     import dataclasses
+    import documind.jobs as jobs
+    h = auth(client)
+    no_ocr = dataclasses.replace(jobs.get_settings(), ocr_enabled=False)
