@@ -163,3 +163,6 @@ def test_scanned_pdf_is_ocrd(client):
     assert res["sources"] and res["sources"][0]["filename"] == "scan.pdf"
     assert "twelve" in res["answer"].lower()
 
+
+def test_scanned_pdf_fails_cleanly_when_ocr_disabled(client, monkeypatch):
+    import dataclasses
