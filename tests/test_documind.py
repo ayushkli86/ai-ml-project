@@ -160,3 +160,6 @@ def test_scanned_pdf_is_ocrd(client):
     doc = client.get(f"/documents/{r.json()['id']}", headers=h).json()
     assert doc["status"] == "ready", doc
     res = client.post("/query", headers=h, json={"question": "How long does the warranty cover parts?"}).json()
+    assert res["sources"] and res["sources"][0]["filename"] == "scan.pdf"
+    assert "twelve" in res["answer"].lower()
+
