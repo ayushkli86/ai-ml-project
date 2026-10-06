@@ -169,3 +169,6 @@ def test_scanned_pdf_fails_cleanly_when_ocr_disabled(client, monkeypatch):
     import documind.jobs as jobs
     h = auth(client)
     no_ocr = dataclasses.replace(jobs.get_settings(), ocr_enabled=False)
+    monkeypatch.setattr(jobs, "get_settings", lambda: no_ocr)
+    pdf = make_scanned_pdf("Nothing readable without OCR")
+    r = client.post("/documents", headers=h, files={"file": ("scan.pdf", pdf, "application/pdf")})
