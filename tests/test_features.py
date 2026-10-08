@@ -14,3 +14,6 @@ WARRANTY = "The warranty covers manufacturing defects for twelve months from the
 # ---------- refresh rotation / reuse detection ----------
 def test_refresh_rotation_and_reuse_detection(client):
     t1 = register(client)
+    r = client.post("/auth/refresh", json={"refresh_token": t1["refresh_token"]})
+    assert r.status_code == 200
+    t2 = r.json()
