@@ -8,3 +8,6 @@ import pytest
 from conftest import auth, bearer, make_pdf, register, upload
 
 BILLING = "Invoices are payable within thirty days. Late payments incur a two percent monthly fee."
+WARRANTY = "The warranty covers manufacturing defects for twelve months from the purchase date."
+
+
