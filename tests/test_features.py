@@ -17,3 +17,7 @@ def test_refresh_rotation_and_reuse_detection(client):
     r = client.post("/auth/refresh", json={"refresh_token": t1["refresh_token"]})
     assert r.status_code == 200
     t2 = r.json()
+    assert t2["refresh_token"] != t1["refresh_token"]
+    assert client.get("/documents", headers=bearer(t2["access_token"])).status_code == 200
+
+    # replaying the OLD refresh token = theft signal: rejected AND the whole family is revoked
