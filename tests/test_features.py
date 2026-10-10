@@ -33,3 +33,6 @@ def test_access_token_cannot_be_used_as_refresh_and_vice_versa(client):
 
 
 def test_logout_revokes_session(client):
+    t = register(client)
+    assert client.post("/auth/logout", json={"refresh_token": t["refresh_token"]}).status_code == 204
+    assert client.post("/auth/refresh", json={"refresh_token": t["refresh_token"]}).status_code == 401
