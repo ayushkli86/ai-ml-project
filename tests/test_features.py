@@ -46,3 +46,6 @@ def test_client_credentials_scopes_are_enforced(client):
     assert created.status_code == 201
     cid, secret = created.json()["client_id"], created.json()["client_secret"]
 
+    form = {"grant_type": "client_credentials", "client_id": cid, "client_secret": secret}
+    tok = client.post("/oauth/token", data=form)
+    assert tok.status_code == 200 and set(tok.json()["scope"].split()) == {"documents:read", "query"}
