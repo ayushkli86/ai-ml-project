@@ -39,3 +39,6 @@ def test_logout_revokes_session(client):
 
 
 # ---------- scopes / RBAC / client credentials ----------
+def test_client_credentials_scopes_are_enforced(client):
+    h = auth(client)
+    doc_id = upload(client, h, [BILLING]).json()["id"]
