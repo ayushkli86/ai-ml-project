@@ -42,3 +42,7 @@ def test_logout_revokes_session(client):
 def test_client_credentials_scopes_are_enforced(client):
     h = auth(client)
     doc_id = upload(client, h, [BILLING]).json()["id"]
+    created = client.post("/clients", headers=h, json={"name": "reader", "scopes": ["documents:read", "query"]})
+    assert created.status_code == 201
+    cid, secret = created.json()["client_id"], created.json()["client_secret"]
+
