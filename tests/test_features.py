@@ -27,3 +27,6 @@ def test_refresh_rotation_and_reuse_detection(client):
 
 
 def test_access_token_cannot_be_used_as_refresh_and_vice_versa(client):
+    t = register(client)
+    assert client.post("/auth/refresh", json={"refresh_token": t["access_token"]}).status_code == 401
+    assert client.get("/documents", headers=bearer(t["refresh_token"])).status_code == 401
