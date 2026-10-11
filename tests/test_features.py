@@ -52,3 +52,6 @@ def test_client_credentials_scopes_are_enforced(client):
     ch = bearer(tok.json()["access_token"])
     assert client.get(f"/documents/{doc_id}", headers=ch).status_code == 200          # read: allowed
     assert client.post("/query", headers=ch, json={"question": "invoices payable days"}).status_code == 200
+    assert upload(client, ch, [WARRANTY]).status_code == 403                           # write: no scope
+    assert client.delete(f"/documents/{doc_id}", headers=ch).status_code == 403
+    assert client.post("/clients", headers=ch, json={"name": "x"}).status_code == 403  # cannot mint more clients
