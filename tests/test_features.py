@@ -61,3 +61,6 @@ def test_client_credentials_scopes_are_enforced(client):
 
     assert client.delete(f"/clients/{cid}", headers=h).status_code == 204              # revoked clients stop working
     assert client.get("/documents", headers=ch).status_code == 401                      # existing access tokens are revoked immediately
+    assert client.post("/oauth/token", data=form).status_code == 401
+
+
