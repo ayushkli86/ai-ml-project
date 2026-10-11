@@ -67,3 +67,6 @@ def test_client_credentials_scopes_are_enforced(client):
 def test_clients_cannot_be_granted_privileged_scopes(client):
     h = auth(client)
     for scopes in (["admin"], ["clients:manage"], []):
+        assert client.post("/clients", headers=h, json={"name": "x", "scopes": scopes}).status_code == 422
+
+
