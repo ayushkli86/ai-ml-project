@@ -55,3 +55,6 @@ def test_client_credentials_scopes_are_enforced(client):
     assert upload(client, ch, [WARRANTY]).status_code == 403                           # write: no scope
     assert client.delete(f"/documents/{doc_id}", headers=ch).status_code == 403
     assert client.post("/clients", headers=ch, json={"name": "x"}).status_code == 403  # cannot mint more clients
+
+    assert client.post("/oauth/token", data={**form, "scope": "documents:write"}).status_code == 400
+    assert client.post("/oauth/token", data={**form, "client_secret": "nope"}).status_code == 401
