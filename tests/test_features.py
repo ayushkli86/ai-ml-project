@@ -49,3 +49,6 @@ def test_client_credentials_scopes_are_enforced(client):
     form = {"grant_type": "client_credentials", "client_id": cid, "client_secret": secret}
     tok = client.post("/oauth/token", data=form)
     assert tok.status_code == 200 and set(tok.json()["scope"].split()) == {"documents:read", "query"}
+    ch = bearer(tok.json()["access_token"])
+    assert client.get(f"/documents/{doc_id}", headers=ch).status_code == 200          # read: allowed
+    assert client.post("/query", headers=ch, json={"question": "invoices payable days"}).status_code == 200
