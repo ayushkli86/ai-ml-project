@@ -73,3 +73,6 @@ def test_clients_cannot_be_granted_privileged_scopes(client):
 def test_admin_scope_only_for_admin_role(client):
     user, admin = auth(client, "user@example.com"), auth(client, "admin@example.com")
     assert client.get("/admin/stats", headers=user).status_code == 403
+    stats = client.get("/admin/stats", headers=admin)
+    assert stats.status_code == 200 and stats.json()["users"] == 2
+
