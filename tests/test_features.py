@@ -79,3 +79,6 @@ def test_admin_scope_only_for_admin_role(client):
 
 # ---------- idempotency ----------
 def test_idempotency_key_makes_retries_safe(client):
+    h = auth(client)
+    key = {"Idempotency-Key": "upload-key-0001"}
+    pdf = ("a.pdf", make_pdf([BILLING]), "application/pdf")
