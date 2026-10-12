@@ -82,3 +82,6 @@ def test_idempotency_key_makes_retries_safe(client):
     h = auth(client)
     key = {"Idempotency-Key": "upload-key-0001"}
     pdf = ("a.pdf", make_pdf([BILLING]), "application/pdf")
+    first = client.post("/documents", headers={**h, **key}, files={"file": pdf})
+    again = client.post("/documents", headers={**h, **key}, files={"file": pdf})
+    assert first.status_code == 202 and again.status_code in (200, 202)
