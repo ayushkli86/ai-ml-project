@@ -91,3 +91,6 @@ def test_idempotency_key_makes_retries_safe(client):
     other = client.post("/documents", headers={**h, **key},
                         files={"file": ("b.pdf", make_pdf([WARRANTY]), "application/pdf")})
     assert other.status_code == 422
+    assert client.post("/documents", headers={**h, "Idempotency-Key": "short"}, files={"file": pdf}).status_code == 422
+
+
