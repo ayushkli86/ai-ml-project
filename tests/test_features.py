@@ -94,3 +94,6 @@ def test_idempotency_key_makes_retries_safe(client):
     assert client.post("/documents", headers={**h, "Idempotency-Key": "short"}, files={"file": pdf}).status_code == 422
 
 
+# ---------- hybrid retrieval ----------
+def test_bm25_ranks_exact_terms():
+    from documind.retrieval import BM25, tokenize
