@@ -100,3 +100,6 @@ def test_bm25_ranks_exact_terms():
     docs = [tokenize(t) for t in ["clause 7.3 governs termination of the agreement",
                                   "the weather in kathmandu is mild in spring",
                                   "payment terms and late fees"]]
+    top = BM25(docs).search(tokenize("termination clause 7.3"), limit=3)
+    assert top[0][0] == 0 and len(top) == 1
+
