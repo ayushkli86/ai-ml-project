@@ -97,3 +97,6 @@ def test_idempotency_key_makes_retries_safe(client):
 # ---------- hybrid retrieval ----------
 def test_bm25_ranks_exact_terms():
     from documind.retrieval import BM25, tokenize
+    docs = [tokenize(t) for t in ["clause 7.3 governs termination of the agreement",
+                                  "the weather in kathmandu is mild in spring",
+                                  "payment terms and late fees"]]
