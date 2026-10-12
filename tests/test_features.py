@@ -76,3 +76,6 @@ def test_admin_scope_only_for_admin_role(client):
     stats = client.get("/admin/stats", headers=admin)
     assert stats.status_code == 200 and stats.json()["users"] == 2
 
+
+# ---------- idempotency ----------
+def test_idempotency_key_makes_retries_safe(client):
