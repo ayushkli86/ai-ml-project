@@ -88,3 +88,6 @@ def test_idempotency_key_makes_retries_safe(client):
     assert first.json()["id"] == again.json()["id"] and again.headers.get("Idempotent-Replay") == "true"
     assert len(client.get("/documents", headers=h).json()) == 1
 
+    other = client.post("/documents", headers={**h, **key},
+                        files={"file": ("b.pdf", make_pdf([WARRANTY]), "application/pdf")})
+    assert other.status_code == 422
