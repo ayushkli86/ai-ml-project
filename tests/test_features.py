@@ -110,3 +110,6 @@ def test_fusion_keeps_lexical_only_hits_and_drops_noise():
 
     def mk(i, **kw):
         return Hit("d", "f.pdf", 1, i, f"text {i}", score=0.0, **kw)
+
+    vector = [mk(0, vector_score=0.9), mk(1, vector_score=0.02)]       # 1 is semantically irrelevant
+    lexical = [mk(2, bm25_score=4.0), mk(0, bm25_score=1.0)]           # 2 only matches by exact term
