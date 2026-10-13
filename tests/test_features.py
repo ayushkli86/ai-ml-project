@@ -106,3 +106,7 @@ def test_bm25_ranks_exact_terms():
 
 def test_fusion_keeps_lexical_only_hits_and_drops_noise():
     from documind.retrieval import fuse
+    from documind.vectorstore import Hit
+
+    def mk(i, **kw):
+        return Hit("d", "f.pdf", 1, i, f"text {i}", score=0.0, **kw)
