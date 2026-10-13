@@ -103,3 +103,6 @@ def test_bm25_ranks_exact_terms():
     top = BM25(docs).search(tokenize("termination clause 7.3"), limit=3)
     assert top[0][0] == 0 and len(top) == 1
 
+
+def test_fusion_keeps_lexical_only_hits_and_drops_noise():
+    from documind.retrieval import fuse
