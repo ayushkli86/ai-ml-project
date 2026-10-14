@@ -119,3 +119,6 @@ def test_fusion_keeps_lexical_only_hits_and_drops_noise():
     assert fused[0].score == pytest.approx((1 / 61 + 1 / 62) / (2 / 61))
 
 
+def test_reranker_reorders_candidates(client, monkeypatch):
+    import documind.retrieval as retrieval
+    h = auth(client)
