@@ -137,3 +137,6 @@ def test_reranker_reorders_candidates(client, monkeypatch):
     assert res["sources"][0]["page"] == 2 and res["sources"][0]["score"] > 0.9
 
 
+def test_reranker_failure_falls_back_to_fused_order(client, monkeypatch):
+    import documind.retrieval as retrieval
+    h = auth(client)
