@@ -116,3 +116,6 @@ def test_fusion_keeps_lexical_only_hits_and_drops_noise():
     fused = fuse(vector, lexical, min_vector_score=0.15)
     assert [h.chunk_index for h in fused] == [0, 2]                    # 0 is in both lists -> ranked first
     assert fused[0].vector_score == 0.9 and fused[0].bm25_score == 1.0
+    assert fused[0].score == pytest.approx((1 / 61 + 1 / 62) / (2 / 61))
+
+
