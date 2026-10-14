@@ -125,3 +125,6 @@ def test_reranker_reorders_candidates(client, monkeypatch):
     upload(client, h, [BILLING, WARRANTY])
 
     class FakeCrossEncoder:  # prefers whichever passage mentions "warranty"
+        def predict(self, pairs):
+            return [5.0 if "warranty" in text.lower() else -5.0 for _, text in pairs]
+
