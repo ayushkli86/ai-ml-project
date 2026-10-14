@@ -128,3 +128,6 @@ def test_reranker_reorders_candidates(client, monkeypatch):
         def predict(self, pairs):
             return [5.0 if "warranty" in text.lower() else -5.0 for _, text in pairs]
 
+    base = retrieval.get_settings()
+    monkeypatch.setattr(retrieval, "get_settings", lambda: dataclasses.replace(base, reranker="cross-encoder"))
+    monkeypatch.setattr(retrieval, "_load_cross_encoder", lambda name: FakeCrossEncoder())
