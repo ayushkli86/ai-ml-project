@@ -131,3 +131,6 @@ def test_reranker_reorders_candidates(client, monkeypatch):
     base = retrieval.get_settings()
     monkeypatch.setattr(retrieval, "get_settings", lambda: dataclasses.replace(base, reranker="cross-encoder"))
     monkeypatch.setattr(retrieval, "_load_cross_encoder", lambda name: FakeCrossEncoder())
+    # the question matches BOTH pages ("days"/"months" are decoys): the reranker must put the warranty page first
+    res = client.post("/query", headers=h,
+                      json={"question": "what is covered and what is payable within days or months"}).json()
