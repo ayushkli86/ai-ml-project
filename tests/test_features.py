@@ -134,3 +134,6 @@ def test_reranker_reorders_candidates(client, monkeypatch):
     # the question matches BOTH pages ("days"/"months" are decoys): the reranker must put the warranty page first
     res = client.post("/query", headers=h,
                       json={"question": "what is covered and what is payable within days or months"}).json()
+    assert res["sources"][0]["page"] == 2 and res["sources"][0]["score"] > 0.9
+
+
