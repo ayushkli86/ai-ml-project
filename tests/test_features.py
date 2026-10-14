@@ -122,3 +122,6 @@ def test_fusion_keeps_lexical_only_hits_and_drops_noise():
 def test_reranker_reorders_candidates(client, monkeypatch):
     import documind.retrieval as retrieval
     h = auth(client)
+    upload(client, h, [BILLING, WARRANTY])
+
+    class FakeCrossEncoder:  # prefers whichever passage mentions "warranty"
