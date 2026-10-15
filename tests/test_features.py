@@ -152,3 +152,6 @@ def test_reranker_failure_falls_back_to_fused_order(client, monkeypatch):
     assert res.status_code == 200 and res.json()["sources"]
 
 
+# ---------- answer cache ----------
+def test_answer_cache_key_changes_when_embedding_or_reranker_changes(monkeypatch):
+    import dataclasses
