@@ -140,3 +140,6 @@ def test_reranker_reorders_candidates(client, monkeypatch):
 def test_reranker_failure_falls_back_to_fused_order(client, monkeypatch):
     import documind.retrieval as retrieval
     h = auth(client)
+    upload(client, h, [BILLING])
+    base = retrieval.get_settings()
+    monkeypatch.setattr(retrieval, "get_settings", lambda: dataclasses.replace(base, reranker="cross-encoder"))
