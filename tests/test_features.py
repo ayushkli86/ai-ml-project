@@ -143,3 +143,6 @@ def test_reranker_failure_falls_back_to_fused_order(client, monkeypatch):
     upload(client, h, [BILLING])
     base = retrieval.get_settings()
     monkeypatch.setattr(retrieval, "get_settings", lambda: dataclasses.replace(base, reranker="cross-encoder"))
+
+    def boom(name):
+        raise RuntimeError("no model")
