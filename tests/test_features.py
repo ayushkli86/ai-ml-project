@@ -155,3 +155,6 @@ def test_reranker_failure_falls_back_to_fused_order(client, monkeypatch):
 # ---------- answer cache ----------
 def test_answer_cache_key_changes_when_embedding_or_reranker_changes(monkeypatch):
     import dataclasses
+    import documind.rag as rag
+    base = rag.get_settings()
+    monkeypatch.setattr(rag.VectorStore, "corpus_version", staticmethod(lambda owner_id: "v1"))
