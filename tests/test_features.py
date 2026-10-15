@@ -149,3 +149,6 @@ def test_reranker_failure_falls_back_to_fused_order(client, monkeypatch):
 
     monkeypatch.setattr(retrieval, "_load_cross_encoder", boom)
     res = client.post("/query", headers=h, json={"question": "invoices payable within days"})
+    assert res.status_code == 200 and res.json()["sources"]
+
+
