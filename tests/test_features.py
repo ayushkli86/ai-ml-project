@@ -167,3 +167,6 @@ def test_answer_cache_key_changes_when_embedding_or_reranker_changes(monkeypatch
 
 
 def test_answer_cache_hits_and_invalidates_on_new_document(client):
+    h = auth(client)
+    upload(client, h, [BILLING])
+    q = {"question": "When are invoices payable?"}
