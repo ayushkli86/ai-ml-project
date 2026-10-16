@@ -161,3 +161,6 @@ def test_answer_cache_key_changes_when_embedding_or_reranker_changes(monkeypatch
     first = rag._cache_key(1, "same question", None)
     monkeypatch.setattr(rag, "get_settings", lambda: dataclasses.replace(base, embedding_model="another-embedder"))
     second = rag._cache_key(1, "same question", None)
+    monkeypatch.setattr(rag, "get_settings", lambda: dataclasses.replace(base, rerank_model="another-reranker"))
+    third = rag._cache_key(1, "same question", None)
+    assert len({first, second, third}) == 3
