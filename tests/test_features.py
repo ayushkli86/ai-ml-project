@@ -158,3 +158,6 @@ def test_answer_cache_key_changes_when_embedding_or_reranker_changes(monkeypatch
     import documind.rag as rag
     base = rag.get_settings()
     monkeypatch.setattr(rag.VectorStore, "corpus_version", staticmethod(lambda owner_id: "v1"))
+    first = rag._cache_key(1, "same question", None)
+    monkeypatch.setattr(rag, "get_settings", lambda: dataclasses.replace(base, embedding_model="another-embedder"))
+    second = rag._cache_key(1, "same question", None)
