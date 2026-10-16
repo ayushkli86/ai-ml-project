@@ -170,3 +170,6 @@ def test_answer_cache_hits_and_invalidates_on_new_document(client):
     h = auth(client)
     upload(client, h, [BILLING])
     q = {"question": "When are invoices payable?"}
+    assert client.post("/query", headers=h, json=q).json()["cached"] is False
+    assert client.post("/query", headers=h, json=q).json()["cached"] is True
+    upload(client, h, [WARRANTY])                                    # corpus changed -> new cache key
