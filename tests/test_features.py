@@ -176,3 +176,6 @@ def test_answer_cache_hits_and_invalidates_on_new_document(client):
     assert client.post("/query", headers=h, json=q).json()["cached"] is False
     other = auth(client, "b@example.com")                            # cache is per user
     assert client.post("/query", headers=other, json=q).json()["sources"] == []
+
+
+# ---------- webhooks ----------
