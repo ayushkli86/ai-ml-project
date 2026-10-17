@@ -182,3 +182,6 @@ def test_answer_cache_hits_and_invalidates_on_new_document(client):
 @pytest.mark.parametrize("url", ["file:///etc/passwd", "ftp://example.com/x", "http://user:pw@example.com/",
                                  "http://127.0.0.1:9/hook", "http://localhost/hook", "http://169.254.169.254/latest",
                                  "http://10.0.0.5/hook", "http://100.64.0.1/hook", "http://192.0.0.1/hook",
+                                 "http://[::1]/hook", "http://example.com:99999/hook", "not a url"])
+def test_webhook_url_ssrf_guard(url):
+    from documind import webhooks
