@@ -185,3 +185,6 @@ def test_answer_cache_hits_and_invalidates_on_new_document(client):
                                  "http://[::1]/hook", "http://example.com:99999/hook", "not a url"])
 def test_webhook_url_ssrf_guard(url):
     from documind import webhooks
+    with pytest.raises(ValueError):
+        webhooks.validate_callback_url(url)
+
