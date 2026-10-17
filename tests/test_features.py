@@ -191,3 +191,6 @@ def test_webhook_url_ssrf_guard(url):
 
 def test_upload_rejects_internal_callback_url(client):
     h = auth(client)
+    r = client.post("/documents", headers=h, data={"callback_url": "http://127.0.0.1:9/hook"},
+                    files={"file": ("a.pdf", make_pdf([BILLING]), "application/pdf")})
+    assert r.status_code == 422 and client.get("/documents", headers=h).json() == []
