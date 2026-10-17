@@ -188,3 +188,6 @@ def test_webhook_url_ssrf_guard(url):
     with pytest.raises(ValueError):
         webhooks.validate_callback_url(url)
 
+
+def test_upload_rejects_internal_callback_url(client):
+    h = auth(client)
