@@ -203,3 +203,6 @@ def test_webhook_is_signed_and_delivered(client, monkeypatch):
     monkeypatch.setattr(webhooks, "_resolve_callback_addresses", lambda host, port, allow: ["127.0.0.1"])
     sent = {}
 
+    def fake_post(url, body, headers, timeout):
+        sent.update(url=url, body=body, headers=headers, redirects=False)
+
