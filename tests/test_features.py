@@ -200,3 +200,6 @@ def test_webhook_is_signed_and_delivered(client, monkeypatch):
     import documind.webhooks as webhooks
     base = webhooks.get_settings()
     monkeypatch.setattr(webhooks, "get_settings", lambda: dataclasses.replace(base, webhook_allow_private=True))
+    monkeypatch.setattr(webhooks, "_resolve_callback_addresses", lambda host, port, allow: ["127.0.0.1"])
+    sent = {}
+
