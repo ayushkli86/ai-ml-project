@@ -197,3 +197,6 @@ def test_upload_rejects_internal_callback_url(client):
 
 
 def test_webhook_is_signed_and_delivered(client, monkeypatch):
+    import documind.webhooks as webhooks
+    base = webhooks.get_settings()
+    monkeypatch.setattr(webhooks, "get_settings", lambda: dataclasses.replace(base, webhook_allow_private=True))
