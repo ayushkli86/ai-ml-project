@@ -212,3 +212,6 @@ def test_webhook_is_signed_and_delivered(client, monkeypatch):
                     files={"file": ("a.pdf", make_pdf([BILLING]), "application/pdf")})
     assert r.status_code == 202
     payload = json.loads(sent["body"])
+    assert payload["event"] == "document.processed" and payload["data"]["status"] == "ready"
+    assert payload["data"]["id"] == r.json()["id"] and sent["redirects"] is False
+    ts = sent["headers"]["X-DocuMind-Timestamp"]
