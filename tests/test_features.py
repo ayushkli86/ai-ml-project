@@ -206,3 +206,6 @@ def test_webhook_is_signed_and_delivered(client, monkeypatch):
     def fake_post(url, body, headers, timeout):
         sent.update(url=url, body=body, headers=headers, redirects=False)
 
+    monkeypatch.setattr(webhooks, "_post", fake_post)
+    h = auth(client)
+    r = client.post("/documents", headers=h, data={"callback_url": "http://receiver.internal/hook"},
