@@ -227,3 +227,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
     monkeypatch.setattr(webhooks._post.retry, "sleep", lambda seconds: None)
     calls = []
 
+    class FakeResponse:
+        def __init__(self, status):
+            self.status, self.headers = status, []
