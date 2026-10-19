@@ -218,3 +218,6 @@ def test_webhook_is_signed_and_delivered(client, monkeypatch):
     mac = hmac.new(base.webhook_secret.encode(), ts.encode() + b"." + sent["body"], hashlib.sha256)
     assert hmac.compare_digest(sent["headers"]["X-DocuMind-Signature"], "sha256=" + mac.hexdigest())
 
+
+def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
+    import documind.webhooks as webhooks
