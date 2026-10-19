@@ -215,3 +215,6 @@ def test_webhook_is_signed_and_delivered(client, monkeypatch):
     assert payload["event"] == "document.processed" and payload["data"]["status"] == "ready"
     assert payload["data"]["id"] == r.json()["id"] and sent["redirects"] is False
     ts = sent["headers"]["X-DocuMind-Timestamp"]
+    mac = hmac.new(base.webhook_secret.encode(), ts.encode() + b"." + sent["body"], hashlib.sha256)
+    assert hmac.compare_digest(sent["headers"]["X-DocuMind-Signature"], "sha256=" + mac.hexdigest())
+
