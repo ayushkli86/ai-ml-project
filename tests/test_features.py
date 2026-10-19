@@ -224,3 +224,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
     base = webhooks.get_settings()
     monkeypatch.setattr(webhooks, "get_settings", lambda: dataclasses.replace(base, webhook_allow_private=True))
     monkeypatch.setattr(webhooks, "_resolve_callback_addresses", lambda host, port, allow: ["127.0.0.1"])
+    monkeypatch.setattr(webhooks._post.retry, "sleep", lambda seconds: None)
+    calls = []
+
