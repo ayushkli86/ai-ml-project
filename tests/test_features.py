@@ -230,3 +230,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
     class FakeResponse:
         def __init__(self, status):
             self.status, self.headers = status, []
+        def read(self):
+            return b""
+        def close(self):
