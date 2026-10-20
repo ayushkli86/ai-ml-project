@@ -233,3 +233,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
         def read(self):
             return b""
         def close(self):
+            pass
+
+    def install_statuses(status_codes):
