@@ -236,3 +236,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
             pass
 
     def install_statuses(status_codes):
+        class FakePool:
+            def __init__(self, **kwargs):
+                pass
