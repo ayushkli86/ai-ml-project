@@ -239,3 +239,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
         class FakePool:
             def __init__(self, **kwargs):
                 pass
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
