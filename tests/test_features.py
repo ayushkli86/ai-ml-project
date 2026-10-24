@@ -242,3 +242,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
             def __enter__(self):
                 return self
             def __exit__(self, *args):
+                pass
+            def handle_request(self, request):
+                calls.append(1)
