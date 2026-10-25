@@ -245,3 +245,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
                 pass
             def handle_request(self, request):
                 calls.append(1)
+                code = status_codes[min(len(calls) - 1, len(status_codes) - 1)]
+                return FakeResponse(code)
+        monkeypatch.setattr(webhooks.httpcore, "ConnectionPool", FakePool)
