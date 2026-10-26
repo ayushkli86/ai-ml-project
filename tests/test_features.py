@@ -248,3 +248,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
                 code = status_codes[min(len(calls) - 1, len(status_codes) - 1)]
                 return FakeResponse(code)
         monkeypatch.setattr(webhooks.httpcore, "ConnectionPool", FakePool)
+
+    install_statuses([503, 503, 200])
+    assert webhooks.deliver("http://x.internal/h", "e", {}) is True and len(calls) == 3
