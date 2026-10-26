@@ -257,3 +257,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
 
 
 # ---------- websocket ----------
+def test_websocket_reports_ready_and_enforces_ownership(client):
+    t = register(client)
+    doc_id = upload(client, bearer(t["access_token"]), [BILLING]).json()["id"]
