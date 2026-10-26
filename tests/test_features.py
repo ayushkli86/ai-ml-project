@@ -260,3 +260,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
 def test_websocket_reports_ready_and_enforces_ownership(client):
     t = register(client)
     doc_id = upload(client, bearer(t["access_token"]), [BILLING]).json()["id"]
+    with client.websocket_connect(f"/ws/documents/{doc_id}?token={t['access_token']}") as ws:
+        msg = ws.receive_json()
+        assert msg["id"] == doc_id and msg["status"] == "ready" and msg["chunks"] >= 1
