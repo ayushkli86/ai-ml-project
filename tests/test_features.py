@@ -251,3 +251,6 @@ def test_webhook_retries_5xx_but_not_4xx(monkeypatch):
 
     install_statuses([503, 503, 200])
     assert webhooks.deliver("http://x.internal/h", "e", {}) is True and len(calls) == 3
+    calls.clear()
+    install_statuses([400])
+    assert webhooks.deliver("http://x.internal/h", "e", {}) is False and len(calls) == 1
