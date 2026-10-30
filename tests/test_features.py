@@ -288,3 +288,7 @@ def test_health_ready_request_id_and_metrics(client):
     client.post("/query", headers=h, json={"question": "invoices payable days"})
     text = client.get("/metrics", headers=bearer("test-metrics-token")).text
     assert 'path="/documents/{doc_id}"' in text                      # route template, not the raw id
+    assert doc_id not in text
+    assert 'documind_ingest_total{status="ready"} 1.0' in text
+    assert "documind_answer_cache_total" in text and "documind_retrieval_hits_bucket" in text
+
