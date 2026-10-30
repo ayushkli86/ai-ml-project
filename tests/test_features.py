@@ -292,3 +292,6 @@ def test_health_ready_request_id_and_metrics(client):
     assert 'documind_ingest_total{status="ready"} 1.0' in text
     assert "documind_answer_cache_total" in text and "documind_retrieval_hits_bucket" in text
 
+
+def test_metrics_token_protects_endpoint(client, monkeypatch):
+    import documind.main as main
