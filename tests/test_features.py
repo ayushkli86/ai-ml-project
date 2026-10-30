@@ -272,3 +272,6 @@ def test_websocket_reports_ready_and_enforces_ownership(client):
 
 
 # ---------- observability ----------
+def test_health_ready_request_id_and_metrics(client):
+    assert client.get("/health").json()["status"] == "ok"
+    ready = client.get("/ready").json()
