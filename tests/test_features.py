@@ -266,3 +266,6 @@ def test_websocket_reports_ready_and_enforces_ownership(client):
 
     other = register(client, "b@example.com")
     with client.websocket_connect(f"/ws/documents/{doc_id}?token={other['access_token']}") as ws:
+        assert ws.receive_json() == {"error": "not found"}
+    with client.websocket_connect(f"/ws/documents/{doc_id}?token=garbage") as ws:
+        assert ws.receive_json() == {"error": "unauthorized"}
