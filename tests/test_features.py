@@ -275,3 +275,6 @@ def test_websocket_reports_ready_and_enforces_ownership(client):
 def test_health_ready_request_id_and_metrics(client):
     assert client.get("/health").json()["status"] == "ok"
     ready = client.get("/ready").json()
+    assert ready["status"] == "ready" and ready["checks"]["database"] == "ok"
+    assert ready["checks"]["vector_store"] == "ok"
+    assert ("redis" in ready["checks"]) == (client.mode == "redis")
