@@ -278,3 +278,6 @@ def test_health_ready_request_id_and_metrics(client):
     assert ready["status"] == "ready" and ready["checks"]["database"] == "ok"
     assert ready["checks"]["vector_store"] == "ok"
     assert ("redis" in ready["checks"]) == (client.mode == "redis")
+
+    assert client.get("/health", headers={"X-Request-ID": "trace-123"}).headers["x-request-id"] == "trace-123"
+    assert len(client.get("/health").headers["x-request-id"]) >= 8
