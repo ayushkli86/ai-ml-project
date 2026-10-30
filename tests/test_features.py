@@ -269,3 +269,6 @@ def test_websocket_reports_ready_and_enforces_ownership(client):
         assert ws.receive_json() == {"error": "not found"}
     with client.websocket_connect(f"/ws/documents/{doc_id}?token=garbage") as ws:
         assert ws.receive_json() == {"error": "unauthorized"}
+
+
+# ---------- observability ----------
