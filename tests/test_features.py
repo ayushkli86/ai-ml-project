@@ -281,3 +281,7 @@ def test_health_ready_request_id_and_metrics(client):
 
     assert client.get("/health", headers={"X-Request-ID": "trace-123"}).headers["x-request-id"] == "trace-123"
     assert len(client.get("/health").headers["x-request-id"]) >= 8
+
+    h = auth(client)
+    doc_id = upload(client, h, [BILLING]).json()["id"]
+    client.get(f"/documents/{doc_id}", headers=h)
