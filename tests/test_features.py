@@ -285,3 +285,6 @@ def test_health_ready_request_id_and_metrics(client):
     h = auth(client)
     doc_id = upload(client, h, [BILLING]).json()["id"]
     client.get(f"/documents/{doc_id}", headers=h)
+    client.post("/query", headers=h, json={"question": "invoices payable days"})
+    text = client.get("/metrics", headers=bearer("test-metrics-token")).text
+    assert 'path="/documents/{doc_id}"' in text                      # route template, not the raw id
