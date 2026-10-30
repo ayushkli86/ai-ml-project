@@ -263,3 +263,6 @@ def test_websocket_reports_ready_and_enforces_ownership(client):
     with client.websocket_connect(f"/ws/documents/{doc_id}?token={t['access_token']}") as ws:
         msg = ws.receive_json()
         assert msg["id"] == doc_id and msg["status"] == "ready" and msg["chunks"] >= 1
+
+    other = register(client, "b@example.com")
+    with client.websocket_connect(f"/ws/documents/{doc_id}?token={other['access_token']}") as ws:
