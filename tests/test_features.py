@@ -304,3 +304,6 @@ def test_metrics_token_protects_endpoint(client, monkeypatch):
 
 def test_metrics_disabled_when_no_token_is_configured(client, monkeypatch):
     import documind.main as main
+    base = main.get_settings()
+    monkeypatch.setattr(main, "get_settings", lambda: dataclasses.replace(base, metrics_token=""))
+    assert client.get("/metrics").status_code == 404
