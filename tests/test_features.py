@@ -328,3 +328,6 @@ def test_auth_failures_are_counted(client):
     client.post("/auth/refresh", json={"refresh_token": t["refresh_token"]})
     client.post("/auth/refresh", json={"refresh_token": t["refresh_token"]})
     text = client.get("/metrics", headers=bearer("test-metrics-token")).text
+    assert 'documind_auth_events_total{event="login_failed"} 1.0' in text
+    assert 'documind_auth_events_total{event="refresh_reuse"} 1.0' in text
+
