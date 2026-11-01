@@ -313,3 +313,6 @@ def test_auth_endpoints_are_rate_limited_by_peer_ip(client, monkeypatch):
     import documind.main as main
     base = main.get_settings()
     monkeypatch.setattr(main, "get_settings", lambda: dataclasses.replace(base, auth_rate_limit_per_min=2))
+    payload = {"email": "victim@example.com", "password": "wrong-password"}
+    first = client.post("/auth/login", json=payload)
+    second = client.post("/auth/login", json=payload)
