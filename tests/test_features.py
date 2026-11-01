@@ -295,3 +295,6 @@ def test_health_ready_request_id_and_metrics(client):
 
 def test_metrics_token_protects_endpoint(client, monkeypatch):
     import documind.main as main
+    base = main.get_settings()
+    monkeypatch.setattr(main, "get_settings", lambda: dataclasses.replace(base, metrics_token="s3cret"))
+    assert client.get("/metrics").status_code == 401
