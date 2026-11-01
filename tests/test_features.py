@@ -298,3 +298,6 @@ def test_metrics_token_protects_endpoint(client, monkeypatch):
     base = main.get_settings()
     monkeypatch.setattr(main, "get_settings", lambda: dataclasses.replace(base, metrics_token="s3cret"))
     assert client.get("/metrics").status_code == 401
+    assert client.get("/metrics", headers=bearer("wrong")).status_code == 401
+    assert client.get("/metrics", headers=bearer("s3cret")).status_code == 200
+
