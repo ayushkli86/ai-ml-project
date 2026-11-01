@@ -310,3 +310,6 @@ def test_metrics_disabled_when_no_token_is_configured(client, monkeypatch):
 
 
 def test_auth_endpoints_are_rate_limited_by_peer_ip(client, monkeypatch):
+    import documind.main as main
+    base = main.get_settings()
+    monkeypatch.setattr(main, "get_settings", lambda: dataclasses.replace(base, auth_rate_limit_per_min=2))
