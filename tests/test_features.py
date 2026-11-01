@@ -301,3 +301,6 @@ def test_metrics_token_protects_endpoint(client, monkeypatch):
     assert client.get("/metrics", headers=bearer("wrong")).status_code == 401
     assert client.get("/metrics", headers=bearer("s3cret")).status_code == 200
 
+
+def test_metrics_disabled_when_no_token_is_configured(client, monkeypatch):
+    import documind.main as main
