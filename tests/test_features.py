@@ -331,3 +331,6 @@ def test_auth_failures_are_counted(client):
     assert 'documind_auth_events_total{event="login_failed"} 1.0' in text
     assert 'documind_auth_events_total{event="refresh_reuse"} 1.0' in text
 
+
+# ---------- ingestion lifecycle ----------
+def test_delete_removes_uploaded_file(client, tmp_path):
