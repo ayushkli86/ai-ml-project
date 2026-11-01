@@ -316,3 +316,6 @@ def test_auth_endpoints_are_rate_limited_by_peer_ip(client, monkeypatch):
     payload = {"email": "victim@example.com", "password": "wrong-password"}
     first = client.post("/auth/login", json=payload)
     second = client.post("/auth/login", json=payload)
+    blocked = client.post("/auth/login", json=payload, headers={"X-Forwarded-For": "203.0.113.99"})
+    assert first.status_code == second.status_code == 401
+    assert blocked.status_code == 429 and int(blocked.headers["Retry-After"]) >= 1
