@@ -325,3 +325,6 @@ def test_auth_failures_are_counted(client):
     register(client)
     client.post("/auth/login", json={"email": "a@example.com", "password": "wrong-password"})
     t = register(client, "b@example.com")
+    client.post("/auth/refresh", json={"refresh_token": t["refresh_token"]})
+    client.post("/auth/refresh", json={"refresh_token": t["refresh_token"]})
+    text = client.get("/metrics", headers=bearer("test-metrics-token")).text
