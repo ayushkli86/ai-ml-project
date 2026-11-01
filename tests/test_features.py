@@ -322,3 +322,6 @@ def test_auth_endpoints_are_rate_limited_by_peer_ip(client, monkeypatch):
 
 
 def test_auth_failures_are_counted(client):
+    register(client)
+    client.post("/auth/login", json={"email": "a@example.com", "password": "wrong-password"})
+    t = register(client, "b@example.com")
