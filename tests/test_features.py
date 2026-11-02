@@ -340,3 +340,6 @@ def test_delete_removes_uploaded_file(client, tmp_path):
     assert f.exists()
     client.delete(f"/documents/{doc_id}", headers=h)
     assert not f.exists()
+
+
+def test_failed_document_leaves_no_vectors_and_can_be_retried(client, monkeypatch):
