@@ -337,3 +337,6 @@ def test_delete_removes_uploaded_file(client, tmp_path):
     h = auth(client)
     doc_id = upload(client, h, [BILLING]).json()["id"]
     f = tmp_path / "uploads" / f"{doc_id}.pdf"
+    assert f.exists()
+    client.delete(f"/documents/{doc_id}", headers=h)
+    assert not f.exists()
