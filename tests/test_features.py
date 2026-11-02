@@ -343,3 +343,6 @@ def test_delete_removes_uploaded_file(client, tmp_path):
 
 
 def test_failed_document_leaves_no_vectors_and_can_be_retried(client, monkeypatch):
+    import documind.jobs as jobs
+    h = auth(client)
+    embedder = jobs.get_embedder()
