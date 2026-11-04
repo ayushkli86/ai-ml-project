@@ -352,3 +352,6 @@ def test_failed_document_leaves_no_vectors_and_can_be_retried(client, monkeypatc
     def flaky_embed(texts):
         if state["fail"]:
             raise RuntimeError("embedding service down")
+        return real_embed(texts)
+
+    monkeypatch.setattr(embedder, "embed", flaky_embed)
