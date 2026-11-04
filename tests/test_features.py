@@ -346,3 +346,6 @@ def test_failed_document_leaves_no_vectors_and_can_be_retried(client, monkeypatc
     import documind.jobs as jobs
     h = auth(client)
     embedder = jobs.get_embedder()
+    real_embed = embedder.embed
+    state = {"fail": True}
+
