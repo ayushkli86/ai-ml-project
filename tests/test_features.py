@@ -358,3 +358,6 @@ def test_failed_document_leaves_no_vectors_and_can_be_retried(client, monkeypatc
     doc = upload(client, h, [BILLING]).json()
     doc = client.get(f"/documents/{doc['id']}", headers=h).json()
     assert doc["status"] == "failed" and "embedding service down" in doc["error"]
+    assert jobs.get_vectorstore().corpus(1) == []                    # nothing searchable left behind
+
+    assert client.post(f"/documents/{doc['id']}/retry", headers=h).status_code == 202
