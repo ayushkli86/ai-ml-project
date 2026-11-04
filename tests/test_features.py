@@ -355,3 +355,6 @@ def test_failed_document_leaves_no_vectors_and_can_be_retried(client, monkeypatc
         return real_embed(texts)
 
     monkeypatch.setattr(embedder, "embed", flaky_embed)
+    doc = upload(client, h, [BILLING]).json()
+    doc = client.get(f"/documents/{doc['id']}", headers=h).json()
+    assert doc["status"] == "failed" and "embedding service down" in doc["error"]
