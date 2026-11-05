@@ -367,3 +367,6 @@ def test_failed_document_leaves_no_vectors_and_can_be_retried(client, monkeypatc
     assert client.get(f"/documents/{doc['id']}", headers=h).json()["status"] == "ready"
     assert client.post(f"/documents/{doc['id']}/retry", headers=h).status_code == 409      # only failed docs
 
+
+def test_enqueue_failure_marks_document_failed_instead_of_hanging(client, monkeypatch):
+    import documind.main as main
