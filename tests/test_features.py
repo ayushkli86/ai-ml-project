@@ -370,3 +370,7 @@ def test_failed_document_leaves_no_vectors_and_can_be_retried(client, monkeypatc
 
 def test_enqueue_failure_marks_document_failed_instead_of_hanging(client, monkeypatch):
     import documind.main as main
+
+    def boom(*args, **kwargs):
+        raise ConnectionError("queue down")
+
