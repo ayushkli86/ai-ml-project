@@ -380,3 +380,7 @@ def test_enqueue_failure_marks_document_failed_instead_of_hanging(client, monkey
     doc = client.get(f"/documents/{doc['id']}", headers=h).json()
     assert doc["status"] == "failed" and "enqueue" in doc["error"]
 
+
+# ---------- real async queue semantics (API enqueues, a worker processes) ----------
+def test_upload_is_processed_by_worker_not_api(client, monkeypatch):
+    if client.mode != "redis":
