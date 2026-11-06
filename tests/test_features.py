@@ -377,3 +377,6 @@ def test_enqueue_failure_marks_document_failed_instead_of_hanging(client, monkey
     monkeypatch.setattr(main.jobs, "enqueue", boom)
     h = auth(client)
     doc = upload(client, h, [BILLING]).json()
+    doc = client.get(f"/documents/{doc['id']}", headers=h).json()
+    assert doc["status"] == "failed" and "enqueue" in doc["error"]
+
