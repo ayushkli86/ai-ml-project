@@ -374,3 +374,6 @@ def test_enqueue_failure_marks_document_failed_instead_of_hanging(client, monkey
     def boom(*args, **kwargs):
         raise ConnectionError("queue down")
 
+    monkeypatch.setattr(main.jobs, "enqueue", boom)
+    h = auth(client)
+    doc = upload(client, h, [BILLING]).json()
