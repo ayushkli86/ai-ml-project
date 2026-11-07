@@ -399,3 +399,6 @@ def test_upload_is_processed_by_worker_not_api(client, monkeypatch):
     conn = make_redis(decode_responses=False)
     queue = Queue(jobs.QUEUE_NAME, connection=conn)
     assert len(queue) == 1
+    SimpleWorker([queue], connection=conn).work(burst=True)                                      # what `python -m documind.worker` does
+    assert client.get(f"/documents/{doc['id']}", headers=h).json()["status"] == "ready"
+    res = client.post("/query", headers=h, json={"question": "invoices payable days"}).json()
