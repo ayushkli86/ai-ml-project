@@ -405,3 +405,6 @@ def test_upload_is_processed_by_worker_not_api(client, monkeypatch):
     assert res["sources"] and res["sources"][0]["page"] == 1
 
 
+def test_enqueue_returns_false_without_redis(client):
+    import documind.jobs as jobs
+    assert jobs.enqueue("nope", 1, "/nowhere.pdf", "x.pdf") is (client.mode == "redis")
