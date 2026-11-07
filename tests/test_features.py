@@ -402,3 +402,6 @@ def test_upload_is_processed_by_worker_not_api(client, monkeypatch):
     SimpleWorker([queue], connection=conn).work(burst=True)                                      # what `python -m documind.worker` does
     assert client.get(f"/documents/{doc['id']}", headers=h).json()["status"] == "ready"
     res = client.post("/query", headers=h, json={"question": "invoices payable days"}).json()
+    assert res["sources"] and res["sources"][0]["page"] == 1
+
+
