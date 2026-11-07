@@ -396,3 +396,6 @@ def test_upload_is_processed_by_worker_not_api(client, monkeypatch):
     assert client.get(f"/documents/{doc['id']}", headers=h).json()["status"] == "processing"   # API did not ingest
     assert client.post("/query", headers=h, json={"question": "invoices payable days"}).json()["sources"] == []
 
+    conn = make_redis(decode_responses=False)
+    queue = Queue(jobs.QUEUE_NAME, connection=conn)
+    assert len(queue) == 1
