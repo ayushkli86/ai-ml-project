@@ -390,3 +390,6 @@ def test_upload_is_processed_by_worker_not_api(client, monkeypatch):
     from documind.kv import make_redis
 
     base = jobs.get_settings()
+    monkeypatch.setattr(jobs, "get_settings", lambda: dataclasses.replace(base, queue_sync=False))
+    h = auth(client)
+    doc = upload(client, h, [BILLING]).json()
