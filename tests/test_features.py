@@ -384,3 +384,6 @@ def test_enqueue_failure_marks_document_failed_instead_of_hanging(client, monkey
 # ---------- real async queue semantics (API enqueues, a worker processes) ----------
 def test_upload_is_processed_by_worker_not_api(client, monkeypatch):
     if client.mode != "redis":
+        pytest.skip("needs the redis-backed queue")
+    from rq import Queue, SimpleWorker
+    import documind.jobs as jobs
