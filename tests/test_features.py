@@ -387,3 +387,6 @@ def test_upload_is_processed_by_worker_not_api(client, monkeypatch):
         pytest.skip("needs the redis-backed queue")
     from rq import Queue, SimpleWorker
     import documind.jobs as jobs
+    from documind.kv import make_redis
+
+    base = jobs.get_settings()
