@@ -31,3 +31,6 @@ def test_adversarial_document_text_remains_one_json_data_field(attack):
     sources = json.loads(encoded_sources)
     question = json.loads(question_block.rsplit("\n\nAnswer:", maxsplit=1)[0])
 
+    assert len(sources) == 1
+    assert sources[0]["text"] == attack
+    assert sources[0]["filename"] == "policy.pdf"
