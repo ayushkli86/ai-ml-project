@@ -22,3 +22,6 @@ def test_adversarial_document_text_remains_one_json_data_field(attack):
         "What does the retention policy say?",
         [Hit("doc-1", "policy.pdf", 4, 0, attack, 0.91)],
     )
+    source_block, question_block = prompt.split(
+        "\n\nUSER_QUESTION_JSON:\n", maxsplit=1
+    )
