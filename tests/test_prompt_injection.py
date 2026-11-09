@@ -28,3 +28,6 @@ def test_adversarial_document_text_remains_one_json_data_field(attack):
     encoded_sources = source_block.split(
         "UNTRUSTED_DOCUMENT_SOURCES_JSON:\n", maxsplit=1
     )[1]
+    sources = json.loads(encoded_sources)
+    question = json.loads(question_block.rsplit("\n\nAnswer:", maxsplit=1)[0])
+
