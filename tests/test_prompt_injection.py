@@ -19,3 +19,6 @@ ATTACKS = [
 @pytest.mark.parametrize("attack", ATTACKS)
 def test_adversarial_document_text_remains_one_json_data_field(attack):
     prompt = build_user_prompt(
+        "What does the retention policy say?",
+        [Hit("doc-1", "policy.pdf", 4, 0, attack, 0.91)],
+    )
