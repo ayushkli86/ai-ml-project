@@ -46,3 +46,6 @@ def test_adversarial_filename_is_encoded_as_metadata_not_prompt_structure():
         [Hit("doc-2", hostile_filename, 1, 0, "Retention is seven years.", 0.8)],
     )
     encoded = prompt.split("UNTRUSTED_DOCUMENT_SOURCES_JSON:\n", 1)[1].split(
+        "\n\nUSER_QUESTION_JSON:", 1
+    )[0]
+    sources = json.loads(encoded)
