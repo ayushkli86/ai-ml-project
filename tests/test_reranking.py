@@ -7,3 +7,6 @@ import pytest
 from documind import retrieval
 from documind.vectorstore import Hit
 
+
+def _hit(index: int, text: str, score: float = 0.5) -> Hit:
+    return Hit(
