@@ -49,3 +49,6 @@ def test_adversarial_filename_is_encoded_as_metadata_not_prompt_structure():
         "\n\nUSER_QUESTION_JSON:", 1
     )[0]
     sources = json.loads(encoded)
+
+    assert sources[0]["filename"] == hostile_filename
+    assert sources[0]["text"] == "Retention is seven years."
