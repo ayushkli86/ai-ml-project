@@ -10,3 +10,6 @@ from documind.vectorstore import Hit
 
 def _hit(index: int, text: str, score: float = 0.5) -> Hit:
     return Hit(
+        doc_id="doc-1",
+        filename="manual.pdf",
+        page=1,
