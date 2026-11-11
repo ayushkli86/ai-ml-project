@@ -13,3 +13,6 @@ def _hit(index: int, text: str, score: float = 0.5) -> Hit:
         doc_id="doc-1",
         filename="manual.pdf",
         page=1,
+        chunk_index=index,
+        text=text,
+        score=score,
