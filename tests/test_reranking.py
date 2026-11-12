@@ -16,3 +16,6 @@ def _hit(index: int, text: str, score: float = 0.5) -> Hit:
         chunk_index=index,
         text=text,
         score=score,
+        vector_score=score,
+    )
+
