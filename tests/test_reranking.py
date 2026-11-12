@@ -25,3 +25,6 @@ def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
         def predict(self, pairs):
             assert pairs == [
                 ("What is the warranty?", "Unrelated privacy policy."),
+                ("What is the warranty?", "The warranty lasts two years."),
+            ]
+            return [-2.0, 3.0]
