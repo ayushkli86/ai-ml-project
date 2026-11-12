@@ -22,3 +22,6 @@ def _hit(index: int, text: str, score: float = 0.5) -> Hit:
 
 def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
     class FakeCrossEncoder:
+        def predict(self, pairs):
+            assert pairs == [
+                ("What is the warranty?", "Unrelated privacy policy."),
