@@ -19,3 +19,6 @@ def _hit(index: int, text: str, score: float = 0.5) -> Hit:
         vector_score=score,
     )
 
+
+def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
+    class FakeCrossEncoder:
