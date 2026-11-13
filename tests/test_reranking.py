@@ -37,3 +37,6 @@ def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
     )
 
     hits = [
+        _hit(0, "Unrelated privacy policy."),
+        _hit(1, "The warranty lasts two years."),
+    ]
