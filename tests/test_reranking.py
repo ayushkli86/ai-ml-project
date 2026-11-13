@@ -49,3 +49,6 @@ def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
 
 
 def test_rerank_returns_single_candidate_without_loading_model(monkeypatch):
+    def unexpected_load(_):
+        raise AssertionError("model should not load for a single candidate")
+
