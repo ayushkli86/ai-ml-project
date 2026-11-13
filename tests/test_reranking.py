@@ -52,3 +52,6 @@ def test_rerank_returns_single_candidate_without_loading_model(monkeypatch):
     def unexpected_load(_):
         raise AssertionError("model should not load for a single candidate")
 
+    monkeypatch.setattr(retrieval, "_load_cross_encoder", unexpected_load)
+    hits = [_hit(0, "Only candidate.")]
+
