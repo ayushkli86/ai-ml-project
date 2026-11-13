@@ -46,3 +46,6 @@ def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
     assert [hit.chunk_index for hit in ranked] == [1, 0]
     assert ranked[0].score > ranked[1].score
     assert 0.0 <= ranked[0].score <= 1.0
+
+
+def test_rerank_returns_single_candidate_without_loading_model(monkeypatch):
