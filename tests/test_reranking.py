@@ -28,3 +28,6 @@ def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
                 ("What is the warranty?", "The warranty lasts two years."),
             ]
             return [-2.0, 3.0]
+
+    monkeypatch.setattr(
+        retrieval, "get_settings", lambda: SimpleNamespace(rerank_model="fake-model")
