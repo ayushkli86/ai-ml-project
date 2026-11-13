@@ -43,3 +43,6 @@ def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
 
     ranked = retrieval.rerank("What is the warranty?", hits)
 
+    assert [hit.chunk_index for hit in ranked] == [1, 0]
+    assert ranked[0].score > ranked[1].score
+    assert 0.0 <= ranked[0].score <= 1.0
