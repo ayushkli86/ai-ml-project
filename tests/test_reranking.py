@@ -34,3 +34,6 @@ def test_rerank_orders_hits_by_cross_encoder_score(monkeypatch):
     )
     monkeypatch.setattr(
         retrieval, "_load_cross_encoder", lambda model_name: FakeCrossEncoder()
+    )
+
+    hits = [
