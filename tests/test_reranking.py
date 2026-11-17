@@ -67,3 +67,6 @@ def test_sigmoid_handles_extreme_cross_encoder_logits():
 def test_search_falls_back_to_hybrid_ranking_if_reranker_fails(monkeypatch):
     original = [_hit(0, "First vector result.", 0.9), _hit(1, "Second vector result.", 0.8)]
 
+    class FakeStore:
+        def query(self, owner_id, query_vector, k, doc_ids):
+            return original
