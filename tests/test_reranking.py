@@ -55,3 +55,6 @@ def test_rerank_returns_single_candidate_without_loading_model(monkeypatch):
     monkeypatch.setattr(retrieval, "_load_cross_encoder", unexpected_load)
     hits = [_hit(0, "Only candidate.")]
 
+    assert retrieval.rerank("question", hits) is hits
+
+
