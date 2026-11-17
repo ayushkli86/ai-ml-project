@@ -58,3 +58,6 @@ def test_rerank_returns_single_candidate_without_loading_model(monkeypatch):
     assert retrieval.rerank("question", hits) is hits
 
 
+def test_sigmoid_handles_extreme_cross_encoder_logits():
+    assert retrieval._sigmoid(1000.0) == 1.0
+    assert retrieval._sigmoid(-1000.0) == 0.0
