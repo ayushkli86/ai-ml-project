@@ -70,3 +70,6 @@ def test_search_falls_back_to_hybrid_ranking_if_reranker_fails(monkeypatch):
     class FakeStore:
         def query(self, owner_id, query_vector, k, doc_ids):
             return original
+
+    monkeypatch.setattr(
+        retrieval,
