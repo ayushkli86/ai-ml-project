@@ -73,3 +73,6 @@ def test_search_falls_back_to_hybrid_ranking_if_reranker_fails(monkeypatch):
 
     monkeypatch.setattr(
         retrieval,
+        "get_settings",
+        lambda: SimpleNamespace(hybrid=False, reranker="cross-encoder", min_score=0.1),
+    )
