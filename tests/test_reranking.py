@@ -79,3 +79,6 @@ def test_search_falls_back_to_hybrid_ranking_if_reranker_fails(monkeypatch):
     monkeypatch.setattr(retrieval, "get_vectorstore", lambda: FakeStore())
 
     def failed_rerank(question, hits):
+        raise RuntimeError("model unavailable")
+
+    monkeypatch.setattr(retrieval, "rerank", failed_rerank)
