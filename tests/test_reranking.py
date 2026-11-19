@@ -82,3 +82,6 @@ def test_search_falls_back_to_hybrid_ranking_if_reranker_fails(monkeypatch):
         raise RuntimeError("model unavailable")
 
     monkeypatch.setattr(retrieval, "rerank", failed_rerank)
+
+    results = retrieval.search(1, "question", [0.1, 0.2], 2)
+
