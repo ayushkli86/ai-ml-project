@@ -94,3 +94,6 @@ def test_missing_cross_encoder_dependency_has_actionable_error(monkeypatch):
             "RERANKER=cross-encoder needs `pip install -r requirements-rerank.txt`"
         )
 
+    monkeypatch.setattr(retrieval, "_load_cross_encoder", missing_dependency)
+
+    with pytest.raises(RuntimeError, match="requirements-rerank.txt"):
