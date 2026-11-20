@@ -4,3 +4,6 @@ from documind.retrieval import BM25, tokenize
 
 
 def test_bm25_does_not_rank_a_passage_for_one_common_word():
+    index = BM25([
+        tokenize("Personal information is retained only for as long as necessary."),
+        tokenize("The warranty covers manufacturing defects for twelve months."),
