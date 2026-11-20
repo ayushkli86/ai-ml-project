@@ -85,3 +85,6 @@ def test_search_falls_back_to_hybrid_ranking_if_reranker_fails(monkeypatch):
 
     results = retrieval.search(1, "question", [0.1, 0.2], 2)
 
+    assert [hit.chunk_index for hit in results] == [0, 1]
+
+
