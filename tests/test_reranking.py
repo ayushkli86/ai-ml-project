@@ -91,3 +91,6 @@ def test_search_falls_back_to_hybrid_ranking_if_reranker_fails(monkeypatch):
 def test_missing_cross_encoder_dependency_has_actionable_error(monkeypatch):
     def missing_dependency(_):
         raise RuntimeError(
+            "RERANKER=cross-encoder needs `pip install -r requirements-rerank.txt`"
+        )
+
