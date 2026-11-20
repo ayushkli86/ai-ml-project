@@ -88,3 +88,6 @@ def test_search_falls_back_to_hybrid_ranking_if_reranker_fails(monkeypatch):
     assert [hit.chunk_index for hit in results] == [0, 1]
 
 
+def test_missing_cross_encoder_dependency_has_actionable_error(monkeypatch):
+    def missing_dependency(_):
+        raise RuntimeError(
