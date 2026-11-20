@@ -97,3 +97,4 @@ def test_missing_cross_encoder_dependency_has_actionable_error(monkeypatch):
     monkeypatch.setattr(retrieval, "_load_cross_encoder", missing_dependency)
 
     with pytest.raises(RuntimeError, match="requirements-rerank.txt"):
+        retrieval.rerank("question", [_hit(0, "first"), _hit(1, "second")])
