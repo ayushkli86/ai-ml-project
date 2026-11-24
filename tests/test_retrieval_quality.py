@@ -16,3 +16,6 @@ def test_bm25_does_not_rank_a_passage_for_one_common_word():
 
 def test_bm25_keeps_exact_single_token_and_identifier_searches():
     index = BM25([
+        tokenize("Clause 7.3 controls termination of the agreement."),
+        tokenize("The weather is pleasant in spring."),
+    ])
