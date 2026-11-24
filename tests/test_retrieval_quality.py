@@ -19,3 +19,6 @@ def test_bm25_keeps_exact_single_token_and_identifier_searches():
         tokenize("Clause 7.3 controls termination of the agreement."),
         tokenize("The weather is pleasant in spring."),
     ])
+
+    assert index.search(tokenize("termination"), limit=10)[0][0] == 0
+    assert index.search(tokenize("7.3"), limit=10)[0][0] == 0
