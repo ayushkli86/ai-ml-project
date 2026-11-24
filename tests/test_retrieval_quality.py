@@ -25,3 +25,6 @@ def test_bm25_keeps_exact_single_token_and_identifier_searches():
 
 
 def test_bm25_requires_two_matching_terms_for_multi_term_queries():
+    index = BM25([
+        tokenize("The privacy policy retains personal information."),
+        tokenize("Warranty coverage protects against manufacturing defects."),
