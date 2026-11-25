@@ -31,3 +31,4 @@ def test_bm25_requires_two_matching_terms_for_multi_term_queries():
     ])
 
     assert index.search(tokenize("personal long"), limit=10) == []
+    assert index.search(tokenize("personal information"), limit=10)[0][0] == 0
