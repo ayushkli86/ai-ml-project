@@ -39,3 +39,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+
+def test_dns_answer_with_any_non_global_address_is_rejected(monkeypatch):
