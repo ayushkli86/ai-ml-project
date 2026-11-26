@@ -42,3 +42,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
 
 
 def test_dns_answer_with_any_non_global_address_is_rejected(monkeypatch):
+    import socket
+
+    answers = [
