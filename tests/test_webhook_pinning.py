@@ -30,3 +30,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
         )
         port = server.server_address[1]
         url = f"http://callback.example:{port}/signed-hook"
+        webhooks._post(url, b'{"ping":true}', {"Content-Type": "application/json"}, 2.0)
+
+        assert received["host"] == f"callback.example:{port}"
