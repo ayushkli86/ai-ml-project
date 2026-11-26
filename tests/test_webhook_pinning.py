@@ -21,3 +21,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
             pass
 
     server = HTTPServer(("127.0.0.1", 0), Handler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
