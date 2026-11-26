@@ -12,3 +12,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
             received["host"] = self.headers.get("Host")
+            received["path"] = self.path
+            received["body"] = self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            self.send_response(204)
