@@ -18,3 +18,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
             self.end_headers()
 
         def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
