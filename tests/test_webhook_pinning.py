@@ -27,3 +27,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
         monkeypatch.setattr(
             webhooks, "_resolve_callback_addresses",
             lambda hostname, port, allow_private: ["127.0.0.1"],
+        )
+        port = server.server_address[1]
+        url = f"http://callback.example:{port}/signed-hook"
