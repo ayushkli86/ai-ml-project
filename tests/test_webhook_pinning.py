@@ -24,3 +24,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
+        monkeypatch.setattr(
+            webhooks, "_resolve_callback_addresses",
+            lambda hostname, port, allow_private: ["127.0.0.1"],
