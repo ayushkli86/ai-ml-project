@@ -36,3 +36,6 @@ def test_webhook_connects_to_validated_ip_but_preserves_hostname(monkeypatch):
         assert received["path"] == "/signed-hook"
         assert received["body"] == b'{"ping":true}'
     finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
