@@ -45,3 +45,6 @@ def test_dns_answer_with_any_non_global_address_is_rejected(monkeypatch):
     import socket
 
     answers = [
+        (socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP, "", ("1.1.1.1", 443)),
+        (socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP, "", ("127.0.0.1", 443)),
+    ]
