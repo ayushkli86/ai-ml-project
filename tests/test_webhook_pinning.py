@@ -51,3 +51,4 @@ def test_dns_answer_with_any_non_global_address_is_rejected(monkeypatch):
     monkeypatch.setattr(webhooks.socket, "getaddrinfo", lambda *args, **kwargs: answers)
 
     with pytest.raises(ValueError, match="globally routable"):
+        webhooks._resolve_callback_addresses("mixed.example", 443, allow_private=False)
