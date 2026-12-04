@@ -18,3 +18,6 @@ def test_worker_enables_scheduler_for_delayed_retries(monkeypatch):
     monkeypatch.setattr(worker, "setup_logging", lambda level: None)
     monkeypatch.setattr(worker, "get_settings", lambda: SimpleNamespace(log_level="WARNING"))
     monkeypatch.setattr(worker, "make_redis", lambda **kwargs: connection)
+    monkeypatch.setattr(worker, "Queue", lambda name, connection: (name, connection))
+    monkeypatch.setattr(worker, "Worker", FakeWorker)
+
