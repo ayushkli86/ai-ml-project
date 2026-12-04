@@ -12,3 +12,6 @@ def test_worker_enables_scheduler_for_delayed_retries(monkeypatch):
             calls["connection"] = connection
 
         def work(self, *, with_scheduler=False):
+            calls["with_scheduler"] = with_scheduler
+
+    connection = object()
