@@ -21,3 +21,7 @@ def test_worker_enables_scheduler_for_delayed_retries(monkeypatch):
     monkeypatch.setattr(worker, "Queue", lambda name, connection: (name, connection))
     monkeypatch.setattr(worker, "Worker", FakeWorker)
 
+    assert worker.main() == 0
+    assert calls["queues"] == [("documind", connection)]
+    assert calls["connection"] is connection
+    assert calls["with_scheduler"] is True
