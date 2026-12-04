@@ -9,3 +9,6 @@ def test_worker_enables_scheduler_for_delayed_retries(monkeypatch):
     class FakeWorker:
         def __init__(self, queues, connection):
             calls["queues"] = queues
+            calls["connection"] = connection
+
+        def work(self, *, with_scheduler=False):
